@@ -1,0 +1,22 @@
+# Render Blueprint: deploys this invite as a static site on Render's CDN.
+# In Render: New > Blueprint > pick this repo > Apply.
+services:
+  - type: web
+    runtime: static
+    name: saransh-beena-wedding
+    branch: main
+    autoDeployTrigger: commit
+    # No build step is needed; copy only the site files so the repo's .git folder
+    # and this config are never published.
+    buildCommand: mkdir -p dist && cp index.html *.webp *.mp3 dist/
+    staticPublishPath: ./dist
+    headers:
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
+      - path: /*
+        name: Referrer-Policy
+        value: strict-origin-when-cross-origin
+      - path: /*
+        name: X-Frame-Options
+        value: sameorigin

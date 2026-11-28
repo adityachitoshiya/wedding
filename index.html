@@ -801,68 +801,6 @@ addEventListener('scroll', () => {
 /* Announcement bar: glide all the way down to the studio credit. */
 $('announce').addEventListener('click', e => { e.preventDefault(); scrollTo({ top: document.documentElement.scrollHeight, behavior: 'smooth' }); });
 
-/* ---------- Scroll speed limit: however hard the guest flicks, the page glides gently ---------- */
-if (motion) {
-  const MAX_SPEED = 800;                    /* px per second, about one phone screen */
-  const maxLead = () => innerHeight * .8;   /* how far the page may still travel after the finger stops */
-  let pos = 0, target = null, frame = 0, last = 0;
-  let touchY = null, touchT = 0, flick = 0;
-
-  const stop = () => { cancelAnimationFrame(frame); frame = 0; target = null; };
-  function step(now) {
-    const dt = Math.min(.05, Math.max(0, (now - last) / 1000)); last = now;
-    const cap = MAX_SPEED * dt;
-    pos += Math.max(-cap, Math.min(cap, (target - pos) * Math.min(1, dt * 10)));
-    scrollTo(0, pos);
-    if (Math.abs(target - pos) > .6) frame = requestAnimationFrame(step); else stop();
-  }
-  function glide(delta) {
-    if (target === null) { pos = target = scrollY; }
-    const end = document.documentElement.scrollHeight - innerHeight;
-    target = Math.max(pos - maxLead(), Math.min(pos + maxLead(), target + delta));
-    target = Math.max(0, Math.min(end, target));
-    if (!frame) { last = performance.now(); frame = requestAnimationFrame(step); }
-  }
-
-  /* Touch: scratch cards and pinch-zoom keep their own behaviour. */
-  addEventListener('touchstart', e => {
-    touchY = null;
-    if (!opened || e.touches.length !== 1 || e.target.closest('.tile canvas, .music')) return;
-    stop();
-    touchY = e.touches[0].clientY; touchT = e.timeStamp; flick = 0;
-  }, { passive: true });
-  addEventListener('touchmove', e => {
-    if (touchY === null || e.touches.length !== 1) return;
-    e.preventDefault();
-    const y = e.touches[0].clientY, d = touchY - y;
-    flick = d / Math.max(8, e.timeStamp - touchT);
-    touchY = y; touchT = e.timeStamp;
-    glide(d);
-  }, { passive: false });
-  addEventListener('touchend', e => {
-    if (touchY === null) return;
-    touchY = null;
-    if (Math.abs(flick) > .3 && e.timeStamp - touchT < 90) glide(flick * 250);
-  }, { passive: true });
-
-  /* Mouse wheel / trackpad and keyboard. */
-  addEventListener('wheel', e => {
-    if (!opened || e.ctrlKey) return;
-    e.preventDefault();
-    glide(e.deltaY * (e.deltaMode === 1 ? 32 : e.deltaMode === 2 ? innerHeight : 1));
-  }, { passive: false });
-  addEventListener('keydown', e => {
-    if (!opened || e.target.closest('a,button,input,textarea')) return;
-    const page = innerHeight * .8;
-    const d = { ArrowDown: 80, ArrowUp: -80, PageDown: page, PageUp: -page, ' ': e.shiftKey ? -page : page }[e.key];
-    if (d === undefined) return;
-    e.preventDefault();
-    glide(d);
-  });
-  /* A tap or click (e.g. the top bar) takes over from any glide in progress. */
-  addEventListener('pointerdown', stop, { passive: true });
-}
-
 $('cue').addEventListener('click', e => { e.preventDefault(); $('royal').scrollIntoView({ behavior: 'smooth' }); });
 
 /* ---------- Scratch cards: rub the wine cover away; a tap clears it at once ---------- */

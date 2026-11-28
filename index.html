@@ -68,6 +68,17 @@ button{background:none;border:0;cursor:pointer}
 .kamal{left:21%;width:58%;bottom:-2svh}
 .skip{z-index:4;position:absolute;right:10px;top:max(10px,env(safe-area-inset-top));color:var(--wine);font-size:.6rem;padding:.5rem .8rem;border-radius:99px;background:#f7efdfd9;box-shadow:0 0 0 1px #c9a25c88}
 
+/* ---------- Tap to begin: browsers only allow sound after a tap ---------- */
+.begin{position:absolute;inset:0;z-index:6;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px;background:var(--ivory);text-align:center;transition:opacity .6s}
+.begin[hidden]{display:none}
+.begin.out{opacity:0;pointer-events:none}
+.begin-ring{width:112px;height:112px;border-radius:50%;border:1.5px solid var(--gold);box-shadow:0 0 0 6px var(--ivory),0 0 0 7.5px var(--gold);display:grid;place-items:center;background:radial-gradient(circle,#fff,#fff0 75%);animation:breathe 2.4s ease-in-out infinite}
+.begin-ring img{width:62%}
+@keyframes breathe{50%{transform:scale(1.06)}}
+.begin-shri{font:700 .68rem var(--caps);letter-spacing:.24em;color:var(--rose)}
+.begin-btn{background:var(--wine);color:var(--cream);border-radius:99px;padding:.95rem 1.8rem;box-shadow:0 10px 24px #5c102040}
+.begin-hint{font-style:italic;font-size:1rem;opacity:.75}
+
 /* ---------- Announcement bar: slides in once the invite opens ---------- */
 .announce{position:fixed;top:0;left:0;right:0;z-index:45;display:flex;align-items:center;justify-content:center;gap:6px;
   min-height:28px;padding:max(4px,env(safe-area-inset-top)) 12px 4px;background:var(--wine-dk);color:#fbf5ecd9;border-bottom:1px solid #c9a25c66;
@@ -350,6 +361,12 @@ footer{background:var(--wine-dk);color:#fbf5ecaa;text-align:center;font-style:it
     <p class="when">Tuesday, 26 January 2027</p>
     <button class="open-btn" id="openBtn">Open invitation</button>
     <button class="skip" id="skip">Skip</button>
+  </div>
+  <div class="begin" id="begin">
+    <div class="begin-ring"><img src="ganesh-gold.webp" alt="Shri Ganesh" width="180" height="206"></div>
+    <p class="begin-shri">Shri Ganeshaya Namah</p>
+    <button class="begin-btn" id="beginBtn">Tap to begin</button>
+    <p class="begin-hint">Turn your sound on</p>
   </div>
 </div>
 <div class="petals" id="petals" aria-hidden="true"></div>
@@ -708,29 +725,27 @@ if (motion) {
   $('scene').addEventListener('pointerdown', e => { if (build.progress() < 1 && e.target.id !== 'skip') build.timeScale(5); });
 }
 
-/* ---------- Ganesh vandana plays while the opening scene builds ---------- */
+/* ---------- Tap to begin: Ganesh vandana plays while the opening scene builds ---------- */
 const introSong = $('introSong');
 const sceneReady = Promise.all([document.fonts.ready, ...[...document.querySelectorAll('.scene img')].map(img => img.decode().catch(() => {}))]);
-if (motion) Promise.race([sceneReady, new Promise(r => setTimeout(r, 1500))]).then(() => { if (!opened) build.play(); });
-
-/* The wedding song has to be started once inside a real tap so it can play later on its own (iPhone). */
-let unlocked = false;
-function unlockSong() {
-  if (unlocked || opened || song.error) return;
-  unlocked = true;
-  song.muted = true;
-  song.play().then(() => { if (!opened) { song.pause(); song.currentTime = 0; } song.muted = false; })
-    .catch(() => { unlocked = false; song.muted = false; });
+let started = false;
+function startScene() {
+  if (started) return;
+  started = true;
+  const begin = $('begin');
+  begin.classList.add('out');
+  setTimeout(() => { begin.hidden = true; }, 600);
+  if (introSong.paused && !introSong.error) introSong.play().catch(() => {});
+  /* Unlock the wedding song inside this tap, so it can start later without another one (iPhone). */
+  if (!song.error) {
+    song.muted = true;
+    song.play().then(() => { if (!opened) { song.pause(); song.currentTime = 0; } song.muted = false; }).catch(() => { song.muted = false; });
+  }
+  if (motion) Promise.race([sceneReady, new Promise(r => setTimeout(r, 1500))]).then(() => build.play());
 }
-
-/* Phones block sound until the guest touches the screen: then the Ganesh vandana begins. */
-const GESTURES = ['click', 'touchend', 'keydown'];
-function onFirstTap(e) {
-  if (opened || (e.target instanceof Element && e.target.closest('#openBtn, #skip'))) return;
-  introSong.play().then(() => GESTURES.forEach(t => removeEventListener(t, onFirstTap, true))).catch(() => {});
-  unlockSong();
-}
-introSong.play().then(unlockSong).catch(() => GESTURES.forEach(t => addEventListener(t, onFirstTap, true)));
+$('begin').addEventListener('click', startScene);
+/* Where the browser allows sound without a tap, skip the begin screen. */
+introSong.play().then(startScene).catch(() => {});
 
 function fadeOut(a) {
   if (a.paused) return;

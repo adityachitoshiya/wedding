@@ -66,6 +66,29 @@ button{background:none;border:0;cursor:pointer}
 .kamal{left:21%;width:58%;bottom:-2svh}
 .skip{z-index:4;position:absolute;right:10px;top:max(10px,env(safe-area-inset-top));color:var(--wine);font-size:.6rem;padding:.5rem .8rem;border-radius:99px;background:#f7efdfd9;box-shadow:0 0 0 1px #c9a25c88}
 
+/* ---------- Tap to begin: browsers only allow sound after a tap ---------- */
+.begin{position:absolute;inset:0;z-index:6;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px;background:var(--ivory);text-align:center;transition:opacity .6s}
+.begin[hidden]{display:none}
+.begin.out{opacity:0;pointer-events:none}
+.begin-ring{width:112px;height:112px;border-radius:50%;border:1.5px solid var(--gold);box-shadow:0 0 0 6px var(--ivory),0 0 0 7.5px var(--gold);display:grid;place-items:center;background:radial-gradient(circle,#fff,#fff0 75%);animation:breathe 2.4s ease-in-out infinite}
+.begin-ring img{width:62%}
+@keyframes breathe{50%{transform:scale(1.06)}}
+.begin-shri{font:700 .68rem var(--caps);letter-spacing:.24em;color:var(--rose)}
+.begin-btn{background:var(--wine);color:var(--cream);border-radius:99px;padding:.95rem 1.8rem;box-shadow:0 10px 24px #5c102040}
+.begin-hint{font-style:italic;font-size:1rem;opacity:.75}
+
+/* ---------- Announcement bar: slides in once the invite opens ---------- */
+.announce{position:fixed;top:0;left:0;right:0;z-index:45;display:flex;align-items:center;justify-content:center;gap:6px;
+  min-height:28px;padding:max(4px,env(safe-area-inset-top)) 12px 4px;background:var(--wine-dk);color:#fbf5ecd9;border-bottom:1px solid #c9a25c66;
+  font:italic 500 .82rem/1.2 var(--body);letter-spacing:0;text-decoration:none;box-shadow:0 2px 10px #0004;
+  transform:translateY(-110%);transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+/* Shown once the invite is open; tucks away while scrolling and returns when scrolling stops. */
+.announce.show{transform:none}
+.announce b{font:700 .62rem var(--caps);letter-spacing:.16em;color:var(--gold-lt);font-style:normal}
+.announce svg{width:12px;height:12px;flex:none;color:var(--gold-lt)}
+.announce .short{display:none}
+@media (max-width:360px){.announce .long{display:none}.announce .short{display:inline}}
+
 /* ---------- Music toggle ---------- */
 .music{position:fixed;right:14px;bottom:max(16px,env(safe-area-inset-bottom));z-index:40;width:46px;height:46px;border-radius:50%;background:var(--wine);color:var(--gold-lt);
   box-shadow:0 6px 18px #0005,inset 0 0 0 1.5px var(--gold);display:grid;place-items:center}
@@ -75,6 +98,15 @@ button{background:none;border:0;cursor:pointer}
 .music.on .bars i{animation:eq .9s ease-in-out infinite alternate}
 .music .bars i:nth-child(2){animation-delay:-.3s}.music .bars i:nth-child(3){animation-delay:-.6s}
 @keyframes eq{to{transform:scaleY(1)}}
+
+/* long press on the music button: auto scroll */
+.music{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.music.auto{box-shadow:0 0 0 3px var(--gold-lt),0 6px 18px #0005}
+.toast{position:fixed;right:14px;bottom:calc(max(16px,env(safe-area-inset-bottom)) + 56px);z-index:40;background:var(--wine-dk);color:var(--gold-lt);
+  font:700 .62rem var(--caps);letter-spacing:.14em;padding:.6rem .9rem;border-radius:99px;box-shadow:0 6px 18px #0005;opacity:0;transform:translateY(8px);transition:.3s;pointer-events:none}
+.toast.on{opacity:1;transform:none}
+.music.hinting{animation:nudge 1.2s ease-in-out infinite}
+@keyframes nudge{50%{transform:scale(1.14);box-shadow:0 0 0 5px #e8cf9899,0 6px 18px #0005}}
 
 /* falling petals */
 .petals{position:fixed;inset:0;pointer-events:none;z-index:20;overflow:hidden}
@@ -222,10 +254,6 @@ html.motion .ev{width:calc(min(100vw,460px) * .82)}
 .ev li b{font:700 .8rem var(--caps);letter-spacing:.06em;color:var(--wine)}
 .ev li i{flex:1;border-bottom:1px dotted #c9a25caa;transform:translateY(-4px)}
 .ev li span{font-style:italic;white-space:nowrap}
-.dots{display:none;justify-content:center;gap:8px;margin-top:22px}
-html.motion .dots{display:flex}
-.dots i{width:8px;height:8px;border-radius:50%;border:1px solid var(--gold);transition:background .3s}
-.dots i.on{background:var(--gold)}
 
 /* ---------- 6. Venue with the chhatri ---------- */
 .venue{background:linear-gradient(var(--ivory),var(--paper))}
@@ -289,7 +317,6 @@ footer{background:var(--wine-dk);color:#fbf5ecaa;text-align:center;font-style:it
   .ev .day{font-size:2rem}
   .ev ul{margin-top:8px}
   .ev li{padding:6px 0}
-  .dots{margin-top:14px}
 }
 /* Narrow phones: keep each event and its time on one line inside the card */
 @media (max-width:370px){
@@ -333,10 +360,19 @@ footer{background:var(--wine-dk);color:#fbf5ecaa;text-align:center;font-style:it
     <button class="open-btn" id="openBtn">Open invitation</button>
     <button class="skip" id="skip">Skip</button>
   </div>
+  <div class="begin" id="begin">
+    <div class="begin-ring"><img src="ganesh-gold.webp" alt="Shri Ganesh" width="180" height="206"></div>
+    <p class="begin-shri">Shri Ganeshaya Namah</p>
+    <button class="begin-btn" id="beginBtn">Tap to begin</button>
+    <p class="begin-hint">Turn your sound on</p>
+  </div>
 </div>
 <div class="petals" id="petals" aria-hidden="true"></div>
+<a class="announce" id="announce" href="#credit"><span class="long">This wedding invitation is designed by</span><span class="short">Designed by</span> <b>Varaha Studio</b><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
 
 <!-- Add a song you have the rights to as music.mp3 next to this page; the button stays hidden until it loads. -->
+<p class="toast" id="toast" role="status"></p>
+<audio id="introSong" src="ganesh-intro.mp3" preload="auto"></audio>
 <audio id="song" src="music.mp3" preload="metadata" loop></audio>
 <button class="music" id="music" aria-label="Play music" aria-pressed="false" hidden><span class="bars"><i></i><i></i><i></i></span></button>
 
@@ -481,7 +517,6 @@ footer{background:var(--wine-dk);color:#fbf5ecaa;text-align:center;font-style:it
         </ul>
       </article>
     </div>
-    <div class="dots" id="dots" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
   </section>
 
   <!-- 6. Venue -->
@@ -531,7 +566,7 @@ footer{background:var(--wine-dk);color:#fbf5ecaa;text-align:center;font-style:it
   </section>
   <footer>
     <p>Kindly accept this as a personal invitation, for the ladies of your family too.</p>
-    <div class="credit">
+    <div class="credit" id="credit">
       <small>Digital invitation designed by</small>
       <a href="https://adityachitoshiya.in" target="_blank" rel="noopener noreferrer">Varaha Studio</a>
       <span class="by">by Aditya Chitoshiya</span>
@@ -598,7 +633,62 @@ function setMusic(on) {
   if (on) song.play().then(() => { musicBtn.classList.add('on'); musicBtn.setAttribute('aria-pressed', 'true'); musicBtn.setAttribute('aria-label', 'Pause music'); }).catch(() => {});
   else { song.pause(); musicBtn.classList.remove('on'); musicBtn.setAttribute('aria-pressed', 'false'); musicBtn.setAttribute('aria-label', 'Play music'); }
 }
-musicBtn.addEventListener('click', () => setMusic(song.paused));
+
+/* ---------- Long press on the music button toggles a gentle auto scroll ---------- */
+const AUTO_SPEED = 140;                    /* px per second, a comfortable reading pace */
+let autoFrame = 0, autoPos = 0, autoLast = 0, pressTimer = 0, toastTimer = 0, longPressed = false;
+function toast(text, ms = 1800) {
+  const t = $('toast');
+  t.textContent = text;
+  t.classList.add('on');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { t.classList.remove('on'); musicBtn.classList.remove('hinting'); }, ms);
+}
+/* Shown once after the invite opens, so guests learn about the long press. */
+function showHint() {
+  if (musicBtn.hidden || autoFrame) return;
+  musicBtn.classList.add('hinting');
+  toast('Long press for auto scroll \u2193', 6000);
+}
+function autoStop() {
+  if (!autoFrame) return;
+  cancelAnimationFrame(autoFrame);
+  autoFrame = 0;
+  musicBtn.classList.remove('auto');
+  toast('Auto scroll off');
+}
+function autoStep(now) {
+  const end = document.documentElement.scrollHeight - innerHeight;
+  autoPos = Math.min(end, autoPos + AUTO_SPEED * Math.min(.05, Math.max(0, (now - autoLast) / 1000)));
+  autoLast = now;
+  scrollTo(0, autoPos);
+  if (autoPos >= end) return autoStop();
+  autoFrame = requestAnimationFrame(autoStep);
+}
+function autoToggle() {
+  musicBtn.classList.remove('hinting');
+  if (autoFrame) return autoStop();
+  autoPos = scrollY;
+  autoLast = performance.now();
+  autoFrame = requestAnimationFrame(autoStep);
+  musicBtn.classList.add('auto');
+  toast('Auto scroll on');
+}
+musicBtn.addEventListener('pointerdown', () => {
+  longPressed = false;
+  clearTimeout(pressTimer);
+  pressTimer = setTimeout(() => { longPressed = true; autoToggle(); }, 550);
+});
+['pointerup', 'pointercancel', 'pointerleave'].forEach(type => musicBtn.addEventListener(type, () => clearTimeout(pressTimer)));
+musicBtn.addEventListener('contextmenu', e => e.preventDefault());
+musicBtn.addEventListener('click', () => {
+  if (longPressed) { longPressed = false; return; }   /* the long press already did its job */
+  setMusic(song.paused);
+});
+/* Any touch, wheel, key or click elsewhere hands control back to the guest. */
+['pointerdown', 'touchstart', 'wheel', 'keydown'].forEach(type => addEventListener(type, e => {
+  if (!(e.target instanceof Element) || !e.target.closest('.music')) autoStop();
+}, { capture: true, passive: true }));
 
 /* ---------- Opening scene: arch draws, garlands drop, Ganesh ji appears, then the names ---------- */
 let build = null;
@@ -629,17 +719,43 @@ if (motion) {
   gsap.set('.palace .tw.l img', { xPercent: -50, opacity: 0 });
   gsap.set('.palace .tw.r img', { xPercent: 50, opacity: 0 });
 
-  const ready = Promise.all([document.fonts.ready, ...[...document.querySelectorAll('.scene img')].map(img => img.decode().catch(() => {}))]);
-  Promise.race([ready, new Promise(r => setTimeout(r, 2500))]).then(() => build.play());
   /* A tap while the scene is still building speeds it to the end. */
   $('scene').addEventListener('pointerdown', e => { if (build.progress() < 1 && e.target.id !== 'skip') build.timeScale(5); });
+}
+
+/* ---------- Tap to begin: Ganesh vandana plays while the opening scene builds ---------- */
+const introSong = $('introSong');
+const sceneReady = Promise.all([document.fonts.ready, ...[...document.querySelectorAll('.scene img')].map(img => img.decode().catch(() => {}))]);
+let started = false;
+function startScene() {
+  if (started) return;
+  started = true;
+  const begin = $('begin');
+  begin.classList.add('out');
+  setTimeout(() => { begin.hidden = true; }, 600);
+  if (introSong.paused && !introSong.error) introSong.play().catch(() => {});
+  if (motion) Promise.race([sceneReady, new Promise(r => setTimeout(r, 1500))]).then(() => build.play());
+}
+$('begin').addEventListener('click', startScene);
+/* Where the browser allows sound without a tap, skip the begin screen. */
+introSong.play().then(startScene).catch(() => {});
+
+function fadeOut(a) {
+  if (a.paused) return;
+  if (!window.gsap) return a.pause();
+  gsap.to(a, { volume: 0, duration: .8, onComplete: () => { a.pause(); a.volume = 1; } });
 }
 
 let opened = false;
 function open() {
   if (opened) return;
   opened = true;
-  if (!song.error) setMusic(true); /* the tap is the user gesture browsers need for sound */
+  /* Ganesh vandana fades out and the wedding song takes over (the tap allows sound). */
+  fadeOut(introSong);
+  if (!song.error) {
+    if (window.gsap) { song.volume = 0; gsap.to(song, { volume: 1, duration: 1.2, delay: .3 }); }
+    setMusic(true);
+  }
   let finished = false;
   const finish = () => {
     if (finished) return;
@@ -647,6 +763,8 @@ function open() {
     $('intro').hidden = true;
     document.body.classList.remove('locked');
     petals(10);
+    setTimeout(() => $('announce').classList.add('show'), 500);
+    setTimeout(showHint, 1800);
     if (motion) ScrollTrigger.refresh();
   };
   if (!motion) return finish();
@@ -668,6 +786,83 @@ function open() {
 }
 $('openBtn').addEventListener('click', open);
 $('skip').addEventListener('click', open);
+
+/* Announcement bar: hides while scrolling down, shows on scrolling up and whenever scrolling stops. */
+let barTimer, lastY = scrollY;
+addEventListener('scroll', () => {
+  if (!opened) return;
+  const bar = $('announce'), y = scrollY;
+  if (y < lastY - 2) bar.classList.add('show');
+  else if (y > lastY + 2) bar.classList.remove('show');
+  lastY = y;
+  clearTimeout(barTimer);
+  barTimer = setTimeout(() => bar.classList.add('show'), 350);
+}, { passive: true });
+
+/* Announcement bar: glide all the way down to the studio credit. */
+$('announce').addEventListener('click', e => { e.preventDefault(); scrollTo({ top: document.documentElement.scrollHeight, behavior: 'smooth' }); });
+
+/* ---------- Scroll speed limit: however hard the guest flicks, the page glides gently ---------- */
+if (motion) {
+  const MAX_SPEED = 800;                    /* px per second, about one phone screen */
+  const maxLead = () => innerHeight * .8;   /* how far the page may still travel after the finger stops */
+  let pos = 0, target = null, frame = 0, last = 0;
+  let touchY = null, touchT = 0, flick = 0;
+
+  const stop = () => { cancelAnimationFrame(frame); frame = 0; target = null; };
+  function step(now) {
+    const dt = Math.min(.05, Math.max(0, (now - last) / 1000)); last = now;
+    const cap = MAX_SPEED * dt;
+    pos += Math.max(-cap, Math.min(cap, (target - pos) * Math.min(1, dt * 10)));
+    scrollTo(0, pos);
+    if (Math.abs(target - pos) > .6) frame = requestAnimationFrame(step); else stop();
+  }
+  function glide(delta) {
+    if (target === null) { pos = target = scrollY; }
+    const end = document.documentElement.scrollHeight - innerHeight;
+    target = Math.max(pos - maxLead(), Math.min(pos + maxLead(), target + delta));
+    target = Math.max(0, Math.min(end, target));
+    if (!frame) { last = performance.now(); frame = requestAnimationFrame(step); }
+  }
+
+  /* Touch: scratch cards and pinch-zoom keep their own behaviour. */
+  addEventListener('touchstart', e => {
+    touchY = null;
+    if (!opened || e.touches.length !== 1 || e.target.closest('.tile canvas, .music')) return;
+    stop();
+    touchY = e.touches[0].clientY; touchT = e.timeStamp; flick = 0;
+  }, { passive: true });
+  addEventListener('touchmove', e => {
+    if (touchY === null || e.touches.length !== 1) return;
+    e.preventDefault();
+    const y = e.touches[0].clientY, d = touchY - y;
+    flick = d / Math.max(8, e.timeStamp - touchT);
+    touchY = y; touchT = e.timeStamp;
+    glide(d);
+  }, { passive: false });
+  addEventListener('touchend', e => {
+    if (touchY === null) return;
+    touchY = null;
+    if (Math.abs(flick) > .3 && e.timeStamp - touchT < 90) glide(flick * 250);
+  }, { passive: true });
+
+  /* Mouse wheel / trackpad and keyboard. */
+  addEventListener('wheel', e => {
+    if (!opened || e.ctrlKey) return;
+    e.preventDefault();
+    glide(e.deltaY * (e.deltaMode === 1 ? 32 : e.deltaMode === 2 ? innerHeight : 1));
+  }, { passive: false });
+  addEventListener('keydown', e => {
+    if (!opened || e.target.closest('a,button,input,textarea')) return;
+    const page = innerHeight * .8;
+    const d = { ArrowDown: 80, ArrowUp: -80, PageDown: page, PageUp: -page, ' ': e.shiftKey ? -page : page }[e.key];
+    if (d === undefined) return;
+    e.preventDefault();
+    glide(d);
+  });
+  /* A tap or click (e.g. the top bar) takes over from any glide in progress. */
+  addEventListener('pointerdown', stop, { passive: true });
+}
 
 $('cue').addEventListener('click', e => { e.preventDefault(); $('royal').scrollIntoView({ behavior: 'smooth' }); });
 
@@ -765,14 +960,13 @@ if (motion) {
   gsap.fromTo('.date-sec .mor', { xPercent: 70, opacity: 0 }, { xPercent: 0, opacity: 1, ease: 'none', scrollTrigger: { trigger: '.count', start: 'top 95%', end: 'top 55%', scrub: .6 } });
 
   /* 5. Celebrations: the section pins and the three day cards slide sideways. */
-  const track = $('track'), dots = [...$('dots').children];
+  const track = $('track');
   const distance = () => track.scrollWidth - track.parentElement.clientWidth;
   const slide = gsap.to(track, {
     x: () => -distance(), ease: 'none',
     scrollTrigger: {
       trigger: '#events', start: () => $('events').offsetHeight > innerHeight ? 'bottom bottom' : 'top top',
-      end: () => '+=' + distance(), pin: true, scrub: 1, anticipatePin: 1, invalidateOnRefresh: true,
-      onUpdate: st => { const i = Math.round(st.progress * (dots.length - 1)); dots.forEach((d, n) => d.classList.toggle('on', n === i)); }
+      end: () => '+=' + distance(), pin: true, scrub: 1, anticipatePin: 1, invalidateOnRefresh: true
     }
   });
   gsap.utils.toArray('.ev').forEach(ev => {

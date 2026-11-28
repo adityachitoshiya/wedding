@@ -78,7 +78,7 @@ button{background:none;border:0;cursor:pointer}
 
 /* falling petals */
 .petals{position:fixed;inset:0;pointer-events:none;z-index:20;overflow:hidden}
-.petals i{position:absolute;top:-30px;width:14px;height:10px;border-radius:70% 0 70% 0;background:linear-gradient(135deg,#d8455f,#8e1630);opacity:.85;animation:fall linear infinite}
+.petals i{position:absolute;top:-30px;will-change:transform;width:14px;height:10px;border-radius:70% 0 70% 0;background:linear-gradient(135deg,#d8455f,#8e1630);opacity:.85;animation:fall linear infinite}
 @keyframes fall{to{transform:translate3d(var(--dx),110vh,0) rotate(720deg)}}
 
 /* =================== Inside the invitation =================== */
@@ -143,6 +143,12 @@ html.motion .hint2{display:block}
 .door .genda{position:absolute;top:-4px;width:78%;transform-origin:50% 0;animation:sway 3.2s ease-in-out infinite alternate;filter:drop-shadow(0 8px 10px #0007)}
 .door.r .genda{animation-delay:-1.6s}
 @keyframes sway{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
+/* Garlands sway on the compositor (CSS), not frame-by-frame in JavaScript. */
+.scene .toran img,.toran-row img,.door .genda{will-change:transform}
+.sway{animation:sway 3.4s ease-in-out infinite alternate}
+.sway:nth-child(2n){animation-delay:-1.3s}.sway:nth-child(3n){animation-delay:-2.2s}
+/* Scroll-driven pieces get their own layer so moving them never repaints the page. */
+.palace .mahal-wrap,.palace .tw,.palace .copy,.door,.ph,.letter,.track,.side,.couple .hero-jodi,.couple .phere,.venue .chhatri,.date-sec .mor,.pair img{will-change:transform}
 .door .knock{position:absolute;top:52%;width:26px;height:26px;border-radius:50%;border:3px solid var(--gold)}
 .door.l .knock{right:14px}.door.r .knock{left:14px}
 .royal .hint2{position:absolute;bottom:4svh;left:0;right:0;z-index:4;color:var(--gold-lt);font:700 .7rem var(--caps);letter-spacing:.3em}
@@ -542,7 +548,7 @@ footer{background:var(--wine-dk);color:#fbf5ecaa;text-align:center;font-style:it
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script>
 const WEDDING = new Date('2027-01-26T17:00:00+05:30');
-const MAX_PETALS = 40;
+const MAX_PETALS = 18;
 const $ = id => document.getElementById(id);
 const hasGsap = !!(window.gsap && window.ScrollTrigger);
 const motion = hasGsap && !matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -551,15 +557,23 @@ if (motion) {
   gsap.registerPlugin(ScrollTrigger);
   /* Keep animations on real time: on a slow phone they skip frames instead of slowing down. */
   gsap.ticker.lagSmoothing(0);
+  /* The phone address bar hiding/showing must not re-measure pins mid-scroll. */
+  ScrollTrigger.config({ ignoreMobileResize: true });
+  ScrollTrigger.clearScrollMemory('manual');
 }
 
 /* Always start at the top, so a reload never lands mid-page behind the opening scene. */
 if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
 scrollTo(0, 0);
+addEventListener('beforeunload', () => scrollTo(0, 0));
+/* Coming back via the browser's back/forward cache would show the page mid-way: reload it fresh. */
+addEventListener('pageshow', e => { if (e.persisted) location.reload(); });
 
 /* After a toran drops it keeps swaying gently. */
 function swayToran() {
-  gsap.to(this.targets(), { rotate: 3, duration: 1.8, ease: 'sine.inOut', yoyo: true, repeat: -1, stagger: { each: .2, from: 'random' } });
+  const els = this.targets();
+  gsap.set(els, { clearProps: 'transform' });
+  els.forEach(el => el.classList.add('sway'));
 }
 
 function petals(n) {
@@ -606,7 +620,7 @@ if (motion) {
     .fromTo('.scene .names2', { clipPath: 'inset(-20% 100% -20% 0)' }, { clipPath: 'inset(-20% 0% -20% 0)', duration: 1.4, ease: 'power1.inOut' }, 3.1)
     .from('.scene .when', { opacity: 0, y: 10, duration: .6 }, 4.1)
     .from('.open-btn', { opacity: 0, y: 16, duration: .6 }, 4.4)
-    .add(() => gsap.to('.scene .toran img', { rotate: 3, duration: 1.7, ease: 'sine.inOut', yoyo: true, repeat: -1, stagger: .35 }), 1.6);
+    .add(() => { const t = document.querySelectorAll('.scene .toran img'); gsap.set(t, { clearProps: 'transform' }); t.forEach(el => el.classList.add('sway')); }, 2.1);
 
   /* The palace page waits behind the opening scene, ready to animate in. */
   gsap.set('.palace .in', { opacity: 0, y: 18 });
@@ -632,13 +646,14 @@ function open() {
     finished = true;
     $('intro').hidden = true;
     document.body.classList.remove('locked');
-    petals(16);
+    petals(10);
     if (motion) ScrollTrigger.refresh();
   };
   if (!motion) return finish();
   /* Never leave a guest stuck on the opening if frames are dropped: open the page on time regardless. */
   setTimeout(finish, 1700);
   build.progress(1);
+  document.querySelectorAll('.scene .toran img').forEach(el => el.classList.remove('sway'));
   gsap.timeline()
     .to('.scene > :not(.lines):not(.toran)', { opacity: 0, y: -24, duration: .45, stagger: .04, ease: 'power2.in' }, 0)
     .to('.scene .toran img', { yPercent: -140, duration: .6, ease: 'power2.in', stagger: .08 }, 0)
@@ -677,7 +692,7 @@ document.querySelectorAll('.tile').forEach(tile => {
   function done() {
     if (tile.classList.contains('done')) return;
     tile.classList.add('done');
-    if (++revealed === 3) { $('afterScratch').classList.add('on'); petals(10); }
+    if (++revealed === 3) { $('afterScratch').classList.add('on'); petals(6); }
   }
   function rub(e) {
     const r = cv.getBoundingClientRect();
@@ -703,7 +718,7 @@ setInterval(() => { if (!document.hidden) tick(); }, 1000);
 
 $('yes').addEventListener('click', () => {
   $('reply').textContent = 'We can’t wait to see you!';
-  petals(20);
+  petals(8);
 });
 
 /* ---------- Scroll animations. Without GSAP or with reduced motion, everything stays visible ---------- */
@@ -715,7 +730,7 @@ if (motion) {
   });
 
   /* 1. Palace: as you scroll away the palace sinks, the trees part and the names drift up. */
-  const leave = { trigger: '.palace', start: 'top top', end: 'bottom top', scrub: true };
+  const leave = { trigger: '.palace', start: 'top top', end: 'bottom top', scrub: .6 };
   gsap.to('.palace .mahal-wrap', { yPercent: 18, ease: 'none', scrollTrigger: leave });
   gsap.to('.palace .tw.l', { xPercent: -45, ease: 'none', scrollTrigger: leave });
   gsap.to('.palace .tw.r', { xPercent: 45, ease: 'none', scrollTrigger: leave });
@@ -723,30 +738,31 @@ if (motion) {
   gsap.to('.cue', { y: 6, duration: 1, ease: 'sine.inOut', yoyo: true, repeat: -1 });
 
   /* 2. Royal entrance: the gates open and the photo frames rise and fan out. */
-  gsap.timeline({ scrollTrigger: { trigger: '#royal', start: 'top top', end: '+=180%', pin: true, scrub: 1 } })
+  gsap.timeline({ scrollTrigger: { trigger: '#royal', start: 'top top', end: '+=300%', pin: true, scrub: 1.2, anticipatePin: 1 } })
     .to('.hint2', { opacity: 0, duration: .1 }, 0)
     .to('.door.l', { xPercent: -100, rotateY: 35, transformOrigin: 'left center', duration: 1, ease: 'power2.inOut' }, 0)
     .to('.door.r', { xPercent: 100, rotateY: -35, transformOrigin: 'right center', duration: 1, ease: 'power2.inOut' }, 0)
     .fromTo('.royal .glow', { scale: .3, opacity: 0 }, { scale: 1, opacity: 1, duration: 1 }, .2)
     .fromTo('.rays', { opacity: 0, scale: .8 }, { opacity: .18, scale: 1, duration: 1 }, .2)
     .fromTo('.royal .title', { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: .5 }, .4)
-    .fromTo('.ph', { y: 300, scale: .5, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: 1, stagger: .15, ease: 'back.out(1.4)' }, .45)
-    .to('.ph:nth-child(1)', { xPercent: -38, rotate: -8, duration: .7 }, 1.5)
-    .to('.ph:nth-child(3)', { xPercent: 38, rotate: 8, duration: .7 }, 1.5)
-    .to('.ph:nth-child(2)', { y: -14, scale: 1.06, duration: .7 }, 1.5);
+    .fromTo('.ph', { y: 300, scale: .5, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: 1.4, stagger: .3, ease: 'back.out(1.2)' }, .5)
+    .to('.ph:nth-child(1)', { xPercent: -38, rotate: -8, duration: 1.1 }, 2.4)
+    .to('.ph:nth-child(3)', { xPercent: 38, rotate: 8, duration: 1.1 }, 2.4)
+    .to('.ph:nth-child(2)', { y: -14, scale: 1.06, duration: 1.1 }, 2.4)
+    .to({}, { duration: .6 });
 
   /* 3. The varmala swings down and the letter slides out of its envelope. */
-  gsap.fromTo('.letterbox .vm', { y: -90, rotate: -10, opacity: 0 }, { y: 0, rotate: 0, opacity: 1, ease: 'none', scrollTrigger: { trigger: '.letterbox', start: 'top 85%', end: 'top 35%', scrub: true } });
-  gsap.fromTo('.letter', { y: 0 }, { y: -150, ease: 'none', scrollTrigger: { trigger: '#pocket', start: 'top 85%', end: 'top 25%', scrub: true } });
+  gsap.fromTo('.letterbox .vm', { y: -90, rotate: -10, opacity: 0 }, { y: 0, rotate: 0, opacity: 1, ease: 'none', scrollTrigger: { trigger: '.letterbox', start: 'top 85%', end: 'top 35%', scrub: .6 } });
+  gsap.fromTo('.letter', { y: 0 }, { y: -150, ease: 'none', scrollTrigger: { trigger: '#pocket', start: 'top 85%', end: 'top 25%', scrub: .6 } });
 
   /* Bride & groom: the couple rises into view, cards glide in from either side, the pheras glow. */
-  gsap.fromTo('.couple .hero-jodi', { y: 50, scale: .88, opacity: 0 }, { y: 0, scale: 1, opacity: 1, ease: 'none', scrollTrigger: { trigger: '.couple .hero-jodi', start: 'top 100%', end: 'top 55%', scrub: true } });
-  gsap.fromTo('.couple .phere', { y: 40, opacity: 0 }, { y: 0, opacity: 1, ease: 'none', scrollTrigger: { trigger: '.couple .phere', start: 'top 100%', end: 'top 60%', scrub: true } });
-  gsap.fromTo('.side.groom', { xPercent: -18, opacity: 0 }, { xPercent: 0, opacity: 1, ease: 'none', scrollTrigger: { trigger: '.side.groom', start: 'top 95%', end: 'top 60%', scrub: true } });
-  gsap.fromTo('.side.bride', { xPercent: 18, opacity: 0 }, { xPercent: 0, opacity: 1, ease: 'none', scrollTrigger: { trigger: '.side.bride', start: 'top 95%', end: 'top 60%', scrub: true } });
+  gsap.fromTo('.couple .hero-jodi', { y: 50, scale: .88, opacity: 0 }, { y: 0, scale: 1, opacity: 1, ease: 'none', scrollTrigger: { trigger: '.couple .hero-jodi', start: 'top 100%', end: 'top 55%', scrub: .6 } });
+  gsap.fromTo('.couple .phere', { y: 40, opacity: 0 }, { y: 0, opacity: 1, ease: 'none', scrollTrigger: { trigger: '.couple .phere', start: 'top 100%', end: 'top 60%', scrub: .6 } });
+  gsap.fromTo('.side.groom', { xPercent: -18, opacity: 0 }, { xPercent: 0, opacity: 1, ease: 'none', scrollTrigger: { trigger: '.side.groom', start: 'top 95%', end: 'top 60%', scrub: .6 } });
+  gsap.fromTo('.side.bride', { xPercent: 18, opacity: 0 }, { xPercent: 0, opacity: 1, ease: 'none', scrollTrigger: { trigger: '.side.bride', start: 'top 95%', end: 'top 60%', scrub: .6 } });
 
   /* 4. The peacock walks in beside the countdown. */
-  gsap.fromTo('.date-sec .mor', { xPercent: 70, opacity: 0 }, { xPercent: 0, opacity: 1, ease: 'none', scrollTrigger: { trigger: '.count', start: 'top 95%', end: 'top 55%', scrub: true } });
+  gsap.fromTo('.date-sec .mor', { xPercent: 70, opacity: 0 }, { xPercent: 0, opacity: 1, ease: 'none', scrollTrigger: { trigger: '.count', start: 'top 95%', end: 'top 55%', scrub: .6 } });
 
   /* 5. Celebrations: the section pins and the three day cards slide sideways. */
   const track = $('track'), dots = [...$('dots').children];
@@ -755,7 +771,7 @@ if (motion) {
     x: () => -distance(), ease: 'none',
     scrollTrigger: {
       trigger: '#events', start: () => $('events').offsetHeight > innerHeight ? 'bottom bottom' : 'top top',
-      end: () => '+=' + distance(), pin: true, scrub: 1, invalidateOnRefresh: true,
+      end: () => '+=' + distance(), pin: true, scrub: 1, anticipatePin: 1, invalidateOnRefresh: true,
       onUpdate: st => { const i = Math.round(st.progress * (dots.length - 1)); dots.forEach((d, n) => d.classList.toggle('on', n === i)); }
     }
   });
@@ -767,18 +783,16 @@ if (motion) {
   });
 
   /* 6. The chhatri rises into place above the venue. */
-  gsap.fromTo('.venue .chhatri', { y: 80, scale: .85, opacity: 0 }, { y: 0, scale: 1, opacity: 1, ease: 'none', scrollTrigger: { trigger: '.venue .chhatri', start: 'top 100%', end: 'top 45%', scrub: true } });
+  gsap.fromTo('.venue .chhatri', { y: 80, scale: .85, opacity: 0 }, { y: 0, scale: 1, opacity: 1, ease: 'none', scrollTrigger: { trigger: '.venue .chhatri', start: 'top 100%', end: 'top 45%', scrub: .6 } });
 
   /* Torans drop as you reach them; elephants walk in at the end. */
   gsap.utils.toArray('section:not(.palace) .toran-row').forEach(row => gsap.from(row.children, {
     yPercent: -120, duration: 1.1, ease: 'bounce.out', stagger: .1, onComplete: swayToran,
     scrollTrigger: { trigger: row.parentElement, start: 'top 80%' }
   }));
-  gsap.fromTo('.pair .el', { xPercent: -70, opacity: 0 }, { xPercent: 0, opacity: 1, ease: 'none', scrollTrigger: { trigger: '.pair', start: 'top bottom', end: 'bottom bottom', scrub: true } });
-  gsap.fromTo('.pair .er', { xPercent: 70, opacity: 0 }, { xPercent: 0, opacity: 1, ease: 'none', scrollTrigger: { trigger: '.pair', start: 'top bottom', end: 'bottom bottom', scrub: true } });
+  gsap.fromTo('.pair .el', { xPercent: -70, opacity: 0 }, { xPercent: 0, opacity: 1, ease: 'none', scrollTrigger: { trigger: '.pair', start: 'top bottom', end: 'bottom bottom', scrub: .6 } });
+  gsap.fromTo('.pair .er', { xPercent: 70, opacity: 0 }, { xPercent: 0, opacity: 1, ease: 'none', scrollTrigger: { trigger: '.pair', start: 'top bottom', end: 'bottom bottom', scrub: .6 } });
 
-  let rf;
-  document.querySelectorAll('img[loading="lazy"]').forEach(img => img.addEventListener('load', () => { clearTimeout(rf); rf = setTimeout(() => ScrollTrigger.refresh(), 200); }, { once: true }));
   document.fonts.ready.then(() => ScrollTrigger.refresh());
   addEventListener('load', () => ScrollTrigger.refresh());
 }

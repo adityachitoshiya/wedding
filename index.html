@@ -52,6 +52,8 @@ button{background:none;border:0;cursor:pointer}
 .scene .names2 span{font-size:1.9rem;color:var(--gold-dk);margin:0 .15em}
 .scene .when{font:700 .7rem var(--caps);letter-spacing:.22em;color:var(--rose);margin-top:6px}
 .open-btn{margin-top:16px;background:var(--wine);color:var(--cream);border-radius:99px;padding:.95rem 1.7rem;box-shadow:0 10px 24px #5c102040}
+.open-btn{transition:transform .25s,box-shadow .25s}
+.open-btn.pressed{transform:scale(.93)!important;box-shadow:0 3px 8px #5c102040}
 .scene .ring,.scene .shri,.scene .sv,.scene .guest,.scene .names2,.scene .when,.open-btn{position:relative;z-index:2}
 /* ground layer: trees, elephants facing each other, lotus in front */
 .ground{position:absolute;left:0;right:0;bottom:0;height:50svh;pointer-events:none;z-index:1}
@@ -734,6 +736,11 @@ function startScene() {
   begin.classList.add('out');
   setTimeout(() => { begin.hidden = true; }, 600);
   if (introSong.paused && !introSong.error) introSong.play().catch(() => {});
+  /* Unlock the wedding song inside this tap, so it can start later without another one (iPhone). */
+  if (!song.error) {
+    song.muted = true;
+    song.play().then(() => { if (!opened) { song.pause(); song.currentTime = 0; } song.muted = false; }).catch(() => { song.muted = false; });
+  }
   if (motion) Promise.race([sceneReady, new Promise(r => setTimeout(r, 1500))]).then(() => build.play());
 }
 $('begin').addEventListener('click', startScene);
@@ -785,6 +792,13 @@ function open() {
     .to('.palace .toran-row img', { yPercent: 0, duration: 1.1, ease: 'bounce.out', stagger: .1, onComplete: swayToran }, 1.1);
 }
 $('openBtn').addEventListener('click', open);
+
+/* When the Ganesh vandana finishes, the Open button presses itself. */
+introSong.addEventListener('ended', () => {
+  if (opened) return;
+  $('openBtn').classList.add('pressed');
+  setTimeout(open, 350);
+});
 $('skip').addEventListener('click', open);
 
 /* Announcement bar: hides while scrolling down, shows on scrolling up and whenever scrolling stops. */

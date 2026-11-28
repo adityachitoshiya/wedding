@@ -7,6 +7,11 @@
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#f7efdf">
 <title>Saransh &amp; Beena | Wedding Invitation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+<link rel="preload" as="image" href="ganesh-gold.webp">
+<link rel="preload" as="image" href="genda.webp">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Great+Vibes&display=swap" rel="stylesheet">
 <style>
 :root{
@@ -18,7 +23,7 @@
 *{margin:0;padding:0;box-sizing:border-box}
 body{background:var(--wine) var(--damask);color:var(--ink);font:500 1.2rem/1.65 var(--body);-webkit-font-smoothing:antialiased}
 body.locked{overflow:hidden;height:100svh}
-img{max-width:100%;display:block}
+img{max-width:100%;display:block;height:auto}
 a,button{font:700 .78rem var(--caps);letter-spacing:.14em;color:inherit}
 button{background:none;border:0;cursor:pointer}
 :focus-visible{outline:2px solid var(--gold);outline-offset:4px}
@@ -51,7 +56,7 @@ button{background:none;border:0;cursor:pointer}
 /* ground layer: trees, elephants facing each other, lotus in front */
 .ground{position:absolute;left:0;right:0;bottom:0;height:50svh;pointer-events:none;z-index:1}
 .ground img{position:absolute;max-width:none}
-.tree{transform-origin:50% 100%}
+.tree{transform-origin:50% 100%;width:auto}
 .t1{left:-15%;bottom:6svh;height:30svh}
 .t2{left:-2%;bottom:7svh;height:14svh}
 .t3{right:-15%;bottom:6svh;height:30svh}
@@ -154,6 +159,28 @@ html.motion .hint2{display:block}
 .pocket .front img{width:74px;margin:0 auto 6px}
 .pocket .front small{font:700 .62rem var(--caps);letter-spacing:.3em}
 
+/* ---------- Bride & groom ---------- */
+.couple{background:linear-gradient(var(--paper),var(--ivory))}
+.couple .lede{margin-top:6px}
+.side{position:relative;margin-top:28px;background:#fffdf8;border-radius:150px 150px 14px 14px;padding:40px 22px 24px;box-shadow:0 0 0 1.5px var(--gold),0 0 0 6px #fffdf8,0 0 0 7px #c9a25c88,0 16px 30px #4a14201a}
+.side .who{font:700 .66rem var(--caps);letter-spacing:.26em;color:var(--rose)}
+.side .nm{font:400 clamp(2.8rem,14vw,3.4rem)/1.05 var(--script);color:var(--wine);margin:6px 0 10px}
+.side .nm small{font:700 .78rem var(--caps);letter-spacing:.14em;color:var(--gold-dk);vertical-align:middle;margin-right:6px}
+.side p{font-size:1.05rem;line-height:1.5}
+.side p+p{margin-top:8px}
+.side p i{display:block;font:700 .6rem var(--caps);letter-spacing:.2em;color:var(--gold-dk);font-style:normal;margin-bottom:2px}
+.side .home{margin-top:12px;padding-top:10px;border-top:1px solid #c9a25c55;font-style:italic}
+.sang{display:flex;align-items:center;justify-content:center;gap:12px;margin:22px auto -6px;font:400 2.4rem var(--script);color:var(--gold-dk)}
+.sang::before,.sang::after{content:"";width:60px;height:1px;background:var(--gold)}
+.couple .ask{margin-top:26px;font-style:italic;max-width:30ch;margin-inline:auto}
+.couple .hero-jodi{width:min(60%,240px);margin:18px auto 0;filter:drop-shadow(0 12px 14px #4a142026)}
+.side .art{width:min(72%,230px);margin:-8px auto 12px;filter:drop-shadow(0 10px 10px #4a14201f)}
+.side.bride .art{width:min(50%,165px)}
+.sang-art img{width:min(46%,170px);margin:22px auto 0;filter:drop-shadow(0 10px 10px #4a14201f)}
+.sang-art .sang{margin-top:4px}
+.couple .phere{width:min(38%,150px);margin:28px auto 0;filter:drop-shadow(0 10px 14px #b0843a55)}
+.couple .ask b{display:block;font:700 .72rem var(--caps);letter-spacing:.24em;color:var(--rose);font-style:normal;margin-bottom:6px}
+
 /* ---------- 4. Save the date (wine) ---------- */
 .date-sec{overflow:hidden;padding-bottom:200px}
 .scratch{display:flex;justify-content:center;gap:12px;margin:24px 0 8px}
@@ -207,6 +234,7 @@ html.motion .dots{display:flex}
 .fam-grid{display:grid;grid-template-columns:1fr 1fr;gap:26px 16px;margin-top:26px;font-size:1.02rem;line-height:1.5}
 .fam h3{font:700 .68rem var(--caps);letter-spacing:.2em;color:var(--rose);margin-bottom:6px;padding-bottom:6px;border-bottom:1px solid #c9a25c88}
 .fam.wide{grid-column:1/-1}
+.fam.kids .line{font-style:italic;color:var(--wine);margin-bottom:8px}
 
 /* ---------- 8. Closing ---------- */
 .closing .big{width:150px;margin:0 auto 12px;opacity:.95}
@@ -281,19 +309,19 @@ footer{background:var(--wine-dk);color:#fbf5ecaa;text-align:center;font-style:it
       <path pathLength="1" d="M18 640V156C18 104 96 86 146 52Q170 36 180 20Q190 36 214 52C264 86 342 104 342 156V640"/>
     </svg>
     <div class="ground" aria-hidden="true">
-      <img class="tree t1" src="ped-tall.png" alt=""><img class="tree t3" src="ped-tall-r.png" alt="">
-      <img class="tree t2" src="ped-jodi.png" alt=""><img class="tree t4" src="ped-aam.png" alt="">
-      <img class="gaj gl" src="haathi-l.png" alt=""><img class="gaj gr" src="haathi-r.png" alt="">
-      <img class="kamal" src="kamal.png" alt="">
+      <img class="tree t1" src="ped-tall.webp" alt="" width="540" height="898"><img class="tree t3" src="ped-tall-r.webp" alt="" width="540" height="898">
+      <img class="tree t2" src="ped-jodi.webp" alt="" width="197" height="280"><img class="tree t4" src="ped-aam.webp" alt="" width="210" height="254">
+      <img class="gaj gl" src="haathi-l.webp" alt="" width="500" height="401"><img class="gaj gr" src="haathi-r.webp" alt="" width="500" height="401">
+      <img class="kamal" src="kamal.webp" alt="" width="363" height="250">
     </div>
     <div class="glow" aria-hidden="true"></div>
     <div class="toran" aria-hidden="true">
-      <img src="genda.png" alt=""><img src="genda.png" alt=""><img src="genda.png" alt="">
+      <img src="genda.webp" alt="" width="450" height="485"><img src="genda.webp" alt="" width="450" height="485"><img src="genda.webp" alt="" width="450" height="485">
     </div>
-    <div class="ring"><img src="ganesh-gold.png" alt="Shri Ganesh"></div>
-    <p class="shri"><img src="sw-gold.png" alt="">Shri Ganeshaya Namah<img src="sw-gold.png" alt=""></p>
-    <img class="sv" src="sv-gold.png" alt="Shubh Vivah">
-    <p class="guest" id="guest">You are invited to the wedding of</p>
+    <div class="ring"><img src="ganesh-gold.webp" alt="Shri Ganesh" width="180" height="206"></div>
+    <p class="shri"><img src="sw-gold.webp" alt="" width="66" height="66">Shri Ganeshaya Namah<img src="sw-gold.webp" alt="" width="66" height="66"></p>
+    <img class="sv" src="sv-gold.webp" alt="Shubh Vivah" width="330" height="138">
+    <p class="guest">You are invited to the wedding of</p>
     <p class="names2">Saransh<span>&amp;</span>Beena</p>
     <p class="when">Tuesday, 26 January 2027</p>
     <button class="open-btn" id="openBtn">Open invitation</button>
@@ -309,9 +337,9 @@ footer{background:var(--wine-dk);color:#fbf5ecaa;text-align:center;font-style:it
 <main class="card">
   <!-- 1. Palace -->
   <section class="palace" id="palace">
-    <div class="toran-row" aria-hidden="true"><img src="genda.png" alt=""><img src="genda.png" alt=""><img src="genda.png" alt=""><img src="genda.png" alt=""><img src="genda.png" alt=""></div>
+    <div class="toran-row" aria-hidden="true"><img src="genda.webp" alt="" width="450" height="485"><img src="genda.webp" alt="" width="450" height="485"><img src="genda.webp" alt="" width="450" height="485"><img src="genda.webp" alt="" width="450" height="485"><img src="genda.webp" alt="" width="450" height="485"></div>
     <div class="copy">
-      <p class="shri in"><img src="sw-gold.png" alt="">Shri Ganeshaya Namah<img src="sw-gold.png" alt=""></p>
+      <p class="shri in"><img src="sw-gold.webp" alt="" width="66" height="66">Shri Ganeshaya Namah<img src="sw-gold.webp" alt="" width="66" height="66"></p>
       <p class="together in">Together with their families</p>
       <h1 class="names in">Saransh<span>weds</span>Beena</h1>
       <p class="date in">Tuesday, 26 January 2027</p>
@@ -319,16 +347,16 @@ footer{background:var(--wine-dk);color:#fbf5ecaa;text-align:center;font-style:it
       <a class="cue in" id="cue" href="#royal">Scroll</a>
     </div>
     <div class="land" aria-hidden="true">
-      <div class="tw l"><img src="ped-tall.png" alt=""></div>
-      <div class="tw r"><img src="ped-tall-r.png" alt=""></div>
-      <div class="mahal-wrap"><img class="mahal" src="mahal.png" alt=""></div>
+      <div class="tw l"><img src="ped-tall.webp" alt="" width="540" height="898"></div>
+      <div class="tw r"><img src="ped-tall-r.webp" alt="" width="540" height="898"></div>
+      <div class="mahal-wrap"><img class="mahal" src="mahal.webp" alt="" width="736" height="560"></div>
     </div>
   </section>
 
   <!-- 2. Royal entrance -->
   <section class="royal" id="royal">
     <div class="stage">
-      <img class="rays" src="k-gold.png" alt="">
+      <img loading="lazy" decoding="async" class="rays" src="k-gold.webp" alt="" width="400" height="400">
       <div class="glow"></div>
       <div class="title"><p class="kicker">Saransh &amp; Beena</p><h2>Shubh Vivah</h2></div>
       <div class="photos">
@@ -337,14 +365,14 @@ footer{background:var(--wine-dk);color:#fbf5ecaa;text-align:center;font-style:it
         <figure class="ph"><span>Couple photo 3</span></figure>
       </div>
     </div>
-    <div class="door l"><img class="genda" src="genda.png" alt=""><img class="kal" src="k-gold.png" alt=""><span class="knock"></span></div>
-    <div class="door r"><img class="genda" src="genda.png" alt=""><img class="kal" src="k-gold.png" alt=""><span class="knock"></span></div>
+    <div class="door l"><img loading="lazy" decoding="async" class="genda" src="genda.webp" alt="" width="450" height="485"><img loading="lazy" decoding="async" class="kal" src="k-gold.webp" alt="" width="400" height="400"><span class="knock"></span></div>
+    <div class="door r"><img loading="lazy" decoding="async" class="genda" src="genda.webp" alt="" width="450" height="485"><img loading="lazy" decoding="async" class="kal" src="k-gold.webp" alt="" width="400" height="400"><span class="knock"></span></div>
     <p class="hint2">Scroll to open the gates</p>
   </section>
 
   <!-- 3. Letter -->
   <section class="letterbox">
-    <img class="vm" src="jaimala.png" alt="">
+    <img loading="lazy" decoding="async" class="vm" src="jaimala.webp" alt="" width="250" height="480">
     <p class="kicker reveal">With the blessings of our elders</p>
     <h2 class="reveal">You're invited</h2>
     <div class="pocket" id="pocket">
@@ -356,13 +384,44 @@ footer{background:var(--wine-dk);color:#fbf5ecaa;text-align:center;font-style:it
         <p class="sig">Beena</p>
         <br><p>Your presence will make our celebration complete.</p>
       </div>
-      <div class="front"><img src="k-gold.png" alt=""><small>Together, with you</small></div>
+      <div class="front"><img loading="lazy" decoding="async" src="k-gold.webp" alt="" width="400" height="400"><small>Together, with you</small></div>
     </div>
+  </section>
+
+  <!-- Bride & groom -->
+  <section class="couple" id="couple">
+    <p class="kicker reveal">By the grace of the Almighty</p>
+    <h2 class="reveal">The Bride &amp; Groom</h2>
+    <div class="divider reveal"><img loading="lazy" decoding="async" src="k-gold.webp" alt="" width="400" height="400"></div>
+    <img loading="lazy" decoding="async" class="hero-jodi" src="jodi-varmala.webp" alt="The bride and groom with their varmalas" width="231" height="344">
+
+    <article class="side groom">
+      <img loading="lazy" decoding="async" class="art" src="jodi-sindoor.webp" alt="" width="245" height="223">
+      <p class="who">The Groom</p>
+      <h3 class="nm"><small>Chi.</small>Saransh</h3>
+      <p><i>Grandson of</i>Late Smt. Tara Devi &amp; Late Shri Anand Chitoshiya</p>
+      <p><i>Son of</i>Smt. Dropadi Devi &amp; Late Shri Yogendra Chitoshiya (Pinky)</p>
+      <p class="home">Rajgarh (Alwar)</p>
+    </article>
+
+    <div class="sang-art reveal"><img loading="lazy" decoding="async" src="jodi-kalash.webp" alt="" width="261" height="380"><p class="sang">weds</p></div>
+
+    <article class="side bride">
+      <img loading="lazy" decoding="async" class="art" src="dulhan.webp" alt="" width="188" height="299">
+      <p class="who">The Bride</p>
+      <h3 class="nm"><small>Ayu.</small>Beena</h3>
+      <p><i>Granddaughter of</i>Smt. Indra Devi &amp; Shri Mangturam ji Sain</p>
+      <p><i>Daughter of</i>Smt. Ramkali Devi &amp; Shri Harbir ji Sain</p>
+      <p class="home">Thumrela, Malakhera (Alwar)</p>
+    </article>
+
+    <img loading="lazy" decoding="async" class="phere" src="jodi-phere.webp" alt="" width="155" height="393">
+    <p class="ask reveal"><b>Mangal Parinayotsav</b>We warmly invite you to this auspicious celebration. Please come and bless the bride and groom.</p>
   </section>
 
   <!-- 4. Save the date -->
   <section class="date-sec wine j">
-    <div class="toran-row" aria-hidden="true"><img src="genda.png" alt=""><img src="genda.png" alt=""><img src="genda.png" alt=""><img src="genda.png" alt=""><img src="genda.png" alt=""></div>
+    <div class="toran-row" aria-hidden="true"><img loading="lazy" decoding="async" src="genda.webp" alt="" width="450" height="485"><img loading="lazy" decoding="async" src="genda.webp" alt="" width="450" height="485"><img loading="lazy" decoding="async" src="genda.webp" alt="" width="450" height="485"><img loading="lazy" decoding="async" src="genda.webp" alt="" width="450" height="485"><img loading="lazy" decoding="async" src="genda.webp" alt="" width="450" height="485"></div>
     <p class="kicker reveal">A little secret, just for you</p>
     <h2 class="reveal">Save the date</h2>
     <p class="hint reveal">Scratch with your finger, or tap to reveal</p>
@@ -377,7 +436,7 @@ footer{background:var(--wine-dk);color:#fbf5ecaa;text-align:center;font-style:it
       <div><span id="d">0</span><small>Days</small></div><div><span id="h">0</span><small>Hours</small></div>
       <div><span id="m">0</span><small>Minutes</small></div><div><span id="s">0</span><small>Seconds</small></div>
     </div>
-    <img class="mor" src="mor.png" alt="">
+    <img loading="lazy" decoding="async" class="mor" src="mor.webp" alt="" width="330" height="564">
   </section>
 
   <!-- 5. Celebrations -->
@@ -385,11 +444,11 @@ footer{background:var(--wine-dk);color:#fbf5ecaa;text-align:center;font-style:it
     <div class="head">
       <p class="kicker reveal">Three days of celebration</p>
       <h2 class="reveal">The Rasams</h2>
-      <div class="divider reveal"><img src="k-gold.png" alt=""></div>
+      <div class="divider reveal"><img loading="lazy" decoding="async" src="k-gold.webp" alt="" width="400" height="400"></div>
     </div>
     <div class="track" id="track">
       <article class="ev">
-        <div class="art"><img class="small" src="k-gold.png" alt=""></div>
+        <div class="art"><img loading="lazy" decoding="async" class="small" src="k-gold.webp" alt="" width="400" height="400"></div>
         <p class="day">Sunday</p><p class="d">24 January 2027</p>
         <ul>
           <li><b>Mahila Sangeet</b><i></i><span>11.15 AM</span></li>
@@ -398,7 +457,7 @@ footer{background:var(--wine-dk);color:#fbf5ecaa;text-align:center;font-style:it
         </ul>
       </article>
       <article class="ev">
-        <div class="art"><img src="kamal.png" alt=""></div>
+        <div class="art"><img loading="lazy" decoding="async" src="kamal.webp" alt="" width="363" height="250"></div>
         <p class="day">Monday</p><p class="d">25 January 2027</p>
         <ul>
           <li><b>Chaak</b><i></i><span>10.15 AM</span></li>
@@ -408,7 +467,7 @@ footer{background:var(--wine-dk);color:#fbf5ecaa;text-align:center;font-style:it
         </ul>
       </article>
       <article class="ev">
-        <div class="art"><img src="haathi-r.png" alt=""></div>
+        <div class="art"><img loading="lazy" decoding="async" src="haathi-r.webp" alt="" width="500" height="401"></div>
         <p class="day">Tuesday</p><p class="d">26 January 2027</p>
         <ul>
           <li><b>Ghudchadi</b><i></i><span>3.00 PM</span></li>
@@ -423,12 +482,12 @@ footer{background:var(--wine-dk);color:#fbf5ecaa;text-align:center;font-style:it
   <section class="venue">
     <p class="kicker reveal">Where our forever begins</p>
     <h2 class="reveal">The Venue</h2>
-    <img class="chhatri" src="chhatri.png" alt="">
+    <img loading="lazy" decoding="async" class="chhatri" src="chhatri.webp" alt="" width="620" height="955">
     <div class="plate reveal">
       <h3>Riddhi-Siddhi Marriage Home</h3>
       <p>Bus Stand Road, Rajgarh (Alwar)</p>
       <p style="margin-top:8px"><i>Lagan Tika &amp; Preetibhoj, Sunday 24 January</i></p>
-      <a class="btn fill" href="https://www.google.com/maps/search/?api=1&amp;query=Riddhi+Siddhi+Marriage+Home+Rajgarh+Alwar" target="_blank" rel="noopener noreferrer">View location</a>
+      <a class="btn fill" href="https://share.google/e4OI0GTCVlIaqS7YG" target="_blank" rel="noopener noreferrer">View location</a>
     </div>
     <p class="note reveal"><b>Baraat</b>On 26 January 2027 the baraat leaves our home in Rajgarh at 5.00 PM by bus for Thumrela, Tehsil Malakhera.</p>
   </section>
@@ -437,19 +496,21 @@ footer{background:var(--wine-dk);color:#fbf5ecaa;text-align:center;font-style:it
   <section class="family">
     <p class="kicker reveal">With love from</p>
     <h2 class="reveal">Our Family</h2>
-    <div class="divider reveal"><img src="k-gold.png" alt=""></div>
+    <div class="divider reveal"><img loading="lazy" decoding="async" src="k-gold.webp" alt="" width="400" height="400"></div>
     <div class="fam-grid">
       <div class="fam reveal"><h3>Vishesh Aagrah</h3><p>Nabbo &amp; Late Bhoop Singh ji<br>Reeta<br>Indra &amp; Deepak ji<br>Kavita &amp; Jai Singh ji</p></div>
       <div class="fam reveal"><h3>Swagatkarta</h3><p>Raju &amp; Rajshree<br>Devendra &amp; Poonam<br>Hemendra &amp; Hemlata</p></div>
       <div class="fam reveal wide"><h3>Nanihal Paksh</h3><p>Late Prabhudayal ji &amp; Nattho Devi<br>Ramu ji &amp; Anita Devi<br>Vinod ji &amp; Bulbul Devi<br>Late Ranjeet Singh ji &amp; Preeti Devi</p></div>
-      <div class="fam reveal wide"><h3>Invited by</h3><p>Girish Chitoshiya<br>Virendra Chitoshiya (Pappi)<br>Manoj Chitoshiya<br><i>Machadi Chowk, near Cinema Hall, Rajgarh (Alwar)</i></p></div>
+      <div class="fam reveal wide"><h3>Uttarakankshi</h3><p>Dr. Girish Chitoshiya<br>Dr. Virendra Chitoshiya (Pappi)<br>Manoj Chitoshiya (Teacher)<br><i>Machadi Chowk, opposite Cinema Hall, Rajgarh (Alwar)</i></p></div>
+      <div class="fam reveal wide"><h3>Darshanabhilashi</h3><p>Rajendra, Deshbandhu, Vinod, Gopal, Naresh, Devendra, Hemendra, Akash, Tejas, Gaurav, Saurabh, Vansh, Prashant, Janu, Lakshdeep, Shubham<br><i>and the entire Chitoshiya family and friends</i></p></div>
+      <div class="fam reveal wide kids"><h3>Niharati Palkein</h3><p class="line">"Socho mat, aana hai, rishton ko nibhana hai. Hamare bhaiya ki shaadi mein khushiyon se mehfil ko sajana hai."</p><p>Shalu, Dimple, Krishna, Kainsi, Pari, Vanshika, Radhik, Madhav, Nannu, Rudra</p></div>
     </div>
   </section>
 
   <!-- 8. Closing -->
   <section class="closing wine j">
-    <div class="toran-row" aria-hidden="true"><img src="genda.png" alt=""><img src="genda.png" alt=""><img src="genda.png" alt=""><img src="genda.png" alt=""><img src="genda.png" alt=""></div>
-    <img class="big" src="k-gold.png" alt="">
+    <div class="toran-row" aria-hidden="true"><img loading="lazy" decoding="async" src="genda.webp" alt="" width="450" height="485"><img loading="lazy" decoding="async" src="genda.webp" alt="" width="450" height="485"><img loading="lazy" decoding="async" src="genda.webp" alt="" width="450" height="485"><img loading="lazy" decoding="async" src="genda.webp" alt="" width="450" height="485"><img loading="lazy" decoding="async" src="genda.webp" alt="" width="450" height="485"></div>
+    <img loading="lazy" decoding="async" class="big" src="k-gold.webp" alt="" width="400" height="400">
     <h2 class="reveal">A little space in your hearts</h2>
     <p class="lede reveal">Having you with us as we begin this new chapter would make our happiness complete.</p>
     <div class="actions reveal">
@@ -459,7 +520,7 @@ footer{background:var(--wine-dk);color:#fbf5ecaa;text-align:center;font-style:it
     </div>
     <p id="reply" role="status"></p>
     <div class="pair" aria-hidden="true">
-      <img class="el" src="haathi-l.png" alt=""><img class="k" src="k-gold.png" alt=""><img class="er" src="haathi-r.png" alt="">
+      <img loading="lazy" decoding="async" class="el" src="haathi-l.webp" alt="" width="500" height="401"><img loading="lazy" decoding="async" class="k" src="k-gold.webp" alt="" width="400" height="400"><img loading="lazy" decoding="async" class="er" src="haathi-r.webp" alt="" width="500" height="401">
     </div>
   </section>
   <footer>
@@ -495,10 +556,6 @@ if (motion) {
 /* Always start at the top, so a reload never lands mid-page behind the opening scene. */
 if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
 scrollTo(0, 0);
-
-/* ?to=Priya personalises the opening. textContent only, so markup is never run. */
-const guest = (new URLSearchParams(location.search).get('to') || '').trim().slice(0, 30);
-if (guest) $('guest').textContent = guest + ', you are invited to the wedding of';
 
 /* After a toran drops it keeps swaying gently. */
 function swayToran() {
@@ -682,6 +739,12 @@ if (motion) {
   gsap.fromTo('.letterbox .vm', { y: -90, rotate: -10, opacity: 0 }, { y: 0, rotate: 0, opacity: 1, ease: 'none', scrollTrigger: { trigger: '.letterbox', start: 'top 85%', end: 'top 35%', scrub: true } });
   gsap.fromTo('.letter', { y: 0 }, { y: -150, ease: 'none', scrollTrigger: { trigger: '#pocket', start: 'top 85%', end: 'top 25%', scrub: true } });
 
+  /* Bride & groom: the couple rises into view, cards glide in from either side, the pheras glow. */
+  gsap.fromTo('.couple .hero-jodi', { y: 50, scale: .88, opacity: 0 }, { y: 0, scale: 1, opacity: 1, ease: 'none', scrollTrigger: { trigger: '.couple .hero-jodi', start: 'top 100%', end: 'top 55%', scrub: true } });
+  gsap.fromTo('.couple .phere', { y: 40, opacity: 0 }, { y: 0, opacity: 1, ease: 'none', scrollTrigger: { trigger: '.couple .phere', start: 'top 100%', end: 'top 60%', scrub: true } });
+  gsap.fromTo('.side.groom', { xPercent: -18, opacity: 0 }, { xPercent: 0, opacity: 1, ease: 'none', scrollTrigger: { trigger: '.side.groom', start: 'top 95%', end: 'top 60%', scrub: true } });
+  gsap.fromTo('.side.bride', { xPercent: 18, opacity: 0 }, { xPercent: 0, opacity: 1, ease: 'none', scrollTrigger: { trigger: '.side.bride', start: 'top 95%', end: 'top 60%', scrub: true } });
+
   /* 4. The peacock walks in beside the countdown. */
   gsap.fromTo('.date-sec .mor', { xPercent: 70, opacity: 0 }, { xPercent: 0, opacity: 1, ease: 'none', scrollTrigger: { trigger: '.count', start: 'top 95%', end: 'top 55%', scrub: true } });
 
@@ -714,6 +777,8 @@ if (motion) {
   gsap.fromTo('.pair .el', { xPercent: -70, opacity: 0 }, { xPercent: 0, opacity: 1, ease: 'none', scrollTrigger: { trigger: '.pair', start: 'top bottom', end: 'bottom bottom', scrub: true } });
   gsap.fromTo('.pair .er', { xPercent: 70, opacity: 0 }, { xPercent: 0, opacity: 1, ease: 'none', scrollTrigger: { trigger: '.pair', start: 'top bottom', end: 'bottom bottom', scrub: true } });
 
+  let rf;
+  document.querySelectorAll('img[loading="lazy"]').forEach(img => img.addEventListener('load', () => { clearTimeout(rf); rf = setTimeout(() => ScrollTrigger.refresh(), 200); }, { once: true }));
   document.fonts.ready.then(() => ScrollTrigger.refresh());
   addEventListener('load', () => ScrollTrigger.refresh());
 }

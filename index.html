@@ -79,6 +79,20 @@ button{background:none;border:0;cursor:pointer}
 .begin-btn{background:var(--wine);color:var(--cream);border-radius:99px;padding:.95rem 1.8rem;box-shadow:0 10px 24px #5c102040}
 .begin-hint{font-style:italic;font-size:1rem;opacity:.75}
 
+/* ---------- Clouds part and birds fly out before the opening scene ---------- */
+.sky{position:absolute;inset:0;z-index:5;pointer-events:none;overflow:hidden}
+.sky[hidden]{display:none}
+html:not(.motion) .sky{display:none}
+.sky .fog{position:absolute;inset:0;background:linear-gradient(#f0cfb6,#f5e2cf 45%,var(--ivory))}
+.sky .cl,.sky .cr{position:absolute;width:min(95%,480px);max-width:none;will-change:transform}
+.sky .c1{left:-34%;top:2%}.sky .c2{left:-22%;top:31%}.sky .c3{left:-36%;top:62%}
+.sky .c4{right:-30%;top:15%}.sky .c5{right:-40%;top:45%}.sky .c6{right:-26%;top:76%}
+.sky .c7{left:12%;top:20%;width:min(80%,420px)}.sky .c8{left:8%;top:52%;width:min(84%,440px)}
+.bird{position:absolute;left:0;top:0;width:34px;overflow:visible;opacity:0;will-change:transform}
+.bird path{fill:none;stroke:var(--wine-dk);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;transform-origin:50% 60%;animation:flap .3s ease-in-out infinite alternate}
+.bird:nth-child(2n) path{animation-duration:.36s}.bird:nth-child(3n) path{animation-delay:-.15s}
+@keyframes flap{to{transform:scaleY(-.35)}}
+
 /* ---------- Announcement bar: slides in once the invite opens ---------- */
 .announce{position:fixed;top:0;left:0;right:0;z-index:45;display:flex;align-items:center;justify-content:center;gap:6px;
   min-height:28px;padding:max(4px,env(safe-area-inset-top)) 12px 4px;background:var(--wine-dk);color:#fbf5ecd9;border-bottom:1px solid #c9a25c66;
@@ -182,7 +196,7 @@ html.motion .hint2{display:block}
 .sway{animation:sway 3.4s ease-in-out infinite alternate}
 .sway:nth-child(2n){animation-delay:-1.3s}.sway:nth-child(3n){animation-delay:-2.2s}
 /* Scroll-driven pieces get their own layer so moving them never repaints the page. */
-.palace .mahal-wrap,.palace .tw,.palace .copy,.door,.ph,.letter,.track,.side,.couple .hero-jodi,.couple .phere,.venue .chhatri,.date-sec .mor,.pair img{will-change:transform}
+.palace .mahal-wrap,.palace .tw,.palace .copy,.door,.ph,.letter,.track,.side,.couple .hero-jodi,.couple .phere,.venue .chhatri,.date-sec .mor,.date-sec .aam,.pair img{will-change:transform}
 .door .knock{position:absolute;top:52%;width:26px;height:26px;border-radius:50%;border:3px solid var(--gold)}
 .door.l .knock{right:14px}.door.r .knock{left:14px}
 .royal .hint2{position:absolute;bottom:4svh;left:0;right:0;z-index:4;color:var(--gold-lt);font:700 .7rem var(--caps);letter-spacing:.3em}
@@ -222,7 +236,7 @@ html.motion .hint2{display:block}
 .couple .ask b{display:block;font:700 .72rem var(--caps);letter-spacing:.24em;color:var(--rose);font-style:normal;margin-bottom:6px}
 
 /* ---------- 4. Save the date (wine) ---------- */
-.date-sec{overflow:hidden;padding-bottom:200px}
+.date-sec{overflow:hidden;padding-bottom:calc(min(40vw,172px) * 1.71 + 18px)}
 .scratch{display:flex;justify-content:center;gap:12px;margin:24px 0 8px}
 .tile{position:relative;width:88px;height:104px;border-radius:44px 44px 8px 8px;background:var(--ivory);box-shadow:0 0 0 1.5px var(--gold),0 0 0 5px var(--wine),0 0 0 6px var(--gold-lt);display:grid;place-items:center;overflow:hidden}
 .tile span{font:700 1.45rem var(--caps);color:var(--wine);margin-top:10px}
@@ -237,7 +251,9 @@ html.motion .hint2{display:block}
 .count div:first-child{border-left:0}
 .count span{display:block;font:700 2.1rem var(--caps);color:var(--gold-lt);font-variant-numeric:tabular-nums}
 .count small{font:700 .58rem var(--caps);letter-spacing:.2em;opacity:.8}
-.date-sec .mor{position:absolute;right:-18px;bottom:-34px;width:128px;z-index:0;filter:drop-shadow(0 8px 12px #0006)}
+.date-sec .mor,.date-sec .aam{position:absolute;bottom:0;z-index:0;filter:drop-shadow(0 10px 14px #0007)}
+.date-sec .mor{right:max(8px,4%);width:min(40vw,172px)}
+.date-sec .aam{left:-12px;width:min(46vw,200px)}
 
 /* ---------- 5. The celebrations: three day cards slide sideways ---------- */
 .events{padding:84px 0 60px;overflow:hidden;min-height:100svh;display:flex;flex-direction:column;justify-content:center}
@@ -362,6 +378,13 @@ footer{background:var(--wine-dk);color:#fbf5ecaa;text-align:center;font-style:it
     <button class="open-btn" id="openBtn">Open invitation</button>
     <button class="skip" id="skip">Skip</button>
   </div>
+  <div class="sky" id="sky" aria-hidden="true">
+    <div class="fog"></div>
+    <img class="cl c1" src="badal-1.webp" alt="" width="900" height="437"><img class="cl c2" src="badal-2.webp" alt="" width="640" height="524"><img class="cl c3" src="badal-3.webp" alt="" width="760" height="369">
+    <img class="cr c4" src="badal-2.webp" alt="" width="640" height="524"><img class="cr c5" src="badal-3.webp" alt="" width="760" height="369"><img class="cr c6" src="badal-1.webp" alt="" width="900" height="437">
+    <img class="cl c7" src="badal-3.webp" alt="" width="760" height="369"><img class="cr c8" src="badal-1.webp" alt="" width="900" height="437">
+    <svg class="bird" viewBox="0 0 40 16" aria-hidden="true"><path d="M1 10Q10 1 20 9Q30 1 39 10"/></svg><svg class="bird" viewBox="0 0 40 16" aria-hidden="true"><path d="M1 10Q10 1 20 9Q30 1 39 10"/></svg><svg class="bird" viewBox="0 0 40 16" aria-hidden="true"><path d="M1 10Q10 1 20 9Q30 1 39 10"/></svg><svg class="bird" viewBox="0 0 40 16" aria-hidden="true"><path d="M1 10Q10 1 20 9Q30 1 39 10"/></svg><svg class="bird" viewBox="0 0 40 16" aria-hidden="true"><path d="M1 10Q10 1 20 9Q30 1 39 10"/></svg><svg class="bird" viewBox="0 0 40 16" aria-hidden="true"><path d="M1 10Q10 1 20 9Q30 1 39 10"/></svg><svg class="bird" viewBox="0 0 40 16" aria-hidden="true"><path d="M1 10Q10 1 20 9Q30 1 39 10"/></svg>
+  </div>
   <div class="begin" id="begin">
     <div class="begin-ring"><img src="ganesh-gold.webp" alt="Shri Ganesh" width="180" height="206"></div>
     <p class="begin-shri">Shri Ganeshaya Namah</p>
@@ -375,7 +398,8 @@ footer{background:var(--wine-dk);color:#fbf5ecaa;text-align:center;font-style:it
 <!-- Add a song you have the rights to as music.mp3 next to this page; the button stays hidden until it loads. -->
 <p class="toast" id="toast" role="status"></p>
 <audio id="introSong" src="ganesh-intro.mp3" preload="auto"></audio>
-<audio id="song" src="music.mp3" preload="metadata" loop></audio>
+<audio id="song" src="music.mp3" preload="metadata"></audio>
+<audio id="song2" src="music.mp3" preload="none"></audio>
 <button class="music" id="music" aria-label="Play music" aria-pressed="false" hidden><span class="bars"><i></i><i></i><i></i></span></button>
 
 <main class="card">
@@ -480,6 +504,7 @@ footer{background:var(--wine-dk);color:#fbf5ecaa;text-align:center;font-style:it
       <div><span id="d">0</span><small>Days</small></div><div><span id="h">0</span><small>Hours</small></div>
       <div><span id="m">0</span><small>Minutes</small></div><div><span id="s">0</span><small>Seconds</small></div>
     </div>
+    <img loading="lazy" decoding="async" class="aam" src="ped-aam.webp" alt="" width="210" height="254">
     <img loading="lazy" decoding="async" class="mor" src="mor.webp" alt="" width="330" height="564">
   </section>
 
@@ -627,13 +652,86 @@ function petals(n) {
   }
 }
 
-/* ---------- Music: the button only appears once music.mp3 actually loads ---------- */
-const song = $('song'), musicBtn = $('music');
+/* ---------- Music: soft fades, and songs overlap instead of cutting or restarting abruptly ---------- */
+/* The button only appears once music.mp3 actually loads. Two players of the same song take turns,
+   so each loop starts while the previous one is still fading out. */
+const song = $('song'), song2 = $('song2'), musicBtn = $('music');
+const players = [song, song2];
+const LOOP_OVERLAP = 2.5;                  /* seconds the song's end and its next start play together */
+let cur = song, musicOn = false;
 song.addEventListener('loadedmetadata', () => { musicBtn.hidden = false; }, { once: true });
 song.addEventListener('error', () => { musicBtn.hidden = true; });
-function setMusic(on) {
-  if (on) song.play().then(() => { musicBtn.classList.add('on'); musicBtn.setAttribute('aria-pressed', 'true'); musicBtn.setAttribute('aria-label', 'Pause music'); }).catch(() => {});
-  else { song.pause(); musicBtn.classList.remove('on'); musicBtn.setAttribute('aria-pressed', 'false'); musicBtn.setAttribute('aria-label', 'Play music'); }
+
+/* iPhone ignores audio.volume, so there every track is faded through a Web Audio gain instead. */
+const volumeWorks = (() => { const a = new Audio(); a.volume = .5; return a.volume === .5; })();
+let actx = null;
+function unlockAudio() {                    /* called inside a tap */
+  if (volumeWorks) return;
+  const AC = window.AudioContext || window.webkitAudioContext;
+  if (!AC) return;
+  if (!actx) {
+    try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {}   /* keep playing with the silent switch on */
+    actx = new AC();
+  }
+  if (actx.state !== 'running') actx.resume().catch(() => {});
+}
+addEventListener('pointerdown', () => { if (actx && actx.state !== 'running') actx.resume().catch(() => {}); }, { capture: true, passive: true });
+/* Smoothly bring a track's level to `to` (0..1) over `secs`, then run `done`. */
+function fade(a, to, secs, done) {
+  clearTimeout(a._fadeTimer);
+  if (actx && a._gain === undefined) {
+    try { const g = actx.createGain(); actx.createMediaElementSource(a).connect(g); g.connect(actx.destination); a._gain = g; }
+    catch (e) { a._gain = null; }
+  }
+  if (a._gain) {
+    /* Work out the level right now from the last ramp (the gain's own value lags until audio renders). */
+    const p = a._gain.gain, t = actx.currentTime, r = a._ramp || { from: 1, to: 1, t0: t, d: 0 };
+    const now = r.d ? r.from + (r.to - r.from) * Math.min(1, Math.max(0, (t - r.t0) / r.d)) : r.to;
+    p.cancelScheduledValues(t);
+    p.setValueAtTime(secs ? now : to, t);
+    if (secs) p.linearRampToValueAtTime(to, t + secs);
+    a._ramp = secs ? { from: now, to, t0: t, d: secs } : { from: to, to, t0: t, d: 0 };
+  } else {
+    if (window.gsap) gsap.killTweensOf(a, 'volume');
+    if (window.gsap && secs) gsap.to(a, { volume: to, duration: secs, ease: 'none' });
+    else a.volume = to;
+  }
+  if (done) a._fadeTimer = setTimeout(done, secs * 1000 + 50);
+}
+function musicUi(on) {
+  musicBtn.classList.toggle('on', on);
+  musicBtn.setAttribute('aria-pressed', String(on));
+  musicBtn.setAttribute('aria-label', on ? 'Pause music' : 'Play music');
+}
+function setMusic(on, secs = 1.2) {
+  musicOn = on;
+  if (on) {
+    const p = cur;
+    if (p.paused || p.muted) fade(p, 0, 0);    /* muted = still being primed from the tap */
+    p.play().then(() => { fade(p, 1, secs); musicUi(true); }).catch(() => { musicOn = false; });
+  } else {
+    players.forEach(p => { if (!p.paused) fade(p, 0, .9, () => p.pause()); });
+    musicUi(false);
+  }
+}
+/* Near the end of the song, the other player starts it again underneath. */
+players.forEach(p => {
+  p.addEventListener('timeupdate', () => {
+    if (p !== cur || !musicOn || p.paused || !p.duration || p.duration - p.currentTime > LOOP_OVERLAP) return;
+    const next = p === song ? song2 : song;
+    cur = next;
+    next.currentTime = 0;
+    fade(next, 0, 0);
+    next.play().then(() => fade(next, 1, LOOP_OVERLAP)).catch(() => {});
+    fade(p, 0, LOOP_OVERLAP, () => { p.pause(); p.currentTime = 0; });
+  });
+  /* Safety net: if the overlap could not start, simply begin again. */
+  p.addEventListener('ended', () => { if (p === cur && musicOn) { p.currentTime = 0; p.play().catch(() => {}); } });
+});
+/* Play silently for a moment inside the tap, so the browser lets this player start later on its own (iPhone). */
+function prime(a) {
+  a.muted = true;
+  a.play().then(() => { if (!(a === cur && musicOn)) { a.pause(); a.currentTime = 0; } a.muted = false; }).catch(() => { a.muted = false; });
 }
 
 /* ---------- Long press on the music button toggles a gentle auto scroll ---------- */
@@ -685,7 +783,8 @@ musicBtn.addEventListener('pointerdown', () => {
 musicBtn.addEventListener('contextmenu', e => e.preventDefault());
 musicBtn.addEventListener('click', () => {
   if (longPressed) { longPressed = false; return; }   /* the long press already did its job */
-  setMusic(song.paused);
+  unlockAudio();
+  setMusic(!musicOn);
 });
 /* Any touch, wheel, key or click elsewhere hands control back to the guest. */
 ['pointerdown', 'touchstart', 'wheel', 'keydown'].forEach(type => addEventListener(type, e => {
@@ -735,34 +834,45 @@ function startScene() {
   const begin = $('begin');
   begin.classList.add('out');
   setTimeout(() => { begin.hidden = true; }, 600);
-  if (introSong.paused && !introSong.error) introSong.play().catch(() => {});
-  /* Unlock the wedding song inside this tap, so it can start later without another one (iPhone). */
-  if (!song.error) {
-    song.muted = true;
-    song.play().then(() => { if (!opened) { song.pause(); song.currentTime = 0; } song.muted = false; }).catch(() => { song.muted = false; });
+  unlockAudio();
+  /* The Ganesh vandana fades in rather than starting at full volume. */
+  if (!introSong.error) {
+    if (introSong.paused) { fade(introSong, 0, 0); introSong.play().catch(() => {}); }
+    fade(introSong, 1, 1.5);
   }
-  if (motion) Promise.race([sceneReady, new Promise(r => setTimeout(r, 1500))]).then(() => build.play());
+  /* Unlock both wedding-song players inside this tap, so they can start later without another one (iPhone). */
+  if (!song.error) players.forEach(prime);
+  if (!motion) return;
+  const W = innerWidth, H = innerHeight;
+  const sky = gsap.timeline({ onComplete: () => { $('sky').hidden = true; } })
+    .to('.sky .cl', { xPercent: -135, yPercent: () => gsap.utils.random(-25, 10), duration: 2.6, ease: 'power2.inOut', stagger: .1 }, .3)
+    .to('.sky .cr', { xPercent: 135, yPercent: () => gsap.utils.random(-25, 10), duration: 2.6, ease: 'power2.inOut', stagger: .1 }, .3)
+    .to('.sky .fog', { opacity: 0, duration: 1.8, ease: 'power1.inOut' }, .8);
+  gsap.utils.toArray('.bird').forEach((b, i) => {
+    const s = gsap.utils.random(.7, 1.3);
+    sky.fromTo(b,
+      { x: W * .5 - 40 + gsap.utils.random(-60, 60), y: H * .62 + i * 12, scale: s * .5 },
+      { x: W + 80, y: H * gsap.utils.random(.04, .2), scale: s, duration: gsap.utils.random(2.4, 3.1), ease: 'sine.in' }, .7 + i * .12)
+      .to(b, { opacity: 1, duration: .3 }, .7 + i * .12);
+  });
+  /* The opening scene starts building while the clouds are still drifting away. */
+  Promise.race([sceneReady, new Promise(r => setTimeout(r, 1500))]).then(() => gsap.delayedCall(1.2, () => { if (!opened) build.play(); }));
 }
 $('begin').addEventListener('click', startScene);
-/* Where the browser allows sound without a tap, skip the begin screen. */
+/* Where the browser allows sound without a tap, skip the begin screen (starting silent, then fading in). */
+introSong.volume = 0;
 introSong.play().then(startScene).catch(() => {});
 
-function fadeOut(a) {
-  if (a.paused) return;
-  if (!window.gsap) return a.pause();
-  gsap.to(a, { volume: 0, duration: .8, onComplete: () => { a.pause(); a.volume = 1; } });
-}
+const SONG_OVERLAP = 2.5;                   /* seconds the vandana and the wedding song play together */
 
 let opened = false;
 function open() {
   if (opened) return;
   opened = true;
-  /* Ganesh vandana fades out and the wedding song takes over (the tap allows sound). */
-  fadeOut(introSong);
-  if (!song.error) {
-    if (window.gsap) { song.volume = 0; gsap.to(song, { volume: 1, duration: 1.2, delay: .3 }); }
-    setMusic(true);
-  }
+  /* The Ganesh vandana fades out while the wedding song fades in over it. */
+  unlockAudio();
+  if (!introSong.paused) fade(introSong, 0, SONG_OVERLAP, () => introSong.pause());
+  if (!song.error) setMusic(true, SONG_OVERLAP);
   let finished = false;
   const finish = () => {
     if (finished) return;
@@ -777,6 +887,7 @@ function open() {
   if (!motion) return finish();
   /* Never leave a guest stuck on the opening if frames are dropped: open the page on time regardless. */
   setTimeout(finish, 1700);
+  $('sky').hidden = true;
   build.progress(1);
   document.querySelectorAll('.scene .toran img').forEach(el => el.classList.remove('sway'));
   gsap.timeline()
@@ -793,12 +904,18 @@ function open() {
 }
 $('openBtn').addEventListener('click', open);
 
-/* When the Ganesh vandana finishes, the Open button presses itself. */
-introSong.addEventListener('ended', () => {
-  if (opened) return;
+/* Just before the Ganesh vandana finishes, the Open button presses itself, so the songs overlap. */
+let autoOpening = false;
+function autoOpen() {
+  if (opened || autoOpening) return;
+  autoOpening = true;
   $('openBtn').classList.add('pressed');
   setTimeout(open, 350);
+}
+introSong.addEventListener('timeupdate', () => {
+  if (introSong.duration && introSong.duration - introSong.currentTime <= SONG_OVERLAP + .35) autoOpen();
 });
+introSong.addEventListener('ended', autoOpen);
 $('skip').addEventListener('click', open);
 
 /* Announcement bar: hides while scrolling down, shows on scrolling up and whenever scrolling stops. */
@@ -908,8 +1025,9 @@ if (motion) {
   gsap.fromTo('.side.groom', { xPercent: -18, opacity: 0 }, { xPercent: 0, opacity: 1, ease: 'none', scrollTrigger: { trigger: '.side.groom', start: 'top 95%', end: 'top 60%', scrub: .6 } });
   gsap.fromTo('.side.bride', { xPercent: 18, opacity: 0 }, { xPercent: 0, opacity: 1, ease: 'none', scrollTrigger: { trigger: '.side.bride', start: 'top 95%', end: 'top 60%', scrub: .6 } });
 
-  /* 4. The peacock walks in beside the countdown. */
-  gsap.fromTo('.date-sec .mor', { xPercent: 70, opacity: 0 }, { xPercent: 0, opacity: 1, ease: 'none', scrollTrigger: { trigger: '.count', start: 'top 95%', end: 'top 55%', scrub: .6 } });
+  /* 4. The mango tree rises and the peacock walks in under the countdown. */
+  gsap.fromTo('.date-sec .aam', { y: 60, opacity: 0 }, { y: 0, opacity: 1, ease: 'none', scrollTrigger: { trigger: '.date-sec .mor', start: 'top 100%', end: 'bottom 99%', scrub: .6 } });
+  gsap.fromTo('.date-sec .mor', { xPercent: 60, opacity: 0 }, { xPercent: 0, opacity: 1, ease: 'none', scrollTrigger: { trigger: '.date-sec .mor', start: 'top 95%', end: 'bottom 96%', scrub: .6 } });
 
   /* 5. Celebrations: the section pins and the three day cards slide sideways. */
   const track = $('track');

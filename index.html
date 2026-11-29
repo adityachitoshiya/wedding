@@ -174,11 +174,19 @@ section.j{padding-top:124px;overflow:hidden}
 .royal .title h2{color:var(--gold-lt)}
 .royal .glow{position:absolute;width:140%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#e8cf9866,transparent 60%)}
 .royal .rays{position:absolute;width:170%;max-width:none;opacity:.18}
-/* Photo frames: put a photo inside each figure as <img src="couple-1.jpg" alt="..."> */
+/* Photo frames: tap a photo to bring it to the front */
 .photos{position:absolute;top:24svh;left:0;right:0;height:52svh;display:grid;place-items:center}
 .ph{position:absolute;width:50%;aspect-ratio:3/4;border-radius:120px 120px 6px 6px;border:6px solid #fff;box-shadow:0 0 0 2px var(--gold),0 24px 50px #000a;overflow:hidden;
   background:linear-gradient(160deg,var(--rose),var(--wine));display:grid;place-items:center;color:var(--gold-lt);font:700 .7rem var(--caps);letter-spacing:.2em;text-align:center;padding:12px}
+.ph{cursor:pointer;-webkit-tap-highlight-color:transparent}
 .ph:nth-child(2){z-index:2}
+.ph.front{z-index:3}
+/* Tapped photo lifts out of the fan with a soft glow and settles on top; the old front one sinks back.
+   Uses the separate translate/scale properties so it adds to the scroll animation's transform. */
+.ph.lift{animation:phLift .75s cubic-bezier(.45,0,.25,1)}
+.ph.sink{animation:phSink .75s cubic-bezier(.45,0,.25,1)}
+@keyframes phLift{45%{translate:0 -16%;scale:1.07;box-shadow:0 0 0 2px var(--gold),0 0 28px 6px #e8cf9888,0 36px 60px #000c}}
+@keyframes phSink{45%{translate:0 5%;scale:.93;filter:brightness(.75)}}
 .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 html:not(.motion) .ph:nth-child(1){transform:translateX(-38%) rotate(-8deg)}
 html:not(.motion) .ph:nth-child(3){transform:translateX(38%) rotate(8deg)}
@@ -196,7 +204,7 @@ html.motion .hint2{display:block}
 .sway{animation:sway 3.4s ease-in-out infinite alternate}
 .sway:nth-child(2n){animation-delay:-1.3s}.sway:nth-child(3n){animation-delay:-2.2s}
 /* Scroll-driven pieces get their own layer so moving them never repaints the page. */
-.palace .mahal-wrap,.palace .tw,.palace .copy,.door,.ph,.letter,.track,.side,.couple .hero-jodi,.couple .phere,.venue .chhatri,.date-sec .mor,.date-sec .aam,.pair img{will-change:transform}
+.palace .mahal-wrap,.palace .tw,.palace .copy,.door,.ph,.letter,.track,.side,.couple .hero-jodi,.couple .phere,.venue .chhatri,.date-sec .mor,.pair img{will-change:transform}
 .door .knock{position:absolute;top:52%;width:26px;height:26px;border-radius:50%;border:3px solid var(--gold)}
 .door.l .knock{right:14px}.door.r .knock{left:14px}
 .royal .hint2{position:absolute;bottom:4svh;left:0;right:0;z-index:4;color:var(--gold-lt);font:700 .7rem var(--caps);letter-spacing:.3em}
@@ -251,9 +259,9 @@ html.motion .hint2{display:block}
 .count div:first-child{border-left:0}
 .count span{display:block;font:700 2.1rem var(--caps);color:var(--gold-lt);font-variant-numeric:tabular-nums}
 .count small{font:700 .58rem var(--caps);letter-spacing:.2em;opacity:.8}
-.date-sec .mor,.date-sec .aam{position:absolute;bottom:0;z-index:0;filter:drop-shadow(0 10px 14px #0007)}
-.date-sec .mor{right:max(8px,4%);width:min(40vw,172px)}
-.date-sec .aam{left:-12px;width:min(46vw,200px)}
+.date-sec .mor{position:absolute;bottom:0;z-index:0;width:min(40vw,172px);filter:drop-shadow(0 10px 14px #0007)}
+.date-sec .mor.l{left:max(8px,4%);transform:scaleX(-1)}
+.date-sec .mor.r{right:max(8px,4%)}
 
 /* ---------- 5. The celebrations: three day cards slide sideways ---------- */
 .events{padding:84px 0 60px;overflow:hidden;min-height:100svh;display:flex;flex-direction:column;justify-content:center}
@@ -304,7 +312,6 @@ footer{background:var(--wine-dk);color:#fbf5ecaa;text-align:center;font-style:it
 .credit small{display:block;font:700 .58rem var(--caps);letter-spacing:.28em;color:#e8cf98aa}
 .credit a{display:inline-block;margin-top:4px;font:400 2rem/1.2 var(--script);letter-spacing:0;color:var(--gold-lt);text-decoration:none}
 .credit a:hover,.credit a:focus-visible{color:#fff}
-.credit .by{display:block;font-style:italic;font-size:.9rem;color:#e8cf98bb;margin-top:-2px}
 .credit p{margin-top:14px;font-style:italic;color:#fbf5eccc}
 .credit .wa{display:inline-flex;align-items:center;gap:8px;margin-top:10px;padding:.75rem 1.2rem;border-radius:99px;background:var(--gold);color:var(--wine-dk);
   font:700 .7rem var(--caps);letter-spacing:.14em}
@@ -397,9 +404,6 @@ footer{background:var(--wine-dk);color:#fbf5ecaa;text-align:center;font-style:it
 
 <!-- Add a song you have the rights to as music.mp3 next to this page; the button stays hidden until it loads. -->
 <p class="toast" id="toast" role="status"></p>
-<audio id="introSong" src="ganesh-intro.mp3" preload="auto"></audio>
-<audio id="song" src="music.mp3" preload="metadata"></audio>
-<audio id="song2" src="music.mp3" preload="none"></audio>
 <button class="music" id="music" aria-label="Play music" aria-pressed="false" hidden><span class="bars"><i></i><i></i><i></i></span></button>
 
 <main class="card">
@@ -428,9 +432,9 @@ footer{background:var(--wine-dk);color:#fbf5ecaa;text-align:center;font-style:it
       <div class="glow"></div>
       <div class="title"><p class="kicker">Saransh &amp; Beena</p><h2>Shubh Vivah</h2></div>
       <div class="photos">
-        <figure class="ph"><span>Couple photo 1</span></figure>
-        <figure class="ph"><span>Couple photo 2</span></figure>
-        <figure class="ph"><span>Couple photo 3</span></figure>
+        <figure class="ph"><img loading="lazy" decoding="async" src="photo-1.webp" alt="Saransh and Beena at the fort" width="600" height="800"></figure>
+        <figure class="ph"><img loading="lazy" decoding="async" src="photo-2.webp" alt="Saransh and Beena" width="600" height="800"></figure>
+        <figure class="ph"><img loading="lazy" decoding="async" src="photo-3.webp" alt="Saransh and Beena in the mountains" width="600" height="800"></figure>
       </div>
     </div>
     <div class="door l"><img loading="lazy" decoding="async" class="genda" src="genda.webp" alt="" width="450" height="485"><img loading="lazy" decoding="async" class="kal" src="k-gold.webp" alt="" width="400" height="400"><span class="knock"></span></div>
@@ -504,8 +508,8 @@ footer{background:var(--wine-dk);color:#fbf5ecaa;text-align:center;font-style:it
       <div><span id="d">0</span><small>Days</small></div><div><span id="h">0</span><small>Hours</small></div>
       <div><span id="m">0</span><small>Minutes</small></div><div><span id="s">0</span><small>Seconds</small></div>
     </div>
-    <img loading="lazy" decoding="async" class="aam" src="ped-aam.webp" alt="" width="210" height="254">
-    <img loading="lazy" decoding="async" class="mor" src="mor.webp" alt="" width="330" height="564">
+    <img loading="lazy" decoding="async" class="mor l" src="mor.webp" alt="" width="330" height="564">
+    <img loading="lazy" decoding="async" class="mor r" src="mor.webp" alt="" width="330" height="564">
   </section>
 
   <!-- 5. Celebrations -->
@@ -596,7 +600,6 @@ footer{background:var(--wine-dk);color:#fbf5ecaa;text-align:center;font-style:it
     <div class="credit" id="credit">
       <small>Digital invitation designed by</small>
       <a href="https://adityachitoshiya.in" target="_blank" rel="noopener noreferrer">Varaha Studio</a>
-      <span class="by">by Aditya Chitoshiya</span>
       <p>Want an invitation like this?</p>
       <a class="wa" href="https://wa.me/917727088810?text=Hi%20Varaha%20Studio%2C%20I%20saw%20the%20Saransh%20%26%20Beena%20wedding%20invitation%20and%20I%20would%20like%20one%20like%20this." target="_blank" rel="noopener noreferrer">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.9-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.2-.2-.4-.3Z"/></svg>
@@ -652,87 +655,126 @@ function petals(n) {
   }
 }
 
-/* ---------- Music: soft fades, and songs overlap instead of cutting or restarting abruptly ---------- */
-/* The button only appears once music.mp3 actually loads. Two players of the same song take turns,
-   so each loop starts while the previous one is still fading out. */
-const song = $('song'), song2 = $('song2'), musicBtn = $('music');
-const players = [song, song2];
+/* ---------- Music: decoded into memory and played through Web Audio ---------- */
+/* Both tracks are decoded up front, so playback never stutters while the page animates (iPhone),
+   and every start, stop and loop is a smooth fade. Each loop of the song begins while the last one
+   is still fading out. The button only appears once music.mp3 has loaded. */
+const musicBtn = $('music');
 const LOOP_OVERLAP = 2.5;                  /* seconds the song's end and its next start play together */
-let cur = song, musicOn = false;
-song.addEventListener('loadedmetadata', () => { musicBtn.hidden = false; }, { once: true });
-song.addEventListener('error', () => { musicBtn.hidden = true; });
-
-/* iPhone ignores audio.volume, so there every track is faded through a Web Audio gain instead. */
-const volumeWorks = (() => { const a = new Audio(); a.volume = .5; return a.volume === .5; })();
-let actx = null;
-function unlockAudio() {                    /* called inside a tap */
-  if (volumeWorks) return;
-  const AC = window.AudioContext || window.webkitAudioContext;
-  if (!AC) return;
-  if (!actx) {
-    try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {}   /* keep playing with the silent switch on */
-    actx = new AC();
-  }
-  if (actx.state !== 'running') actx.resume().catch(() => {});
+const SONG_OVERLAP = 2.5;                  /* seconds the vandana and the wedding song play together */
+const AC = window.AudioContext || window.webkitAudioContext;
+let actx = null, bus = null;
+try {
+  if (navigator.audioSession) navigator.audioSession.type = 'playback';   /* keep playing with the iPhone silent switch on */
+  if (AC) { actx = new AC(); bus = actx.createGain(); bus.connect(actx.destination); }
+} catch (e) { actx = null; }
+function loadTrack(url) {
+  if (!actx) return Promise.resolve(null);
+  return fetch(url).then(r => { if (!r.ok) throw new Error(url); return r.arrayBuffer(); })
+    .then(data => new Promise((ok, fail) => actx.decodeAudioData(data, ok, fail)))
+    .catch(() => null);
 }
-addEventListener('pointerdown', () => { if (actx && actx.state !== 'running') actx.resume().catch(() => {}); }, { capture: true, passive: true });
-/* Smoothly bring a track's level to `to` (0..1) over `secs`, then run `done`. */
-function fade(a, to, secs, done) {
-  clearTimeout(a._fadeTimer);
-  if (actx && a._gain === undefined) {
-    try { const g = actx.createGain(); actx.createMediaElementSource(a).connect(g); g.connect(actx.destination); a._gain = g; }
-    catch (e) { a._gain = null; }
+const introTrack = loadTrack('ganesh-intro.mp3');
+const songTrack = loadTrack('music.mp3');
+songTrack.then(buf => { if (buf) musicBtn.hidden = false; });
+
+let musicOn = false, unlocked = false, intro = null, nextLoop = null, songStarted = false, stopTimer = 0, ticker = 0;
+/* Let sound start: must run inside a tap (iPhone also wants a sound played in that tap). */
+function unlockAudio() {
+  if (!actx) return;
+  if (actx.state !== 'running') actx.resume().catch(() => {});
+  if (unlocked) return;
+  unlocked = true;
+  const s = actx.createBufferSource();
+  s.buffer = actx.createBuffer(1, 1, 22050);
+  s.connect(actx.destination);
+  s.start(0);
+}
+/* Play a track from time `t` through its own gain, fading in over `fadeIn` seconds. */
+function voice(buf, t, fadeIn) {
+  const g = actx.createGain(), s = actx.createBufferSource();
+  s.buffer = buf;
+  s.connect(g);
+  g.connect(bus);
+  g.gain.setValueAtTime(0, t);
+  g.gain.linearRampToValueAtTime(1, t + fadeIn);
+  s.onended = () => g.disconnect();
+  s.start(t);
+  return { s, g };
+}
+function playIntro() {
+  introTrack.then(buf => {
+    if (!buf || intro || opened) return;
+    const t = actx.currentTime + .05;
+    intro = { v: voice(buf, t, 1.5), t, end: t + buf.duration };
+    audioTick();
+  });
+}
+/* One pass of the song; it fades out over its last LOOP_OVERLAP seconds while the next pass fades in. */
+function loopSong(buf, t, fadeIn) {
+  const v = voice(buf, t, fadeIn), end = t + buf.duration;
+  v.g.gain.setValueAtTime(1, end - LOOP_OVERLAP);
+  v.g.gain.linearRampToValueAtTime(0, end);
+  nextLoop = { buf, t: end - LOOP_OVERLAP };
+}
+function startSong(fadeIn) {
+  songTrack.then(buf => {
+    if (!buf || songStarted) return;
+    songStarted = true;
+    loopSong(buf, actx.currentTime + .05, fadeIn);
+    audioTick();
+  });
+}
+/* Light timer (only while the page is visible): opens the invitation near the end of the vandana,
+   and lines up the next pass of the song a second ahead. */
+function audioTick() {
+  clearTimeout(ticker);
+  if (!actx || document.hidden) return;
+  const now = actx.currentTime;
+  if (intro && !opened && now >= intro.end - SONG_OVERLAP - .35) autoOpen();
+  if (nextLoop && now >= nextLoop.t - 1) {
+    const n = nextLoop;
+    nextLoop = null;
+    loopSong(n.buf, Math.max(n.t, now + .02), LOOP_OVERLAP);
   }
-  if (a._gain) {
-    /* Work out the level right now from the last ramp (the gain's own value lags until audio renders). */
-    const p = a._gain.gain, t = actx.currentTime, r = a._ramp || { from: 1, to: 1, t0: t, d: 0 };
-    const now = r.d ? r.from + (r.to - r.from) * Math.min(1, Math.max(0, (t - r.t0) / r.d)) : r.to;
-    p.cancelScheduledValues(t);
-    p.setValueAtTime(secs ? now : to, t);
-    if (secs) p.linearRampToValueAtTime(to, t + secs);
-    a._ramp = secs ? { from: now, to, t0: t, d: secs } : { from: to, to, t0: t, d: 0 };
-  } else {
-    if (window.gsap) gsap.killTweensOf(a, 'volume');
-    if (window.gsap && secs) gsap.to(a, { volume: to, duration: secs, ease: 'none' });
-    else a.volume = to;
-  }
-  if (done) a._fadeTimer = setTimeout(done, secs * 1000 + 50);
+  if ((intro && !opened) || nextLoop) ticker = setTimeout(audioTick, 250);
+}
+/* The music button fades everything in or out, then pauses the audio entirely. */
+let busRamp = { from: 1, to: 1, t0: 0, d: 0 };
+function fadeBus(to, secs) {
+  const t = actx.currentTime, r = busRamp, p = bus.gain;
+  const now = r.d ? r.from + (r.to - r.from) * Math.min(1, Math.max(0, (t - r.t0) / r.d)) : r.to;
+  p.cancelScheduledValues(t);
+  p.setValueAtTime(now, t);
+  p.linearRampToValueAtTime(to, t + secs);
+  busRamp = { from: now, to, t0: t, d: secs };
 }
 function musicUi(on) {
   musicBtn.classList.toggle('on', on);
   musicBtn.setAttribute('aria-pressed', String(on));
   musicBtn.setAttribute('aria-label', on ? 'Pause music' : 'Play music');
 }
-function setMusic(on, secs = 1.2) {
+function setMusic(on) {
+  if (!actx) return;
   musicOn = on;
-  if (on) {
-    const p = cur;
-    if (p.paused || p.muted) fade(p, 0, 0);    /* muted = still being primed from the tap */
-    p.play().then(() => { fade(p, 1, secs); musicUi(true); }).catch(() => { musicOn = false; });
-  } else {
-    players.forEach(p => { if (!p.paused) fade(p, 0, .9, () => p.pause()); });
-    musicUi(false);
+  musicUi(on);
+  clearTimeout(stopTimer);
+  if (on) { unlockAudio(); fadeBus(1, 1.2); audioTick(); }
+  else {
+    fadeBus(0, .9);
+    stopTimer = setTimeout(() => { if (!musicOn) actx.suspend().catch(() => {}); }, 1000);
   }
 }
-/* Near the end of the song, the other player starts it again underneath. */
-players.forEach(p => {
-  p.addEventListener('timeupdate', () => {
-    if (p !== cur || !musicOn || p.paused || !p.duration || p.duration - p.currentTime > LOOP_OVERLAP) return;
-    const next = p === song ? song2 : song;
-    cur = next;
-    next.currentTime = 0;
-    fade(next, 0, 0);
-    next.play().then(() => fade(next, 1, LOOP_OVERLAP)).catch(() => {});
-    fade(p, 0, LOOP_OVERLAP, () => { p.pause(); p.currentTime = 0; });
-  });
-  /* Safety net: if the overlap could not start, simply begin again. */
-  p.addEventListener('ended', () => { if (p === cur && musicOn) { p.currentTime = 0; p.play().catch(() => {}); } });
+/* iPhone stops audio after a call, Siri or the lock screen: the next touch brings it back. */
+['pointerdown', 'touchend', 'click'].forEach(type => addEventListener(type, () => {
+  if (actx && musicOn && actx.state !== 'running') actx.resume().catch(() => {});
+}, { capture: true, passive: true }));
+/* Silence while the guest is in another app or tab; carry on when they come back. */
+document.addEventListener('visibilitychange', () => {
+  if (!actx || !musicOn) return;
+  if (document.hidden) actx.suspend().catch(() => {});
+  else { actx.resume().catch(() => {}); audioTick(); }
 });
-/* Play silently for a moment inside the tap, so the browser lets this player start later on its own (iPhone). */
-function prime(a) {
-  a.muted = true;
-  a.play().then(() => { if (!(a === cur && musicOn)) { a.pause(); a.currentTime = 0; } a.muted = false; }).catch(() => { a.muted = false; });
-}
 
 /* ---------- Long press on the music button toggles a gentle auto scroll ---------- */
 const AUTO_SPEED = 140;                    /* px per second, a comfortable reading pace */
@@ -783,7 +825,6 @@ musicBtn.addEventListener('pointerdown', () => {
 musicBtn.addEventListener('contextmenu', e => e.preventDefault());
 musicBtn.addEventListener('click', () => {
   if (longPressed) { longPressed = false; return; }   /* the long press already did its job */
-  unlockAudio();
   setMusic(!musicOn);
 });
 /* Any touch, wheel, key or click elsewhere hands control back to the guest. */
@@ -825,7 +866,6 @@ if (motion) {
 }
 
 /* ---------- Tap to begin: Ganesh vandana plays while the opening scene builds ---------- */
-const introSong = $('introSong');
 const sceneReady = Promise.all([document.fonts.ready, ...[...document.querySelectorAll('.scene img')].map(img => img.decode().catch(() => {}))]);
 let started = false;
 function startScene() {
@@ -834,14 +874,8 @@ function startScene() {
   const begin = $('begin');
   begin.classList.add('out');
   setTimeout(() => { begin.hidden = true; }, 600);
-  unlockAudio();
   /* The Ganesh vandana fades in rather than starting at full volume. */
-  if (!introSong.error) {
-    if (introSong.paused) { fade(introSong, 0, 0); introSong.play().catch(() => {}); }
-    fade(introSong, 1, 1.5);
-  }
-  /* Unlock both wedding-song players inside this tap, so they can start later without another one (iPhone). */
-  if (!song.error) players.forEach(prime);
+  if (actx) { unlockAudio(); musicOn = true; musicUi(true); playIntro(); }
   if (!motion) return;
   const W = innerWidth, H = innerHeight;
   const sky = gsap.timeline({ onComplete: () => { $('sky').hidden = true; } })
@@ -859,20 +893,26 @@ function startScene() {
   Promise.race([sceneReady, new Promise(r => setTimeout(r, 1500))]).then(() => gsap.delayedCall(1.2, () => { if (!opened) build.play(); }));
 }
 $('begin').addEventListener('click', startScene);
-/* Where the browser allows sound without a tap, skip the begin screen (starting silent, then fading in). */
-introSong.volume = 0;
-introSong.play().then(startScene).catch(() => {});
-
-const SONG_OVERLAP = 2.5;                   /* seconds the vandana and the wedding song play together */
+/* Where the browser allows sound without a tap, skip the begin screen. */
+if (actx) actx.addEventListener('statechange', () => { if (actx.state === 'running' && !started) startScene(); });
 
 let opened = false;
 function open() {
   if (opened) return;
   opened = true;
   /* The Ganesh vandana fades out while the wedding song fades in over it. */
-  unlockAudio();
-  if (!introSong.paused) fade(introSong, 0, SONG_OVERLAP, () => introSong.pause());
-  if (!song.error) setMusic(true, SONG_OVERLAP);
+  if (actx) {
+    unlockAudio();
+    if (intro) {
+      const g = intro.v.g.gain, t = actx.currentTime;
+      g.cancelScheduledValues(t);
+      g.setValueAtTime(Math.min(1, Math.max(0, (t - intro.t) / 1.5)), t);
+      g.linearRampToValueAtTime(0, t + SONG_OVERLAP);
+      try { intro.v.s.stop(t + SONG_OVERLAP + .1); } catch (e) {}
+    }
+    if (!musicOn) setMusic(true);
+    startSong(SONG_OVERLAP);
+  }
   let finished = false;
   const finish = () => {
     if (finished) return;
@@ -904,6 +944,19 @@ function open() {
 }
 $('openBtn').addEventListener('click', open);
 
+/* Tap any photo: it lifts up and lands on top of the fan, while the one in front sinks behind it. */
+const frames = [...document.querySelectorAll('.ph')];
+let swapping = false;
+frames.forEach(ph => ph.addEventListener('click', () => {
+  const top = document.querySelector('.ph.front') || frames[1];
+  if (ph === top || swapping) return;
+  swapping = true;
+  ph.classList.add('lift');
+  top.classList.add('sink');
+  setTimeout(() => { top.classList.remove('front'); ph.classList.add('front'); }, 320);   /* swap at the top of the lift */
+  setTimeout(() => { ph.classList.remove('lift'); top.classList.remove('sink'); swapping = false; }, 780);
+}));
+
 /* Just before the Ganesh vandana finishes, the Open button presses itself, so the songs overlap. */
 let autoOpening = false;
 function autoOpen() {
@@ -912,10 +965,6 @@ function autoOpen() {
   $('openBtn').classList.add('pressed');
   setTimeout(open, 350);
 }
-introSong.addEventListener('timeupdate', () => {
-  if (introSong.duration && introSong.duration - introSong.currentTime <= SONG_OVERLAP + .35) autoOpen();
-});
-introSong.addEventListener('ended', autoOpen);
 $('skip').addEventListener('click', open);
 
 /* Announcement bar: hides while scrolling down, shows on scrolling up and whenever scrolling stops. */
@@ -1025,9 +1074,9 @@ if (motion) {
   gsap.fromTo('.side.groom', { xPercent: -18, opacity: 0 }, { xPercent: 0, opacity: 1, ease: 'none', scrollTrigger: { trigger: '.side.groom', start: 'top 95%', end: 'top 60%', scrub: .6 } });
   gsap.fromTo('.side.bride', { xPercent: 18, opacity: 0 }, { xPercent: 0, opacity: 1, ease: 'none', scrollTrigger: { trigger: '.side.bride', start: 'top 95%', end: 'top 60%', scrub: .6 } });
 
-  /* 4. The mango tree rises and the peacock walks in under the countdown. */
-  gsap.fromTo('.date-sec .aam', { y: 60, opacity: 0 }, { y: 0, opacity: 1, ease: 'none', scrollTrigger: { trigger: '.date-sec .mor', start: 'top 100%', end: 'bottom 99%', scrub: .6 } });
-  gsap.fromTo('.date-sec .mor', { xPercent: 60, opacity: 0 }, { xPercent: 0, opacity: 1, ease: 'none', scrollTrigger: { trigger: '.date-sec .mor', start: 'top 95%', end: 'bottom 96%', scrub: .6 } });
+  /* 4. Two peacocks walk in from either side, facing each other under the countdown. */
+  gsap.fromTo('.date-sec .mor.l', { xPercent: -60, scaleX: -1, scaleY: 1, rotation: 0, opacity: 0 }, { xPercent: 0, scaleX: -1, scaleY: 1, rotation: 0, opacity: 1, ease: 'none', scrollTrigger: { trigger: '.date-sec .mor.l', start: 'top 95%', end: 'bottom 96%', scrub: .6 } });
+  gsap.fromTo('.date-sec .mor.r', { xPercent: 60, opacity: 0 }, { xPercent: 0, opacity: 1, ease: 'none', scrollTrigger: { trigger: '.date-sec .mor.r', start: 'top 95%', end: 'bottom 96%', scrub: .6 } });
 
   /* 5. Celebrations: the section pins and the three day cards slide sideways. */
   const track = $('track');

@@ -387,7 +387,7 @@ footer{background:var(--wine-dk);color:#fbf5ecaa;text-align:center;font-style:it
     <p class="names2">Saransh<span>&amp;</span>Beena</p>
     <p class="when">Tuesday, 26 January 2027</p>
     <button class="open-btn" id="openBtn">Open invitation</button>
-    <button class="skip" id="skip">Skip</button>
+    <button class="skip" id="skip" data-track="skip">Skip</button>
   </div>
   <div class="sky" id="sky" aria-hidden="true">
     <div class="fog"></div>
@@ -659,6 +659,14 @@ function petals(n) {
   }
 }
 
+/* Milestones for the Varaha Studio admin (kept quietly if the tracker is not on the page). */
+const stat = (name, detail) => {
+  try {
+    if (window.varaha) window.varaha.track(name, detail);
+    else (window.varahaQ = window.varahaQ || []).push([name, detail, performance.now()]);   /* the tracker sends these once it loads */
+  } catch (e) {}
+};
+
 /* ---------- Music: decoded into memory and played through Web Audio ---------- */
 /* Both tracks are decoded up front, so playback never stutters while the page animates (iPhone),
    and every start, stop and loop is a smooth fade. Each loop of the song begins while the last one
@@ -822,6 +830,7 @@ function autoToggle() {
   autoFrame = requestAnimationFrame(autoStep);
   musicBtn.classList.add('auto');
   toast('Auto scroll on');
+  stat('autoscroll');
 }
 musicBtn.addEventListener('pointerdown', () => {
   longPressed = false;
@@ -832,6 +841,7 @@ musicBtn.addEventListener('pointerdown', () => {
 musicBtn.addEventListener('contextmenu', e => e.preventDefault());
 musicBtn.addEventListener('click', () => {
   if (longPressed) { longPressed = false; return; }   /* the long press already did its job */
+  stat(musicOn ? 'music_off' : 'music_on');
   setMusic(!musicOn);
 });
 /* Any touch, wheel, key or click elsewhere hands control back to the guest. */
@@ -878,6 +888,7 @@ let started = false;
 function startScene() {
   if (started) return;
   started = true;
+  stat('begin');
   const begin = $('begin');
   begin.classList.add('out');
   setTimeout(() => { begin.hidden = true; }, 600);
@@ -907,6 +918,7 @@ let opened = false;
 function open() {
   if (opened) return;
   opened = true;
+  stat('opened', autoOpening ? 'auto' : 'tap');
   /* The Ganesh vandana fades out while the wedding song fades in over it. */
   if (actx) {
     unlockAudio();
@@ -958,6 +970,7 @@ frames.forEach(ph => ph.addEventListener('click', () => {
   const top = document.querySelector('.ph.front') || frames[1];
   if (ph === top || swapping) return;
   swapping = true;
+  stat('photo', String(frames.indexOf(ph) + 1));
   ph.classList.add('lift');
   top.classList.add('sink');
   setTimeout(() => { top.classList.remove('front'); ph.classList.add('front'); }, 320);   /* swap at the top of the lift */
@@ -1012,7 +1025,7 @@ document.querySelectorAll('.tile').forEach(tile => {
   function done() {
     if (tile.classList.contains('done')) return;
     tile.classList.add('done');
-    if (++revealed === 3) { $('afterScratch').classList.add('on'); petals(6); }
+    if (++revealed === 3) { $('afterScratch').classList.add('on'); petals(6); stat('scratch'); }
   }
   function rub(e) {
     const r = cv.getBoundingClientRect();
@@ -1037,6 +1050,7 @@ tick();
 setInterval(() => { if (!document.hidden) tick(); }, 1000);
 
 $('yes').addEventListener('click', () => {
+  stat('rsvp');
   $('reply').textContent = 'We can’t wait to see you!';
   petals(8);
 });
@@ -1117,5 +1131,7 @@ if (motion) {
   addEventListener('load', () => ScrollTrigger.refresh());
 }
 </script>
+<!-- Varaha Studio admin: anonymous open/visit stats for this invitation -->
+<script src="https://varaha-admin.varaha-admin.workers.dev/tracker.js" data-invite="saransh-beena" defer></script>
 </body>
 </html>

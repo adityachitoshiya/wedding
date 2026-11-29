@@ -12,6 +12,8 @@
 <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
 <link rel="preload" as="image" href="ganesh-gold.webp">
 <link rel="preload" as="image" href="genda.webp">
+<script>/* Start downloading the Ganesh vandana right away, so it is ready the moment the guest taps. */
+window.introData = fetch('ganesh-intro.mp3').then(r => r.ok ? r.arrayBuffer() : null).catch(() => null);</script>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Great+Vibes&display=swap" rel="stylesheet">
 <style>
 :root{
@@ -65,6 +67,8 @@ button{background:none;border:0;cursor:pointer}
 .t4{right:-2%;bottom:7svh;height:13svh}
 .gaj{width:40%;bottom:3.5svh;filter:drop-shadow(0 6px 6px #4a142033)}
 .gl{left:-3%}.gr{right:-3%}
+/* Right-hand trees and elephants reuse the left image, mirrored (one download instead of two). */
+.t3,.gr,.palace .tw.r img,.art.flip,.pair .er{transform:scaleX(-1)}
 .kamal{left:21%;width:58%;bottom:-2svh}
 .skip{z-index:4;position:absolute;right:10px;top:max(10px,env(safe-area-inset-top));color:var(--wine);font-size:.6rem;padding:.5rem .8rem;border-radius:99px;background:#f7efdfd9;box-shadow:0 0 0 1px #c9a25c88}
 
@@ -367,9 +371,9 @@ footer{background:var(--wine-dk);color:#fbf5ecaa;text-align:center;font-style:it
       <path pathLength="1" d="M18 640V156C18 104 96 86 146 52Q170 36 180 20Q190 36 214 52C264 86 342 104 342 156V640"/>
     </svg>
     <div class="ground" aria-hidden="true">
-      <img class="tree t1" src="ped-tall.webp" alt="" width="540" height="898"><img class="tree t3" src="ped-tall-r.webp" alt="" width="540" height="898">
+      <img class="tree t1" src="ped-tall.webp" alt="" width="540" height="898"><img class="tree t3" src="ped-tall.webp" alt="" width="540" height="898">
       <img class="tree t2" src="ped-jodi.webp" alt="" width="197" height="280"><img class="tree t4" src="ped-aam.webp" alt="" width="210" height="254">
-      <img class="gaj gl" src="haathi-l.webp" alt="" width="500" height="401"><img class="gaj gr" src="haathi-r.webp" alt="" width="500" height="401">
+      <img class="gaj gl" src="haathi-l.webp" alt="" width="500" height="401"><img class="gaj gr" src="haathi-l.webp" alt="" width="500" height="401">
       <img class="kamal" src="kamal.webp" alt="" width="363" height="250">
     </div>
     <div class="glow" aria-hidden="true"></div>
@@ -420,7 +424,7 @@ footer{background:var(--wine-dk);color:#fbf5ecaa;text-align:center;font-style:it
     </div>
     <div class="land" aria-hidden="true">
       <div class="tw l"><img src="ped-tall.webp" alt="" width="540" height="898"></div>
-      <div class="tw r"><img src="ped-tall-r.webp" alt="" width="540" height="898"></div>
+      <div class="tw r"><img src="ped-tall.webp" alt="" width="540" height="898"></div>
       <div class="mahal-wrap"><img class="mahal" src="mahal.webp" alt="" width="736" height="560"></div>
     </div>
   </section>
@@ -428,17 +432,17 @@ footer{background:var(--wine-dk);color:#fbf5ecaa;text-align:center;font-style:it
   <!-- 2. Royal entrance -->
   <section class="royal" id="royal">
     <div class="stage">
-      <img loading="lazy" decoding="async" class="rays" src="k-gold.webp" alt="" width="400" height="400">
+      <img loading="lazy" decoding="async" fetchpriority="low" class="rays" src="k-gold.webp" alt="" width="400" height="400">
       <div class="glow"></div>
       <div class="title"><p class="kicker">Saransh &amp; Beena</p><h2>Shubh Vivah</h2></div>
       <div class="photos">
-        <figure class="ph"><img loading="lazy" decoding="async" src="photo-1.webp" alt="Saransh and Beena at the fort" width="600" height="800"></figure>
-        <figure class="ph"><img loading="lazy" decoding="async" src="photo-2.webp" alt="Saransh and Beena" width="600" height="800"></figure>
-        <figure class="ph"><img loading="lazy" decoding="async" src="photo-3.webp" alt="Saransh and Beena in the mountains" width="600" height="800"></figure>
+        <figure class="ph"><img loading="lazy" decoding="async" fetchpriority="low" src="photo-1.webp" alt="Saransh and Beena at the fort" width="540" height="720"></figure>
+        <figure class="ph"><img loading="lazy" decoding="async" fetchpriority="low" src="photo-2.webp" alt="Saransh and Beena" width="540" height="720"></figure>
+        <figure class="ph"><img loading="lazy" decoding="async" fetchpriority="low" src="photo-3.webp" alt="Saransh and Beena in the mountains" width="540" height="720"></figure>
       </div>
     </div>
-    <div class="door l"><img loading="lazy" decoding="async" class="genda" src="genda.webp" alt="" width="450" height="485"><img loading="lazy" decoding="async" class="kal" src="k-gold.webp" alt="" width="400" height="400"><span class="knock"></span></div>
-    <div class="door r"><img loading="lazy" decoding="async" class="genda" src="genda.webp" alt="" width="450" height="485"><img loading="lazy" decoding="async" class="kal" src="k-gold.webp" alt="" width="400" height="400"><span class="knock"></span></div>
+    <div class="door l"><img loading="lazy" decoding="async" class="genda" src="genda.webp" alt="" width="450" height="485"><img loading="lazy" decoding="async" fetchpriority="low" class="kal" src="k-gold.webp" alt="" width="400" height="400"><span class="knock"></span></div>
+    <div class="door r"><img loading="lazy" decoding="async" class="genda" src="genda.webp" alt="" width="450" height="485"><img loading="lazy" decoding="async" fetchpriority="low" class="kal" src="k-gold.webp" alt="" width="400" height="400"><span class="knock"></span></div>
     <p class="hint2">Scroll to open the gates</p>
   </section>
 
@@ -540,7 +544,7 @@ footer{background:var(--wine-dk);color:#fbf5ecaa;text-align:center;font-style:it
         </ul>
       </article>
       <article class="ev">
-        <div class="art"><img loading="lazy" decoding="async" src="haathi-r.webp" alt="" width="500" height="401"></div>
+        <div class="art flip"><img loading="lazy" decoding="async" src="haathi-l.webp" alt="" width="500" height="401"></div>
         <p class="day">Tuesday</p><p class="d">26 January 2027</p>
         <ul>
           <li><b>Ghudchadi</b><i></i><span>3.00 PM</span></li>
@@ -592,7 +596,7 @@ footer{background:var(--wine-dk);color:#fbf5ecaa;text-align:center;font-style:it
     </div>
     <p id="reply" role="status"></p>
     <div class="pair" aria-hidden="true">
-      <img loading="lazy" decoding="async" class="el" src="haathi-l.webp" alt="" width="500" height="401"><img loading="lazy" decoding="async" class="k" src="k-gold.webp" alt="" width="400" height="400"><img loading="lazy" decoding="async" class="er" src="haathi-r.webp" alt="" width="500" height="401">
+      <img loading="lazy" decoding="async" class="el" src="haathi-l.webp" alt="" width="500" height="401"><img loading="lazy" decoding="async" class="k" src="k-gold.webp" alt="" width="400" height="400"><img loading="lazy" decoding="async" class="er" src="haathi-l.webp" alt="" width="500" height="401">
     </div>
   </section>
   <footer>
@@ -668,14 +672,17 @@ try {
   if (navigator.audioSession) navigator.audioSession.type = 'playback';   /* keep playing with the iPhone silent switch on */
   if (AC) { actx = new AC(); bus = actx.createGain(); bus.connect(actx.destination); }
 } catch (e) { actx = null; }
-function loadTrack(url) {
+const download = url => fetch(url).then(r => r.ok ? r.arrayBuffer() : null).catch(() => null);
+function loadTrack(data) {
   if (!actx) return Promise.resolve(null);
-  return fetch(url).then(r => { if (!r.ok) throw new Error(url); return r.arrayBuffer(); })
-    .then(data => new Promise((ok, fail) => actx.decodeAudioData(data, ok, fail)))
-    .catch(() => null);
+  return data.then(ab => ab && new Promise((ok, fail) => actx.decodeAudioData(ab, ok, fail))).catch(() => null);
 }
-const introTrack = loadTrack('ganesh-intro.mp3');
-const songTrack = loadTrack('music.mp3');
+const introTrack = loadTrack(window.introData || download('ganesh-intro.mp3'));
+/* The wedding song is only needed after the vandana, so it waits for the page itself to finish loading. */
+const songTrack = loadTrack(new Promise(done => {
+  const go = () => done(download('music.mp3'));
+  if (document.readyState === 'complete') go(); else addEventListener('load', go, { once: true });
+}));
 songTrack.then(buf => { if (buf) musicBtn.hidden = false; });
 
 let musicOn = false, unlocked = false, intro = null, nextLoop = null, songStarted = false, stopTimer = 0, ticker = 0;

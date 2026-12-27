@@ -5,13 +5,12 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
-<meta name="theme-color" content="#f7efdf">
+<meta name="theme-color" content="#150b24">
 <title>Devdutt (Saransh) &amp; Beena (Parvi) | Wedding Invitation</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
-<link rel="preload" as="image" href="ganesh-gold.webp">
-<link rel="preload" as="image" href="genda.webp">
+<link rel="preload" as="image" href="ganesh-rekha.webp">
 <script>/* Start downloading the Ganesh vandana right away, so it is ready the moment the guest taps. */
 window.introData = fetch('ganesh-intro.mp3').then(r => r.ok ? r.arrayBuffer() : null).catch(() => null);</script>
 <!-- three.js for the Saat Phere scene: pinned version, checked by hash, downloaded only as guests scroll towards it -->
@@ -25,13 +24,17 @@ window.introData = fetch('ganesh-intro.mp3').then(r => r.ok ? r.arrayBuffer() : 
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Great+Vibes&display=swap" rel="stylesheet">
 <style>
 :root{
-  --wine:#5c1020;--wine-dk:#3d0913;--wine-lt:#7a1a2e;--cream:#fbf5ec;--paper:#f6ecdc;--ivory:#f7efdf;
-  --gold:#c9a25c;--gold-dk:#b0843a;--gold-lt:#e8cf98;--ink:#4a1420;--rose:#a8233f;
+  color-scheme:dark;
+  --wine:#460c1b;--wine-dk:#29070f;--wine-lt:#64162a;--cream:#fbf5ec;--rose:#a8233f;
+  --night:#150b24;--dusk:#220d20;--ember:#4a1719;             /* sky overhead, lower sky, glow at the horizon */
+  --gold:#c9a25c;--gold-lt:#e8cf98;--lantern:#f2a65e;--text:#f1e4d0;
+  --panel:radial-gradient(90% 60% at 50% 18%,#6b2a1c80,#6b2a1c00),#26101f;
+  --stars:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='230' height='310'%3E%3Cg fill='%23fff3dc'%3E%3Ccircle cx='24' cy='38' r='1' opacity='.7'/%3E%3Ccircle cx='96' cy='14' r='.7' opacity='.5'/%3E%3Ccircle cx='171' cy='62' r='1.2' opacity='.8'/%3E%3Ccircle cx='58' cy='121' r='.7' opacity='.45'/%3E%3Ccircle cx='212' cy='148' r='.9' opacity='.6'/%3E%3Ccircle cx='131' cy='187' r='.7' opacity='.5'/%3E%3Ccircle cx='17' cy='226' r='1.1' opacity='.6'/%3E%3Ccircle cx='188' cy='252' r='.7' opacity='.45'/%3E%3Ccircle cx='83' cy='283' r='.9' opacity='.55'/%3E%3C/g%3E%3C/svg%3E");
   --script:"Great Vibes",cursive;--caps:"Cinzel",serif;--body:"Cormorant Garamond",Georgia,serif;
   --damask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='140' viewBox='0 0 120 140'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='.07' stroke-width='2'%3E%3Cpath d='M60 18c-10 14-10 28 0 40 10-12 10-26 0-40zM60 58c-14-4-26 2-30 14 14 2 24-4 30-14zM60 58c14-4 26 2 30 14-14 2-24-4-30-14zM60 58v40M42 98h36'/%3E%3Ccircle cx='15' cy='120' r='6'/%3E%3Ccircle cx='105' cy='120' r='6'/%3E%3Ccircle cx='15' cy='30' r='4'/%3E%3Ccircle cx='105' cy='30' r='4'/%3E%3C/g%3E%3C/svg%3E");
 }
 *{margin:0;padding:0;box-sizing:border-box}
-body{background:var(--wine) var(--damask);color:var(--ink);font:500 1.2rem/1.65 var(--body);-webkit-font-smoothing:antialiased}
+body{background:var(--wine) var(--damask);color:var(--text);font:500 1.2rem/1.65 var(--body);-webkit-font-smoothing:antialiased}
 body.locked{overflow:hidden;height:100svh}
 img{max-width:100%;display:block;height:auto}
 a,button{font:700 .78rem var(--caps);letter-spacing:.14em;color:inherit}
@@ -39,70 +42,65 @@ button{background:none;border:0;cursor:pointer}
 :focus-visible{outline:2px solid var(--gold);outline-offset:4px}
 
 /* ---------- Opening scene: built up layer by layer ---------- */
-.intro{position:fixed;inset:0;z-index:50;background:var(--ivory);display:flex;justify-content:center;overflow:hidden}
+.intro{position:fixed;inset:0;z-index:50;background:var(--stars),linear-gradient(var(--night),var(--dusk) 58%,var(--ember));display:flex;justify-content:center;overflow:hidden}
 .intro[hidden]{display:none}
 .scene{position:relative;width:100%;max-width:460px;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;
-  padding:min(19svh,130px) 28px calc(min(100vw,460px) * .32 + 3.5svh + 16px);text-align:center;color:var(--ink)}
+  padding:min(19svh,130px) 28px calc(min(100vw,460px) * .32 + 3.5svh + 16px);text-align:center;color:var(--text)}
 .scene .lines{position:absolute;inset:12px;width:calc(100% - 24px);height:calc(100% - 24px);overflow:visible;pointer-events:none}
 .scene .lines path{fill:none;stroke:var(--gold);stroke-width:1.3;stroke-dasharray:1;stroke-dashoffset:0}
 .scene .lines path+path{stroke-opacity:.55;stroke-width:1}
-.scene .toran{position:absolute;top:0;left:9%;right:9%;display:flex;justify-content:space-between;pointer-events:none}
-.scene .toran img{width:28%;transform-origin:50% 0;filter:drop-shadow(0 6px 8px #5c102033)}
-.scene .toran img:nth-child(2){width:24%}
-.scene .glow{position:absolute;left:50%;top:38%;width:340px;height:340px;margin:-170px 0 0 -170px;border-radius:50%;background:radial-gradient(circle,#e8cf9866,transparent 65%);pointer-events:none}
-.ring{position:relative;width:100px;height:100px;flex:none;border-radius:50%;border:1.5px solid var(--gold);box-shadow:0 0 0 6px var(--ivory),0 0 0 7.5px var(--gold);
-  display:grid;place-items:center;background:radial-gradient(circle,#fff,#fff0 75%)}
-.ring img{width:62%}
-.shri{display:flex;align-items:center;justify-content:center;gap:10px;font:700 .68rem var(--caps);letter-spacing:.22em;color:var(--rose);margin-bottom:8px}
+.scene .toran{position:absolute;top:-6px;left:-3%;right:-3%;pointer-events:none}
+.scene .toran img{width:100%;transform-origin:50% 0}
+.scene .glow{position:absolute;left:50%;top:38%;width:340px;height:340px;margin:-170px 0 0 -170px;border-radius:50%;background:radial-gradient(circle,#f2a65e40,transparent 65%);pointer-events:none}
+.ring{position:relative;width:104px;flex:none}
+.ring::before,.begin-ring::before{content:"";pointer-events:none;position:absolute;inset:-34%;border-radius:50%;background:radial-gradient(circle,#f2a65e4d,#f2a65e00 65%)}
+.ring img{position:relative;width:100%}
+.shri{display:flex;align-items:center;justify-content:center;gap:10px;font:700 .68rem var(--caps);letter-spacing:.22em;color:var(--lantern);margin-bottom:8px}
 .shri img{width:22px}
 .scene .shri{margin-top:18px}
 .scene .sv{width:128px;margin:6px auto 0}
 .scene .guest{font-style:italic;font-size:1.05rem;margin-top:8px;max-width:28ch}
-.scene .names2{font:400 min(2.9rem,12.5vw)/1.15 var(--script);color:var(--wine);margin-top:2px}
-.scene .names2 span{font-size:1.9rem;color:var(--gold-dk);margin:0 .15em}
-.scene .names2 small{display:block;margin-top:-.25em;font:italic 500 1.05rem/1.2 var(--body);color:var(--gold-dk)}
-.scene .when{font:700 .7rem var(--caps);letter-spacing:.22em;color:var(--rose);margin-top:6px}
-.open-btn{margin-top:16px;background:var(--wine);color:var(--cream);border-radius:99px;padding:.95rem 1.7rem;box-shadow:0 10px 24px #5c102040}
+.scene .names2{font:400 min(2.9rem,12.5vw)/1.15 var(--script);color:var(--gold-lt);margin-top:2px}
+.scene .names2 span{font-size:1.9rem;color:var(--gold);margin:0 .15em}
+.scene .names2 small{display:block;margin-top:-.25em;font:italic 500 1.05rem/1.2 var(--body);color:var(--gold)}
+.scene .when{font:700 .7rem var(--caps);letter-spacing:.22em;color:var(--lantern);margin-top:6px}
+.open-btn{margin-top:16px;background:var(--gold-lt);color:var(--wine-dk);border-radius:99px;padding:.95rem 1.7rem;box-shadow:0 0 30px #f2a65e55}
 .open-btn{transition:transform .25s,box-shadow .25s}
-.open-btn.pressed{transform:scale(.93)!important;box-shadow:0 3px 8px #5c102040}
+.open-btn.pressed{transform:scale(.93)!important;box-shadow:0 0 12px #f2a65e55}
 .scene .ring,.scene .shri,.scene .sv,.scene .guest,.scene .names2,.scene .when,.open-btn{position:relative;z-index:2}
 /* ground layer: trees, elephants facing each other, lotus in front */
 .ground{position:absolute;left:0;right:0;bottom:0;height:50svh;pointer-events:none;z-index:1}
 .ground img{position:absolute;max-width:none}
-.tree{transform-origin:50% 100%;width:auto}
-.t1{left:-15%;bottom:6svh;height:30svh}
-.t2{left:-2%;bottom:7svh;height:14svh}
-.t3{right:-15%;bottom:6svh;height:30svh}
-.t4{right:-2%;bottom:7svh;height:13svh}
-.gaj{width:40%;bottom:3.5svh;filter:drop-shadow(0 6px 6px #4a142033)}
+.shahar{left:-4%;width:108%;bottom:12svh;opacity:.55}
+.gaj{width:42%;bottom:3svh;filter:drop-shadow(0 6px 6px #4a142033)}
 .gl{left:-3%}.gr{right:-3%}
-/* Right-hand trees and elephants reuse the left image, mirrored (one download instead of two). */
-.t3,.gr,.palace .tw.r img,.art.flip,.pair .er{transform:scaleX(-1)}
+/* Left-hand elephants are the same picture, mirrored (one download instead of two). */
+.gl,.pair .el{transform:scaleX(-1)}
 .kamal{left:21%;width:58%;bottom:-2svh}
-.skip{z-index:4;position:absolute;right:10px;top:max(10px,env(safe-area-inset-top));color:var(--wine);font-size:.6rem;padding:.5rem .8rem;border-radius:99px;background:#f7efdfd9;box-shadow:0 0 0 1px #c9a25c88}
+.skip{z-index:4;position:absolute;right:10px;top:max(10px,env(safe-area-inset-top));color:var(--gold-lt);font-size:.6rem;padding:.5rem .8rem;border-radius:99px;background:#150b24cc;box-shadow:0 0 0 1px #c9a25c88}
 
 /* ---------- Tap to begin: browsers only allow sound after a tap ---------- */
-.begin{position:absolute;inset:0;z-index:6;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px;background:var(--ivory);text-align:center;transition:opacity .6s}
+.begin{position:absolute;inset:0;z-index:6;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px;background:var(--stars),linear-gradient(var(--night),var(--dusk) 58%,var(--ember));text-align:center;transition:opacity .6s}
 .begin[hidden]{display:none}
 .begin.out{opacity:0;pointer-events:none}
-.begin-ring{width:112px;height:112px;border-radius:50%;border:1.5px solid var(--gold);box-shadow:0 0 0 6px var(--ivory),0 0 0 7.5px var(--gold);display:grid;place-items:center;background:radial-gradient(circle,#fff,#fff0 75%);animation:breathe 2.4s ease-in-out infinite}
-.begin-ring img{width:62%}
+.begin-ring{position:relative;width:168px;animation:breathe 2.4s ease-in-out infinite}
+.begin-ring img{position:relative;width:100%}
 @keyframes breathe{50%{transform:scale(1.06)}}
-.begin-shri{font:700 .68rem var(--caps);letter-spacing:.24em;color:var(--rose)}
-.begin-btn{background:var(--wine);color:var(--cream);border-radius:99px;padding:.95rem 1.8rem;box-shadow:0 10px 24px #5c102040}
+.begin-shri{font:700 .68rem var(--caps);letter-spacing:.24em;color:var(--lantern)}
+.begin-btn{background:var(--gold-lt);color:var(--wine-dk);border-radius:99px;padding:.95rem 1.8rem;box-shadow:0 0 30px #f2a65e55}
 .begin-hint{font-style:italic;font-size:1rem;opacity:.75}
 
 /* ---------- Clouds part and birds fly out before the opening scene ---------- */
 .sky{position:absolute;inset:0;z-index:5;pointer-events:none;overflow:hidden}
 .sky[hidden]{display:none}
 html:not(.motion) .sky{display:none}
-.sky .fog{position:absolute;inset:0;background:linear-gradient(#f0cfb6,#f5e2cf 45%,var(--ivory))}
-.sky .cl,.sky .cr{position:absolute;width:min(95%,480px);max-width:none;will-change:transform}
+.sky .fog{position:absolute;inset:0;background:linear-gradient(#0f0a20,#241330 45%,#3a1424)}
+.sky .cl,.sky .cr{filter:brightness(.4) sepia(.5) hue-rotate(205deg) saturate(1.7);position:absolute;width:min(95%,480px);max-width:none;will-change:transform}
 .sky .c1{left:-34%;top:2%}.sky .c2{left:-22%;top:31%}.sky .c3{left:-36%;top:62%}
 .sky .c4{right:-30%;top:15%}.sky .c5{right:-40%;top:45%}.sky .c6{right:-26%;top:76%}
 .sky .c7{left:12%;top:20%;width:min(80%,420px)}.sky .c8{left:8%;top:52%;width:min(84%,440px)}
 .bird{position:absolute;left:0;top:0;width:34px;overflow:visible;opacity:0;will-change:transform}
-.bird path{fill:none;stroke:var(--wine-dk);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;transform-origin:50% 60%;animation:flap .3s ease-in-out infinite alternate}
+.bird path{fill:none;stroke:var(--gold-lt);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;transform-origin:50% 60%;animation:flap .3s ease-in-out infinite alternate}
 .bird:nth-child(2n) path{animation-duration:.36s}.bird:nth-child(3n) path{animation-delay:-.15s}
 @keyframes flap{to{transform:scaleY(-.35)}}
 
@@ -139,17 +137,17 @@ html:not(.motion) .sky{display:none}
 
 /* falling petals */
 .petals{position:fixed;inset:0;pointer-events:none;z-index:20;overflow:hidden}
-.petals i{position:absolute;top:-30px;will-change:transform;width:14px;height:10px;border-radius:70% 0 70% 0;background:linear-gradient(135deg,#d8455f,#8e1630);opacity:.85;animation:fall linear infinite}
+.petals i{position:absolute;top:-30px;will-change:transform;width:22px;height:22px;background:url(pankhudi.webp) 0 0/400% 200%;opacity:.9;animation:fall linear infinite}
 @keyframes fall{to{transform:translate3d(var(--dx),110vh,0) rotate(720deg)}}
 
 /* =================== Inside the invitation =================== */
-.card{max-width:460px;margin:0 auto;background:var(--ivory);box-shadow:0 0 60px #0006;overflow:hidden;position:relative}
+.card{max-width:460px;margin:0 auto;background:var(--night);box-shadow:0 0 60px #0006;overflow:hidden;position:relative}
 section{padding:84px 26px;text-align:center;position:relative}
-.kicker{font:700 .7rem var(--caps);letter-spacing:.28em;color:var(--rose);margin-bottom:.3rem}
-h2{font:400 3rem/1.15 var(--script);color:var(--wine)}
+.kicker{font:700 .7rem var(--caps);letter-spacing:.28em;color:var(--lantern);margin-bottom:.3rem}
+h2{font:400 3rem/1.15 var(--script);color:var(--gold-lt)}
 .lede{font-style:italic;max-width:30ch;margin:10px auto 0}
-.btn{display:inline-block;margin-top:18px;border:1px solid var(--wine);color:var(--wine);text-decoration:none;padding:.85rem 1.35rem;border-radius:99px}
-.btn.fill{background:var(--wine);color:var(--cream)}
+.btn{display:inline-block;margin-top:18px;border:1px solid var(--gold);color:var(--gold-lt);text-decoration:none;padding:.85rem 1.35rem;border-radius:99px}
+.btn.fill{background:var(--gold-lt);color:var(--wine-dk);border-color:var(--gold-lt)}
 .divider{display:flex;align-items:center;justify-content:center;gap:12px;margin:14px auto 0;width:220px}
 .divider::before,.divider::after{content:"";flex:1;height:1px;background:var(--gold)}
 .divider img{width:40px}
@@ -158,39 +156,48 @@ h2{font:400 3rem/1.15 var(--script);color:var(--wine)}
 .wine .kicker{color:var(--gold-lt)}
 
 /* marigold toran hanging across the top of a section */
-.toran-row{position:absolute;top:-8px;left:-2%;right:-2%;display:flex;justify-content:space-between;pointer-events:none;z-index:3}
-.toran-row img{width:21%;transform-origin:50% 0;filter:drop-shadow(0 6px 6px #0003)}
+.toran-row{position:absolute;top:-6px;left:-3%;right:-3%;pointer-events:none;z-index:3}
+.toran-row img{width:100%;transform-origin:50% 0}
 section.j{padding-top:124px;overflow:hidden}
 
 /* ---------- 1. Palace: the first page inside ---------- */
-.palace{min-height:100svh;padding:0;display:flex;flex-direction:column;background:linear-gradient(#fffaf2 0%,var(--ivory) 55%,#efe3cc 100%);overflow:hidden}
-.palace .copy{position:relative;z-index:2;padding:min(16svh,118px) 22px 0}
+.palace{min-height:100svh;padding:0;display:flex;flex-direction:column;background:var(--stars),linear-gradient(var(--night),var(--dusk) 55%,var(--ember));overflow:hidden}
+.palace .copy{position:relative;z-index:2;padding:122px 22px 0}
 .palace .together{font-style:italic;font-size:1.25rem}
-.palace .names{font:400 clamp(4.4rem,24vw,6.2rem)/.95 var(--script);color:var(--wine);margin:10px -10px 6px}
-.palace .names span{display:block;font-size:.42em;line-height:1.4;color:var(--gold-dk)}
-.palace .names small{display:block;font:italic 500 .26em/1.3 var(--body);color:var(--ink);margin-top:-.45em}
-.palace .date{font:700 .88rem var(--caps);letter-spacing:.22em;color:var(--rose);margin-top:14px}
+.palace .names{font:400 clamp(4.4rem,24vw,6.2rem)/.95 var(--script);color:var(--gold-lt);margin:10px -10px 6px}
+.palace .names span{display:block;font-size:.42em;line-height:1.4;color:var(--gold)}
+.palace .names small{display:block;font:italic 500 .26em/1.3 var(--body);color:var(--text);margin-top:-.45em}
+.palace .date{font:700 .88rem var(--caps);letter-spacing:.22em;color:var(--lantern);margin-top:14px}
 .palace .place{font-style:italic;font-size:1.35rem;margin-top:2px}
-.palace .cue{display:inline-block;margin-top:16px;font-size:.66rem;letter-spacing:.3em;color:var(--wine);text-decoration:none}
+.palace .cue{display:inline-block;margin-top:16px;font-size:.66rem;letter-spacing:.3em;color:var(--gold-lt);text-decoration:none}
 .palace .cue::after{content:"";display:block;width:1px;height:26px;margin:6px auto 0;background:var(--gold)}
 .palace .land{position:relative;flex:1;min-height:42svh;margin-top:-4svh}
 .palace .mahal-wrap{position:absolute;left:0;right:0;bottom:0}
-.palace .mahal{width:100%}
-.palace .tw{position:absolute;bottom:2svh;height:38svh;z-index:1}
-.palace .tw img{height:100%;width:auto;max-width:none}
-.palace .tw.l{left:-16%}.palace .tw.r{right:-16%}
+.palace .mahal{width:100%;-webkit-mask-image:linear-gradient(#0000,#000 36%);mask-image:linear-gradient(#0000,#000 36%)}
+/* sky lanterns drifting beside the names */
+.lals{position:absolute;inset:0;z-index:1;pointer-events:none}
+.lals i{position:absolute;width:44px;animation:tairna 7s ease-in-out infinite alternate}
+.lals i::before{content:"";position:absolute;inset:-60% -90%;background:radial-gradient(closest-side,#f58a3a70,#f58a3a00)}
+.lals img{position:relative;width:100%}
+.lals i:nth-child(1){left:5%;top:19%}
+.lals i:nth-child(2){right:5%;top:272px;width:34px;animation-duration:8.5s;animation-delay:-3s}
+.lals i:nth-child(3){left:8%;top:376px;width:24px;animation-duration:9s;animation-delay:-5s}
+.lals i:nth-child(4){right:3%;top:362px;width:40px;animation-duration:7.6s;animation-delay:-1.5s}
+.lals i:nth-child(5){left:-2%;top:33%;width:28px;animation-duration:10s;animation-delay:-6s}
+@keyframes tairna{from{translate:-5px 9px;rotate:-2.5deg}to{translate:6px -11px;rotate:3deg}}   /* separate properties, so they add to the scroll movement */
 
 /* ---------- 2. Royal entrance with couple photos ---------- */
 .royal{height:100svh;padding:0;background:var(--wine-dk) var(--damask);overflow:hidden;perspective:1200px}
 .royal .stage{position:absolute;inset:0;display:grid;place-items:center}
 .royal .title{position:absolute;top:7svh;left:0;right:0;z-index:1}
+.royal .title{text-shadow:0 1px 3px #0009,0 0 22px #000c}
 .royal .title .kicker{color:var(--gold-lt)}
 .royal .title h2{color:var(--gold-lt)}
 .royal .glow{position:absolute;width:140%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#e8cf9866,transparent 60%)}
-.royal .rays{position:absolute;width:170%;max-width:none;opacity:.18}
+.royal .aangan{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 /* Photo frames: tap a photo to bring it to the front */
 .photos{position:absolute;top:24svh;left:0;right:0;height:52svh;display:grid;place-items:center}
-.ph{position:absolute;width:50%;aspect-ratio:3/4;border-radius:120px 120px 6px 6px;border:6px solid #fff;box-shadow:0 0 0 2px var(--gold),0 24px 50px #000a;overflow:hidden;
+.ph{position:absolute;width:50%;aspect-ratio:3/4;border-radius:120px 120px 6px 6px;border:6px solid #efdfc4;box-shadow:0 0 0 2px var(--gold),0 24px 50px #000a;overflow:hidden;
   background:linear-gradient(160deg,var(--rose),var(--wine));display:grid;place-items:center;color:var(--gold-lt);font:700 .7rem var(--caps);letter-spacing:.2em;text-align:center;padding:12px}
 .ph{cursor:pointer;-webkit-tap-highlight-color:transparent}
 .ph:nth-child(2){z-index:2}
@@ -207,29 +214,31 @@ html:not(.motion) .ph:nth-child(3){transform:translateX(38%) rotate(8deg)}
 .door,.hint2{display:none}
 html.motion .door{display:grid}
 html.motion .hint2{display:block}
-.door{position:absolute;top:0;bottom:0;width:50%;z-index:3;background:var(--wine) var(--damask);place-items:center;box-shadow:inset 0 0 0 10px var(--wine-dk),inset 0 0 0 12px var(--gold),inset 0 0 0 22px var(--wine),inset 0 0 0 23px var(--gold)}
+.door{position:absolute;top:0;bottom:0;width:50%;z-index:3;overflow:hidden;background:#2b1009;box-shadow:0 0 40px #000c}
+.door img{position:absolute;bottom:0;height:126%;width:auto;max-width:none;min-width:100%;filter:brightness(.8)}
+.door.l img{right:0;transform:scaleX(-1)}.door.r img{left:0}
 .door.l{left:0}.door.r{right:0}
-.door .kal{width:62%;opacity:.85}
-.door .genda{position:absolute;top:-4px;width:78%;transform-origin:50% 0;animation:sway 3.2s ease-in-out infinite alternate;filter:drop-shadow(0 8px 10px #0007)}
-.door.r .genda{animation-delay:-1.6s}
 @keyframes sway{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
 /* Garlands sway on the compositor (CSS), not frame-by-frame in JavaScript. */
-.scene .toran img,.toran-row img,.door .genda{will-change:transform}
+.scene .toran img,.toran-row img{will-change:transform}
 .sway{animation:sway 3.4s ease-in-out infinite alternate}
-.sway:nth-child(2n){animation-delay:-1.3s}.sway:nth-child(3n){animation-delay:-2.2s}
+.toran .sway,.toran-row .sway{animation-name:latkan}
+@keyframes latkan{from{transform:skewX(-1.6deg)}to{transform:skewX(1.6deg)}}   /* the string stays put, the bells swing */
 /* Scroll-driven pieces get their own layer so moving them never repaints the page. */
-.palace .mahal-wrap,.palace .tw,.palace .copy,.door,.ph,.letter,.track,.side,.couple .hero-jodi,.couple .phere,.venue .chhatri,.date-sec .mor,.pair img{will-change:transform}
-.door .knock{position:absolute;top:52%;width:26px;height:26px;border-radius:50%;border:3px solid var(--gold)}
-.door.l .knock{right:14px}.door.r .knock{left:14px}
-.royal .hint2{position:absolute;bottom:4svh;left:0;right:0;z-index:4;color:var(--gold-lt);font:700 .7rem var(--caps);letter-spacing:.3em}
+.palace .mahal-wrap,.palace .copy,.door,.ph,.letter,.track,.side,.couple .hero-jodi,.couple .phere,.venue .dwar,.date-sec .mor,.pair img{will-change:transform}
+.royal .hint2{position:absolute;bottom:4svh;left:0;right:0;width:max-content;margin:auto;padding:.7rem 1.1rem;border-radius:99px;background:#29070fe6;box-shadow:0 0 0 1px #c9a25c88;z-index:4;color:var(--gold-lt);font:700 .7rem var(--caps);letter-spacing:.2em}
 
 /* ---------- 3. Invitation letter in its envelope ---------- */
-.letterbox{background:var(--paper);padding-bottom:44px}
+.letterbox{isolation:isolate;background:linear-gradient(var(--night),var(--dusk));padding-bottom:44px}
 .letterbox .vm{width:96px;margin:0 auto 6px;transform-origin:50% 0;filter:drop-shadow(0 8px 10px #4a142033)}
+.handi{pointer-events:none;position:absolute;top:0;width:46px;padding-top:64px;transform-origin:50% 0;animation:sway 4.2s ease-in-out infinite alternate}
+.handi::before{content:"";position:absolute;left:50%;top:0;width:1px;height:66px;background:var(--gold)}
+.handi::after{content:"";position:absolute;inset:20px -60px -50px;z-index:-1;background:radial-gradient(closest-side,#f2a65e55,#f2a65e00)}
+.handi.l{left:9%}.handi.r{right:9%;padding-top:34px;animation-delay:-2s}.handi.r::before{height:36px}
 .pocket{position:relative;max-width:330px;height:560px;margin:24px auto 0}
-.letter{position:absolute;left:16px;right:16px;top:150px;background:#fffdf8;border:1px solid #c9a25c88;border-radius:4px;padding:30px 22px;font-size:1.08rem;box-shadow:0 10px 30px #4a142022;transform:translateY(-150px)}
+.letter{position:absolute;left:16px;right:16px;top:150px;background:var(--panel);border:1px solid #c9a25c88;border-radius:4px;padding:30px 22px;font-size:1.08rem;box-shadow:0 10px 30px #4a142022;transform:translateY(-150px)}
 .letter::before{content:"";position:absolute;inset:6px;border:1px solid #c9a25c55;pointer-events:none}
-.letter .sig{font:400 2.1rem var(--script);color:var(--wine);margin-top:6px}
+.letter .sig{font:400 2.1rem var(--script);color:var(--gold-lt);margin-top:6px}
 .letter .sig small{font:italic 500 1.1rem var(--body)}
 .pocket .front{position:absolute;left:0;right:0;bottom:0;height:200px;background:var(--wine) var(--damask);border-radius:0 0 8px 8px;z-index:2;color:var(--gold-lt);display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:26px;box-shadow:0 16px 30px #3d091355}
 .pocket .front::before{content:"";position:absolute;left:0;right:0;top:-1px;height:70px;background:var(--wine-lt);clip-path:polygon(0 0,50% 100%,100% 0)}
@@ -237,30 +246,29 @@ html.motion .hint2{display:block}
 .pocket .front small{font:700 .62rem var(--caps);letter-spacing:.3em}
 
 /* ---------- Bride & groom ---------- */
-.couple{background:linear-gradient(var(--paper),var(--ivory))}
+.couple{background:linear-gradient(var(--dusk),var(--night) 70%,#06031b)}
 .couple .lede{margin-top:6px}
-.side{position:relative;margin-top:28px;background:#fffdf8;border-radius:150px 150px 14px 14px;padding:40px 22px 24px;box-shadow:0 0 0 1.5px var(--gold),0 0 0 6px #fffdf8,0 0 0 7px #c9a25c88,0 16px 30px #4a14201a}
-.side .who{font:700 .66rem var(--caps);letter-spacing:.26em;color:var(--rose)}
-.side .nm{font:400 clamp(2.8rem,14vw,3.4rem)/1.05 var(--script);color:var(--wine);margin:6px 0 10px}
-.side .nm small{font:700 .78rem var(--caps);letter-spacing:.14em;color:var(--gold-dk);vertical-align:middle;margin-right:6px}
-.side .nm em{display:block;font:italic 500 1.2rem/1.3 var(--body);color:var(--gold-dk)}
+.side{position:relative;margin-top:28px;background:var(--panel);border-radius:150px 150px 14px 14px;padding:40px 22px 24px;box-shadow:0 0 0 1.5px var(--gold),0 0 0 6px #26101f,0 0 0 7px #c9a25c88,0 16px 30px #4a14201a}
+.side .who{font:700 .66rem var(--caps);letter-spacing:.26em;color:var(--lantern)}
+.side .nm{font:400 clamp(2.8rem,14vw,3.4rem)/1.05 var(--script);color:var(--gold-lt);margin:6px 0 10px}
+.side .nm small{font:700 .78rem var(--caps);letter-spacing:.14em;color:var(--gold);vertical-align:middle;margin-right:6px}
+.side .nm em{display:block;font:italic 500 1.2rem/1.3 var(--body);color:var(--gold)}
 .side p{font-size:1.05rem;line-height:1.5}
 .side p+p{margin-top:8px}
-.side p i{display:block;font:700 .6rem var(--caps);letter-spacing:.2em;color:var(--gold-dk);font-style:normal;margin-bottom:2px}
+.side p i{display:block;font:700 .6rem var(--caps);letter-spacing:.2em;color:var(--gold);font-style:normal;margin-bottom:2px}
 .side .home{margin-top:12px;padding-top:10px;border-top:1px solid #c9a25c55;font-style:italic}
-.sang{display:flex;align-items:center;justify-content:center;gap:12px;margin:22px auto -6px;font:400 2.4rem var(--script);color:var(--gold-dk)}
+.sang{display:flex;align-items:center;justify-content:center;gap:12px;margin:22px auto -6px;font:400 2.4rem var(--script);color:var(--gold)}
 .sang::before,.sang::after{content:"";width:60px;height:1px;background:var(--gold)}
 .couple .ask{margin-top:26px;font-style:italic;max-width:30ch;margin-inline:auto}
-.couple .hero-jodi{width:min(60%,240px);margin:18px auto 0;filter:drop-shadow(0 12px 14px #4a142026)}
-.side .art{width:min(72%,230px);margin:-8px auto 12px;filter:drop-shadow(0 10px 10px #4a14201f)}
-.side.bride .art{width:min(50%,165px)}
-.sang-art img{width:min(46%,170px);margin:22px auto 0;filter:drop-shadow(0 10px 10px #4a14201f)}
-.sang-art .sang{margin-top:4px}
-.couple .phere{width:min(38%,150px);margin:28px auto 0;filter:drop-shadow(0 10px 14px #b0843a55)}
-.couple .ask b{display:block;font:700 .72rem var(--caps);letter-spacing:.24em;color:var(--rose);font-style:normal;margin-bottom:6px}
+.tasveer{width:min(80%,310px);margin:28px auto 0;border-radius:160px 160px 10px 10px;box-shadow:0 0 0 1.5px var(--gold),0 0 0 6px #26101f,0 0 0 7px #c9a25c88,0 0 60px #f2a65e33}
+.side .art{width:150px;margin:-4px auto 16px;border-radius:50%;box-shadow:0 0 0 1.5px var(--gold),0 0 0 5px #26101f,0 0 0 6px #c9a25c88}
+.sang-art{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:30px}
+.sang-art img{width:62px}
+.sang-art .sang{margin:0}.sang-art .sang::before,.sang-art .sang::after{content:none}
+.couple .ask b{display:block;font:700 .72rem var(--caps);letter-spacing:.24em;color:var(--lantern);font-style:normal;margin-bottom:6px}
 
 /* ---------- Saat Phere: a lakeside chhatri in 3D. Without WebGL (or with reduced motion) it is a plain list ---------- */
-.phere-sec{background:linear-gradient(#14060f,#3d0913 70%,#5c1020);color:var(--cream);overflow:hidden}
+.phere-sec{background:linear-gradient(#06031b,var(--dusk) 60%,var(--wine));color:var(--cream);overflow:hidden}
 .phere-sec h2{color:var(--gold-lt)}
 .phere-sec .kicker{color:var(--gold-lt)}
 .phere-sec canvas,.phere-sec .lamps,.phere-sec .phere-end small{display:none}
@@ -268,7 +276,7 @@ html.motion .hint2{display:block}
 .vows li{padding:10px 0;font-size:1.2rem;font-style:italic;text-wrap:balance}
 .vows b{display:block;font:400 1.9rem/1.2 var(--script);color:var(--gold-lt)}
 .phere-end{font:400 2rem/1.25 var(--script);color:var(--cream);margin-top:14px}
-html.phere3d .phere-sec{height:100svh;padding:0;background:radial-gradient(70% 26% at 50% 60%,#a8461a88,#a8461a00),linear-gradient(#150a24,#3d0913 64%,#14060f 66%)}
+html.phere3d .phere-sec{height:100svh;padding:0;background:radial-gradient(70% 26% at 50% 60%,#a8461a88,#a8461a00),linear-gradient(#06031b,#3d0913 64%,#14060f 66%)}
 html.phere3d .phere-sec canvas{display:block;position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity 1.2s;touch-action:pan-y;cursor:grab}
 html.phere3d .phere-sec canvas.on{opacity:1}
 /* Soft shade behind the words, so they stay readable over the water. */
@@ -292,8 +300,8 @@ html.phere3d .phere-sec .lamps{display:flex;justify-content:center;gap:14px;posi
 /* ---------- 4. Save the date (wine) ---------- */
 .date-sec{overflow:hidden;padding-bottom:calc(min(40vw,172px) * 1.71 + 18px)}
 .scratch{display:flex;justify-content:center;gap:12px;margin:24px 0 8px}
-.tile{position:relative;width:88px;height:104px;border-radius:44px 44px 8px 8px;background:var(--ivory);box-shadow:0 0 0 1.5px var(--gold),0 0 0 5px var(--wine),0 0 0 6px var(--gold-lt);display:grid;place-items:center;overflow:hidden}
-.tile span{font:700 1.45rem var(--caps);color:var(--wine);margin-top:10px}
+.tile{position:relative;width:88px;height:104px;border-radius:44px 44px 8px 8px;background:var(--panel);box-shadow:0 0 0 1.5px var(--gold),0 0 0 5px var(--wine),0 0 0 6px var(--gold-lt);display:grid;place-items:center;overflow:hidden}
+.tile span{font:700 1.45rem var(--caps);color:var(--gold-lt);margin-top:10px}
 .tile canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;transition:opacity .6s}
 .tile.done canvas{opacity:0;pointer-events:none}
 .hint{font-style:italic;font-size:1rem;opacity:.8}
@@ -314,33 +322,37 @@ html.phere3d .phere-sec .lamps{display:flex;justify-content:center;gap:14px;posi
 .events .head{padding:0 26px}
 .track{display:flex;flex-direction:column;gap:22px;padding:28px 26px 0}
 html.motion .track{flex-direction:row;gap:18px;padding:28px 9% 0;width:max-content}
-.ev{position:relative;background:#fffdf8;border-radius:160px 160px 14px 14px;padding:26px 22px 24px;box-shadow:0 0 0 1.5px var(--gold),0 0 0 6px #fffdf8,0 0 0 7px #c9a25c88,0 18px 34px #4a14201f}
+.ev{position:relative;background:var(--panel);border-radius:160px 160px 14px 14px;padding:0 0 22px;box-shadow:0 0 0 1.5px var(--gold),0 0 0 6px #26101f,0 0 0 7px #c9a25c88,0 18px 34px #4a14201f}
 html.motion .ev{width:calc(min(100vw,460px) * .82)}
-.ev .art{height:112px;display:flex;align-items:flex-end;justify-content:center;margin:4px auto 10px}
-.ev .art img{height:112px;width:auto;max-width:100%;object-fit:contain;filter:drop-shadow(0 8px 10px #4a142026)}
-.ev .art img.small{height:96px}
-.ev .day{font:400 2.4rem/1 var(--script);color:var(--wine)}
-.ev .d{font:700 .74rem var(--caps);letter-spacing:.22em;color:var(--rose);margin-top:6px}
-.ev ul{list-style:none;margin-top:14px;text-align:left}
+.ev .art{position:relative;height:clamp(140px,25svh,220px);margin-bottom:12px;border-radius:160px 160px 0 0;overflow:hidden;-webkit-mask-image:linear-gradient(#000 64%,#0000);mask-image:linear-gradient(#000 64%,#0000)}
+.ev .art img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.ev .art.baraat{background:url(raat-mahal.webp) 50% 58%/118%}
+.ev .art.baraat img{object-fit:contain;object-position:50% 100%;height:86%;margin-top:7%}
+.ev .day{font:400 2.4rem/1 var(--script);color:var(--gold-lt)}
+.ev .d{font:700 .74rem var(--caps);letter-spacing:.22em;color:var(--lantern);margin-top:6px}
+.ev ul{list-style:none;margin:14px 22px 0;text-align:left}
 .ev li{display:flex;align-items:baseline;gap:8px;padding:9px 0;border-top:1px solid #c9a25c55}
-.ev li b{font:700 .8rem var(--caps);letter-spacing:.06em;color:var(--wine)}
+.ev li b{font:700 .8rem var(--caps);letter-spacing:.06em;color:var(--gold-lt)}
 .ev li i{flex:1;border-bottom:1px dotted #c9a25caa;transform:translateY(-4px)}
 .ev li span{font-style:italic;white-space:nowrap}
 
 /* ---------- 6. Venue with the chhatri ---------- */
-.venue{background:linear-gradient(var(--ivory),var(--paper))}
-.venue .chhatri{width:62%;margin:18px auto -6px;filter:drop-shadow(0 14px 18px #4a142030)}
-.venue .plate{background:#fffdf8;border-radius:12px;padding:22px 20px 26px;box-shadow:0 0 0 1.5px var(--gold),0 0 0 6px #fffdf8,0 0 0 7px #c9a25c88}
-.venue h3{font:700 1.2rem/1.4 var(--caps);color:var(--wine)}
+.venue{background:linear-gradient(var(--night),var(--dusk))}
+.venue .dwar{margin:22px -14px -10px;background:radial-gradient(40% 52% at 50% 66%,#ffb45e,#d2621f88 55%,#d2621f00)}
+.venue .dwar img{width:100%;filter:brightness(.82) saturate(1.1)}
+.venue .plate{background:var(--panel);border-radius:12px;padding:22px 20px 26px;box-shadow:0 0 0 1.5px var(--gold),0 0 0 6px #26101f,0 0 0 7px #c9a25c88}
+.venue h3{font:700 1.2rem/1.4 var(--caps);color:var(--gold-lt)}
 .venue .note{margin-top:28px;font-size:1.05rem;font-style:italic;max-width:32ch;margin-inline:auto}
-.venue .note b{display:block;font:700 .7rem var(--caps);letter-spacing:.24em;color:var(--rose);font-style:normal;margin-bottom:4px}
+.venue .note b{display:block;font:700 .7rem var(--caps);letter-spacing:.24em;color:var(--lantern);font-style:normal;margin-bottom:4px}
 
 /* ---------- 7. Family ---------- */
-.family{background:var(--paper)}
+.family{background:linear-gradient(var(--dusk),var(--night))}
+.family .phool{position:absolute;top:44px;width:74px}
+.family .phool.l{left:-6px}.family .phool.r{right:-4px}
 .fam-grid{display:grid;grid-template-columns:1fr 1fr;gap:26px 16px;margin-top:26px;font-size:1.02rem;line-height:1.5}
-.fam h3{font:700 .68rem var(--caps);letter-spacing:.2em;color:var(--rose);margin-bottom:6px;padding-bottom:6px;border-bottom:1px solid #c9a25c88}
+.fam h3{font:700 .68rem var(--caps);letter-spacing:.2em;color:var(--lantern);margin-bottom:6px;padding-bottom:6px;border-bottom:1px solid #c9a25c88}
 .fam.wide{grid-column:1/-1}
-.fam.kids .line{font-style:italic;color:var(--wine);margin-bottom:8px}
+.fam.kids .line{font-style:italic;color:var(--gold-lt);margin-bottom:8px}
 
 /* ---------- 8. Closing ---------- */
 .closing .big{width:150px;margin:0 auto 12px;opacity:.95}
@@ -348,10 +360,11 @@ html.motion .ev{width:calc(min(100vw,460px) * .82)}
 .closing .btn.fill{background:var(--gold);color:var(--wine-dk);border-color:var(--gold)}
 .actions{display:flex;flex-direction:column;align-items:center;gap:2px;margin-top:10px}
 #reply{min-height:1.6em;margin-top:16px;font:400 1.8rem var(--script);color:var(--gold-lt)}
-.pair{position:relative;height:140px;margin:30px -26px -84px}
+.pair{position:relative;height:176px;margin:30px -26px -84px}
 .pair img{position:absolute;bottom:0;width:44%}
 .pair .el{left:2%}.pair .er{right:2%}
 .pair .k{left:50%;width:70px;bottom:46px;margin-left:-35px}
+footer::before{content:"";display:block;height:27px;margin:-26px -24px 24px;background:url(zari.webp) 50% 0/320px auto repeat-x}
 footer{background:var(--wine-dk);color:#fbf5ecaa;text-align:center;font-style:italic;font-size:.95rem;padding:26px 24px calc(84px + env(safe-area-inset-bottom))}
 /* maker's credit */
 .credit{margin:26px auto 0;padding-top:22px;border-top:1px solid #e8cf9833;font-style:normal}
@@ -367,7 +380,7 @@ footer{background:var(--wine-dk);color:#fbf5ecaa;text-align:center;font-style:it
 /* ---------- Short phones (about 5 to 5.5 inch): tighten the opening and the day cards ---------- */
 @media (max-height:700px){
   .scene{padding-top:86px;padding-bottom:calc(min(100vw,460px) * .28 + 2svh + 14px)}
-  .ring{width:72px;height:72px;box-shadow:0 0 0 5px var(--ivory),0 0 0 6px var(--gold)}
+  .ring{width:70px}
   .scene .shri{margin-top:10px;font-size:.6rem}
   .scene .sv{width:100px;margin-top:4px}
   .scene .guest{font-size:.95rem;line-height:1.35;margin-top:4px}
@@ -375,23 +388,21 @@ footer{background:var(--wine-dk);color:#fbf5ecaa;text-align:center;font-style:it
   .scene .names2 span{font-size:1.5rem}
   .scene .when{font-size:.62rem;margin-top:2px}
   .open-btn{margin-top:10px;padding:.8rem 1.4rem}
-  .gaj{width:35%;bottom:2svh}
-  .t1,.t3{height:25svh}
+  .gaj{width:36%;bottom:1.5svh}
   .kamal{left:25%;width:50%;bottom:-4svh}
   .events{padding-top:56px}
   .events h2{font-size:2.5rem}
   .events .divider{margin-top:6px}
   .track,html.motion .track{padding-top:16px}
-  .ev{padding:18px 18px 16px}
-  .ev .art,.ev .art img{height:78px}
-  .ev .art img.small{height:70px}
+  .ev{padding:0 0 14px}
+  .ev .art{margin-bottom:6px}
   .ev .day{font-size:2rem}
-  .ev ul{margin-top:8px}
+  .ev ul{margin:8px 18px 0}
   .ev li{padding:6px 0}
 }
 /* Narrow phones: keep each event and its time on one line inside the card */
 @media (max-width:370px){
-  .ev{padding-inline:14px}
+  .ev ul{margin-inline:14px}
   .ev li{gap:6px}
   .ev li b{font-size:.7rem;letter-spacing:.03em}
   .ev li span{font-size:1rem}
@@ -413,16 +424,13 @@ footer{background:var(--wine-dk);color:#fbf5ecaa;text-align:center;font-style:it
       <path pathLength="1" d="M18 640V156C18 104 96 86 146 52Q170 36 180 20Q190 36 214 52C264 86 342 104 342 156V640"/>
     </svg>
     <div class="ground" aria-hidden="true">
-      <img class="tree t1" src="ped-tall.webp" alt="" width="540" height="898"><img class="tree t3" src="ped-tall.webp" alt="" width="540" height="898">
-      <img class="tree t2" src="ped-jodi.webp" alt="" width="197" height="280"><img class="tree t4" src="ped-aam.webp" alt="" width="210" height="254">
-      <img class="gaj gl" src="haathi-l.webp" alt="" width="500" height="401"><img class="gaj gr" src="haathi-l.webp" alt="" width="500" height="401">
+      <img class="shahar" src="shahar.webp" alt="" width="640" height="145">
+      <img class="gaj gl" src="haathi-raja.webp" alt="" width="460" height="472"><img class="gaj gr" src="haathi-raja.webp" alt="" width="460" height="472">
       <img class="kamal" src="kamal.webp" alt="" width="363" height="250">
     </div>
     <div class="glow" aria-hidden="true"></div>
-    <div class="toran" aria-hidden="true">
-      <img src="genda.webp" alt="" width="450" height="485"><img src="genda.webp" alt="" width="450" height="485"><img src="genda.webp" alt="" width="450" height="485">
-    </div>
-    <div class="ring"><img src="ganesh-gold.webp" alt="Shri Ganesh" width="180" height="206"></div>
+    <div class="toran" aria-hidden="true"><img src="toran.webp" alt="" width="860" height="262"></div>
+    <div class="ring"><img src="ganesh-rekha.webp" alt="Shri Ganesh" width="260" height="319"></div>
     <p class="shri"><img src="sw-gold.webp" alt="" width="66" height="66">Shri Ganeshaya Namah<img src="sw-gold.webp" alt="" width="66" height="66"></p>
     <img class="sv" src="sv-gold.webp" alt="Shubh Vivah" width="330" height="138">
     <p class="guest">You are invited to the wedding of</p>
@@ -439,7 +447,7 @@ footer{background:var(--wine-dk);color:#fbf5ecaa;text-align:center;font-style:it
     <svg class="bird" viewBox="0 0 40 16" aria-hidden="true"><path d="M1 10Q10 1 20 9Q30 1 39 10"/></svg><svg class="bird" viewBox="0 0 40 16" aria-hidden="true"><path d="M1 10Q10 1 20 9Q30 1 39 10"/></svg><svg class="bird" viewBox="0 0 40 16" aria-hidden="true"><path d="M1 10Q10 1 20 9Q30 1 39 10"/></svg><svg class="bird" viewBox="0 0 40 16" aria-hidden="true"><path d="M1 10Q10 1 20 9Q30 1 39 10"/></svg><svg class="bird" viewBox="0 0 40 16" aria-hidden="true"><path d="M1 10Q10 1 20 9Q30 1 39 10"/></svg><svg class="bird" viewBox="0 0 40 16" aria-hidden="true"><path d="M1 10Q10 1 20 9Q30 1 39 10"/></svg><svg class="bird" viewBox="0 0 40 16" aria-hidden="true"><path d="M1 10Q10 1 20 9Q30 1 39 10"/></svg>
   </div>
   <div class="begin" id="begin">
-    <div class="begin-ring"><img src="ganesh-gold.webp" alt="Shri Ganesh" width="180" height="206"></div>
+    <div class="begin-ring"><img src="ganesh-rekha.webp" alt="Shri Ganesh" width="260" height="319"></div>
     <p class="begin-shri">Shri Ganeshaya Namah</p>
     <button class="begin-btn" id="beginBtn">Tap to begin</button>
     <p class="begin-hint">Turn your sound on</p>
@@ -455,7 +463,7 @@ footer{background:var(--wine-dk);color:#fbf5ecaa;text-align:center;font-style:it
 <main class="card">
   <!-- 1. Palace -->
   <section class="palace" id="palace">
-    <div class="toran-row" aria-hidden="true"><img src="genda.webp" alt="" width="450" height="485"><img src="genda.webp" alt="" width="450" height="485"><img src="genda.webp" alt="" width="450" height="485"><img src="genda.webp" alt="" width="450" height="485"><img src="genda.webp" alt="" width="450" height="485"></div>
+    <div class="toran-row" aria-hidden="true"><img src="toran.webp" alt="" width="860" height="262"></div>
     <div class="copy">
       <p class="shri in"><img src="sw-gold.webp" alt="" width="66" height="66">Shri Ganeshaya Namah<img src="sw-gold.webp" alt="" width="66" height="66"></p>
       <p class="together in">Together with their families</p>
@@ -464,17 +472,16 @@ footer{background:var(--wine-dk);color:#fbf5ecaa;text-align:center;font-style:it
       <p class="place in">Rajgarh, Alwar</p>
       <a class="cue in" id="cue" href="#royal">Scroll</a>
     </div>
+    <div class="lals" aria-hidden="true"><i><img src="lalten.webp" alt="" width="200" height="288"></i><i><img src="lalten.webp" alt="" width="200" height="288"></i><i><img src="lalten.webp" alt="" width="200" height="288"></i><i><img src="lalten.webp" alt="" width="200" height="288"></i><i><img src="lalten.webp" alt="" width="200" height="288"></i></div>
     <div class="land" aria-hidden="true">
-      <div class="tw l"><img src="ped-tall.webp" alt="" width="540" height="898"></div>
-      <div class="tw r"><img src="ped-tall.webp" alt="" width="540" height="898"></div>
-      <div class="mahal-wrap"><img class="mahal" src="mahal.webp" alt="" width="736" height="560"></div>
+      <div class="mahal-wrap"><img class="mahal" src="raat-mahal.webp" alt="" width="900" height="901"></div>
     </div>
   </section>
 
   <!-- 2. Royal entrance -->
   <section class="royal" id="royal">
     <div class="stage">
-      <img loading="lazy" decoding="async" fetchpriority="low" class="rays" src="k-gold.webp" alt="" width="400" height="400">
+      <img loading="lazy" decoding="async" class="aangan" src="aangan.webp" alt="" width="640" height="1044">
       <div class="glow"></div>
       <div class="title"><p class="kicker">Devdutt &amp; Beena</p><h2>Shubh Vivah</h2></div>
       <div class="photos">
@@ -483,13 +490,14 @@ footer{background:var(--wine-dk);color:#fbf5ecaa;text-align:center;font-style:it
         <figure class="ph"><img loading="lazy" decoding="async" fetchpriority="low" src="photo-3.webp" alt="Devdutt and Beena in the mountains" width="540" height="720"></figure>
       </div>
     </div>
-    <div class="door l"><img loading="lazy" decoding="async" class="genda" src="genda.webp" alt="" width="450" height="485"><img loading="lazy" decoding="async" fetchpriority="low" class="kal" src="k-gold.webp" alt="" width="400" height="400"><span class="knock"></span></div>
-    <div class="door r"><img loading="lazy" decoding="async" class="genda" src="genda.webp" alt="" width="450" height="485"><img loading="lazy" decoding="async" fetchpriority="low" class="kal" src="k-gold.webp" alt="" width="400" height="400"><span class="knock"></span></div>
+    <div class="door l"><img loading="lazy" decoding="async" src="kiwad.webp" alt="" width="440" height="1155"></div>
+    <div class="door r"><img loading="lazy" decoding="async" src="kiwad.webp" alt="" width="440" height="1155"></div>
     <p class="hint2">Scroll to open the gates</p>
   </section>
 
   <!-- 3. Letter -->
   <section class="letterbox">
+    <span class="handi l" aria-hidden="true"><img loading="lazy" decoding="async" src="handi.webp" alt="" width="170" height="207"></span><span class="handi r" aria-hidden="true"><img loading="lazy" decoding="async" src="handi.webp" alt="" width="170" height="207"></span>
     <img loading="lazy" decoding="async" class="vm" src="jaimala.webp" alt="" width="250" height="480">
     <p class="kicker reveal">With the blessings of our elders</p>
     <h2 class="reveal">You're invited</h2>
@@ -511,10 +519,10 @@ footer{background:var(--wine-dk);color:#fbf5ecaa;text-align:center;font-style:it
     <p class="kicker reveal">By the grace of the Almighty</p>
     <h2 class="reveal">The Bride &amp; Groom</h2>
     <div class="divider reveal"><img loading="lazy" decoding="async" src="k-gold.webp" alt="" width="400" height="400"></div>
-    <img loading="lazy" decoding="async" class="hero-jodi" src="jodi-varmala.webp" alt="The bride and groom with their varmalas" width="231" height="344">
+    <img loading="lazy" decoding="async" class="hero-jodi tasveer" src="varmala.webp" alt="The bride and groom exchanging varmalas" width="560" height="733">
 
     <article class="side groom">
-      <img loading="lazy" decoding="async" class="art" src="jodi-sindoor.webp" alt="" width="245" height="223">
+      <img loading="lazy" decoding="async" class="art" src="dulha.webp" alt="" width="300" height="300">
       <p class="who">The Groom</p>
       <h3 class="nm"><small>Chi.</small>Devdutt<em>(Saransh)</em></h3>
       <p><i>Grandson of</i>Late Smt. Tara Devi &amp; Late Shri Anand Chitoshiya</p>
@@ -522,10 +530,10 @@ footer{background:var(--wine-dk);color:#fbf5ecaa;text-align:center;font-style:it
       <p class="home">Machadi Chowk, Rajgarh (Alwar)</p>
     </article>
 
-    <div class="sang-art reveal"><img loading="lazy" decoding="async" src="jodi-kalash.webp" alt="" width="261" height="380"><p class="sang">weds</p></div>
+    <div class="sang-art reveal"><img loading="lazy" decoding="async" src="phool-1.webp" alt="" width="220" height="311"><p class="sang">weds</p><img loading="lazy" decoding="async" src="phool-2.webp" alt="" width="200" height="321"></div>
 
     <article class="side bride">
-      <img loading="lazy" decoding="async" class="art" src="dulhan.webp" alt="" width="188" height="299">
+      <img loading="lazy" decoding="async" class="art" src="dulhan-raja.webp" alt="" width="300" height="300">
       <p class="who">The Bride</p>
       <h3 class="nm"><small>Ayu.</small>Beena<em>(Parvi)</em></h3>
       <p><i>Granddaughter of</i>Smt. Indra Devi &amp; Shri Mangturam ji Sain</p>
@@ -533,7 +541,7 @@ footer{background:var(--wine-dk);color:#fbf5ecaa;text-align:center;font-style:it
       <p class="home">Thumrela, Malakhera (Alwar)</p>
     </article>
 
-    <img loading="lazy" decoding="async" class="phere" src="jodi-phere.webp" alt="" width="155" height="393">
+    <img loading="lazy" decoding="async" class="phere tasveer" src="phere.webp" alt="The bride and groom taking their pheras" width="560" height="733">
     <p class="ask reveal"><b>Dampatya Sutra Bandhan</b>We warmly invite you to this auspicious celebration. Please come and bless the bride and groom.</p>
   </section>
 
@@ -556,7 +564,7 @@ footer{background:var(--wine-dk);color:#fbf5ecaa;text-align:center;font-style:it
 
   <!-- 4. Save the date -->
   <section class="date-sec wine j">
-    <div class="toran-row" aria-hidden="true"><img loading="lazy" decoding="async" src="genda.webp" alt="" width="450" height="485"><img loading="lazy" decoding="async" src="genda.webp" alt="" width="450" height="485"><img loading="lazy" decoding="async" src="genda.webp" alt="" width="450" height="485"><img loading="lazy" decoding="async" src="genda.webp" alt="" width="450" height="485"><img loading="lazy" decoding="async" src="genda.webp" alt="" width="450" height="485"></div>
+    <div class="toran-row" aria-hidden="true"><img loading="lazy" decoding="async" src="toran.webp" alt="" width="860" height="262"></div>
     <p class="kicker reveal">A little secret, just for you</p>
     <h2 class="reveal">Save the date</h2>
     <p class="hint reveal">Scratch with your finger, or tap to reveal</p>
@@ -584,7 +592,7 @@ footer{background:var(--wine-dk);color:#fbf5ecaa;text-align:center;font-style:it
     </div>
     <div class="track" id="track">
       <article class="ev">
-        <div class="art"><img loading="lazy" decoding="async" class="small" src="k-gold.webp" alt="" width="400" height="400"></div>
+        <div class="art"><img loading="lazy" decoding="async" src="rasam-sangeet.webp" alt="" width="640" height="507"></div>
         <p class="day">Sunday</p><p class="d">24 January 2027</p>
         <ul>
           <li><b>Mahila Sangeet</b><i></i><span>11.15 AM</span></li>
@@ -593,7 +601,7 @@ footer{background:var(--wine-dk);color:#fbf5ecaa;text-align:center;font-style:it
         </ul>
       </article>
       <article class="ev">
-        <div class="art"><img loading="lazy" decoding="async" src="kamal.webp" alt="" width="363" height="250"></div>
+        <div class="art"><img loading="lazy" decoding="async" src="rasam-haldi.webp" alt="" width="640" height="507"></div>
         <p class="day">Monday</p><p class="d">25 January 2027</p>
         <ul>
           <li><b>Chaak</b><i></i><span>10.15 AM</span></li>
@@ -602,7 +610,7 @@ footer{background:var(--wine-dk);color:#fbf5ecaa;text-align:center;font-style:it
         </ul>
       </article>
       <article class="ev">
-        <div class="art flip"><img loading="lazy" decoding="async" src="haathi-l.webp" alt="" width="500" height="401"></div>
+        <div class="art baraat"><img loading="lazy" decoding="async" src="haathi-raja.webp" alt="" width="460" height="472"></div>
         <p class="day">Tuesday</p><p class="d">26 January 2027</p>
         <ul>
           <li><b>Ghudchadi</b><i></i><span>3.00 PM</span></li>
@@ -616,7 +624,7 @@ footer{background:var(--wine-dk);color:#fbf5ecaa;text-align:center;font-style:it
   <section class="venue">
     <p class="kicker reveal">Where our forever begins</p>
     <h2 class="reveal">The Venue</h2>
-    <img loading="lazy" decoding="async" class="chhatri" src="chhatri.webp" alt="" width="620" height="955">
+    <div class="dwar"><img loading="lazy" decoding="async" src="dwar.webp" alt="" width="800" height="597"></div>
     <div class="plate reveal">
       <h3>Riddhi-Siddhi Marriage Home</h3>
       <p>Bus Stand Road, Rajgarh (Alwar)</p>
@@ -628,6 +636,7 @@ footer{background:var(--wine-dk);color:#fbf5ecaa;text-align:center;font-style:it
 
   <!-- 7. Family -->
   <section class="family">
+    <img loading="lazy" decoding="async" class="phool l" src="phool-1.webp" alt="" width="220" height="311"><img loading="lazy" decoding="async" class="phool r" src="phool-2.webp" alt="" width="200" height="321">
     <p class="kicker reveal">With love from</p>
     <h2 class="reveal">Our Family</h2>
     <div class="divider reveal"><img loading="lazy" decoding="async" src="k-gold.webp" alt="" width="400" height="400"></div>
@@ -643,7 +652,7 @@ footer{background:var(--wine-dk);color:#fbf5ecaa;text-align:center;font-style:it
 
   <!-- 8. Closing -->
   <section class="closing wine j">
-    <div class="toran-row" aria-hidden="true"><img loading="lazy" decoding="async" src="genda.webp" alt="" width="450" height="485"><img loading="lazy" decoding="async" src="genda.webp" alt="" width="450" height="485"><img loading="lazy" decoding="async" src="genda.webp" alt="" width="450" height="485"><img loading="lazy" decoding="async" src="genda.webp" alt="" width="450" height="485"><img loading="lazy" decoding="async" src="genda.webp" alt="" width="450" height="485"></div>
+    <div class="toran-row" aria-hidden="true"><img loading="lazy" decoding="async" src="toran.webp" alt="" width="860" height="262"></div>
     <img loading="lazy" decoding="async" class="big" src="k-gold.webp" alt="" width="400" height="400">
     <h2 class="reveal">A little space in your hearts</h2>
     <p class="lede reveal">Having you with us as we begin this new chapter would make our happiness complete.</p>
@@ -654,7 +663,7 @@ footer{background:var(--wine-dk);color:#fbf5ecaa;text-align:center;font-style:it
     </div>
     <p id="reply" role="status"></p>
     <div class="pair" aria-hidden="true">
-      <img loading="lazy" decoding="async" class="el" src="haathi-l.webp" alt="" width="500" height="401"><img loading="lazy" decoding="async" class="k" src="k-gold.webp" alt="" width="400" height="400"><img loading="lazy" decoding="async" class="er" src="haathi-l.webp" alt="" width="500" height="401">
+      <img loading="lazy" decoding="async" class="el" src="haathi-raja.webp" alt="" width="460" height="472"><img loading="lazy" decoding="async" class="k" src="k-gold.webp" alt="" width="400" height="400"><img loading="lazy" decoding="async" class="er" src="haathi-raja.webp" alt="" width="460" height="472">
     </div>
   </section>
   <footer>
@@ -719,6 +728,7 @@ function petals(n) {
   for (let i = 0; i < n; i++) {
     const p = document.createElement('i');
     p.style.left = Math.random() * 100 + '%';
+    p.style.backgroundPosition = Math.floor(Math.random() * 4) * 100 / 3 + '% ' + (Math.random() < .6 ? 0 : 100) + '%';   /* a marigold or a rose petal */
     p.style.setProperty('--dx', (Math.random() * 120 - 60) + 'px');
     p.style.animationDuration = 7 + Math.random() * 7 + 's';
     p.style.animationDelay = -Math.random() * 12 + 's';
@@ -922,7 +932,7 @@ if (motion) {
   build = gsap.timeline({ paused: true, defaults: { ease: 'power2.out' } })
     .fromTo('.scene .lines path', { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 1.8, ease: 'power2.inOut', stagger: .25 }, 0)
     .from('.scene .toran img', { yPercent: -120, duration: 1.1, ease: 'bounce.out', stagger: .18 }, .5)
-    .from('.tree', { scaleY: 0, opacity: 0, duration: 1, stagger: .12, ease: 'back.out(1.3)' }, .6)
+    .from('.shahar', { yPercent: 60, opacity: 0, duration: 1.4 }, .6)
     .from('.gl', { xPercent: -115, duration: 1.6, ease: 'power2.out' }, 1)
     .from('.gr', { xPercent: 115, duration: 1.6, ease: 'power2.out' }, 1)
     .fromTo('.gaj', { y: 0 }, { y: -5, duration: .2, ease: 'sine.inOut', yoyo: true, repeat: 7 }, 1)
@@ -942,8 +952,7 @@ if (motion) {
   gsap.set('.palace .in', { opacity: 0, y: 18 });
   gsap.set('.palace .toran-row img', { yPercent: -120 });
   gsap.set('.palace .mahal', { yPercent: 25, opacity: 0 });
-  gsap.set('.palace .tw.l img', { xPercent: -50, opacity: 0 });
-  gsap.set('.palace .tw.r img', { xPercent: 50, opacity: 0 });
+  gsap.set('.lals', { yPercent: 14, opacity: 0 });
 
   /* A tap while the scene is still building speeds it to the end. */
   $('scene').addEventListener('pointerdown', e => { if (build.progress() < 1 && e.target.id !== 'skip') build.timeScale(5); });
@@ -1024,7 +1033,7 @@ function open() {
     .to('#intro', { yPercent: -100, duration: 1, ease: 'power3.inOut' }, .45)
     .call(finish, null, 1.45)
     .to('.palace .mahal', { yPercent: 0, opacity: 1, duration: 1.4, ease: 'power3.out' }, .8)
-    .to('.palace .tw img', { xPercent: 0, opacity: 1, duration: 1.4, ease: 'power3.out' }, 1)
+    .to('.lals', { yPercent: 0, opacity: 1, duration: 2.4, ease: 'power2.out' }, 1)
     .to('.palace .in', { opacity: 1, y: 0, duration: .9, stagger: .13, ease: 'power3.out' }, 1)
     .to('.palace .toran-row img', { yPercent: 0, duration: 1.1, ease: 'bounce.out', stagger: .1, onComplete: swayToran }, 1.1);
 }
@@ -1141,16 +1150,16 @@ async function buildPhere() {
     transparent: true, depthWrite: false, blending: T.AdditiveBlending });
 
   /* --- Night sky with the Aravalli hills along the shore --- */
-  const HAZE = lin('#5a1a1c');
+  const HAZE = lin('#4c1518'), dim = { value: 1 };
   const sky = new T.Mesh(new T.SphereGeometry(90, 32, 20), new T.ShaderMaterial({ side: T.BackSide, depthWrite: false,
-    uniforms: { top: { value: lin('#1a1030') }, mid: { value: lin('#3a1226') }, haze: { value: HAZE }, hill: { value: lin('#12060d') } },
+    uniforms: { top: { value: lin('#170f2e') }, mid: { value: lin('#321023') }, haze: { value: HAZE }, hill: { value: lin('#0d0409') }, dim },
     vertexShader: 'varying vec3 d;void main(){d=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
-    fragmentShader: `uniform vec3 top,mid,haze,hill;varying vec3 d;void main(){
+    fragmentShader: `uniform vec3 top,mid,haze,hill;uniform float dim;varying vec3 d;void main(){
       vec3 n=normalize(d);float h=n.y,a=atan(n.z,n.x);
       vec3 c=mix(mid,top,smoothstep(0.,.6,h))+haze*exp(-max(h,0.)*8.);
       float r=.05+.022*sin(a*3.+1.)+.016*sin(a*7.+.4)+.007*sin(a*17.)+.003*sin(a*43.);
       c=mix(c,mix(hill,haze,.18),smoothstep(r+.004,r-.004,h));
-      gl_FragColor=vec4(c,1.);${OUT}}` }));
+      gl_FragColor=vec4(c*dim,1.);${OUT}}` }));
   scene.add(sky);
 
   /* --- Points: stars, lights on the far shore --- */
@@ -1384,22 +1393,38 @@ async function buildPhere() {
   const END = turn(1);                        /* where the camera stops, so the names face it */
   const lift = { value: 0 }, form = { value: 0 };
   {
-    const n = 60, g = new T.InstancedBufferGeometry().copy(new T.CylinderGeometry(.24, .17, .46, 8, 1, true)), a = new Float32Array(n * 4);
+    const n = 60, g = new T.InstancedBufferGeometry().copy(new T.PlaneGeometry(.64, .92)), a = new Float32Array(n * 4);
     for (let i = 0; i < n; i++) {
       /* Wider and higher the further back, and never behind the names. */
       const up = 2 + random() * 11.5, back = 3 + random() * 24, k = 1 + back / 19, side = (i % 2 ? 1 : -1) * (up > 6.8 ? 3.3 + random() * 3 : 1.4 + random() * 5);
       a.set([-sin(END) * back + cos(END) * side * k, up * k, -cos(END) * back - sin(END) * side * k, random()], i * 4);
     }
     g.instanceCount = n; g.setAttribute('to', new T.InstancedBufferAttribute(a, 4));
-    const m = new T.Mesh(g, new T.ShaderMaterial({ side: T.DoubleSide, uniforms: { t: time, lift },
-      vertexShader: `attribute vec4 to;uniform float t,lift;varying float y,s;void main(){
-        float k=smoothstep(to.w*.45,to.w*.45+.55,lift);y=uv.y;s=to.w;
-        vec3 o=vec3(to.x+sin(t*.25+s*30.)*.5,to.y*k+sin(t*.4+s*60.)*.25*k+.3,to.z+cos(t*.2+s*20.)*.5);
-        gl_Position=projectionMatrix*viewMatrix*vec4(o+position*step(.002,k)*(.6+.4*k)*1.25,1.);}`,
-      fragmentShader: `uniform float t;varying float y,s;void main(){float f=.85+.15*sin(t*5.+s*70.);
-        gl_FragColor=vec4(mix(vec3(1.7,.8,.24),vec3(.62,.13,.04),smoothstep(0.,1.,y))*f,1.);${OUT}}` }));
+    /* Each lantern is lit on the water, then climbs: k is how far up it is, lit is how well its flame has caught. */
+    const FLY = `attribute vec4 to;uniform float t,lift;varying float s,lit;
+      vec3 fly(){float k=smoothstep(to.w*.45,to.w*.45+.55,lift);s=to.w;lit=smoothstep(0.,.3,k)*(.88+.12*sin(t*5.+s*70.)*sin(t*3.1+s*31.));
+        return vec3(to.x+sin(t*.25+s*30.)*.5,to.y*k+sin(t*.4+s*60.)*.25*k+.3,to.z+cos(t*.2+s*20.)*.5);}`;
+    const map = { value: null };
+    const m = new T.Mesh(g, new T.ShaderMaterial({ side: T.DoubleSide, transparent: true, depthWrite: false, uniforms: { t: time, lift, map },
+      /* Turned towards the guest about the upright axis only, so the reflection in the lake stays upside down. */
+      vertexShader: FLY + `varying vec2 q;void main(){vec3 o=fly();q=uv;vec2 c=normalize(cameraPosition.xz-o.xz);float w=.07*sin(t*.5+s*50.);
+        vec2 a=mat2(cos(w),sin(w),-sin(w),cos(w))*position.xy*step(.002,lit);
+        gl_Position=projectionMatrix*viewMatrix*vec4(o+vec3(c.y*a.x,a.y,-c.x*a.x),1.);}`,
+      fragmentShader: `uniform sampler2D map;varying vec2 q;varying float s,lit;void main(){
+        vec4 c=texture2D(map,q);if(c.a<.4)discard;
+        gl_FragColor=vec4(c.rgb*(.12+.95*lit),smoothstep(.4,.8,c.a));${OUT}}` }));
+    m.visible = false;
+    new T.TextureLoader().load('lalten.webp', x => { x.colorSpace = T.SRGBColorSpace; x.anisotropy = 4; map.value = x; m.visible = true; });
     m.frustumCulled = false;
-    scene.add(m);
+    const hg = new T.BufferGeometry();
+    hg.setAttribute('position', new T.BufferAttribute(new Float32Array(n * 3), 3)); hg.setAttribute('to', new T.BufferAttribute(a, 4));
+    const glows = new T.Points(hg, glow({ lift }, FLY + `uniform float px;void main(){vec4 m=viewMatrix*vec4(fly()-vec3(0.,.1,0.),1.);
+        gl_Position=projectionMatrix*m;gl_PointSize=2.7*lit*px/-m.z;}`,
+      `varying float s,lit;void main(){float r=length(gl_PointCoord-.5)*2.;
+        gl_FragColor=vec4(vec3(.95,.30,.045)*(exp(-r*r*5.)*.34+exp(-r*r*16.)*.4)*smoothstep(1.,.7,r)*lit,1.);`));
+    glows.frustumCulled = false;
+    glows.renderOrder = 1; m.renderOrder = 2;   /* the glow sits behind the paper, not over it */
+    scene.add(glows, m);
   }
   const names = (() => {
     /* Draw the names once, then scatter one spark on every bit of ink. */
@@ -1438,9 +1463,9 @@ async function buildPhere() {
   const rings = Array.from({ length: 6 }, () => new T.Vector3(0, 0, -99));
   let ringNext = 0;
   const lake = new T.Mesh(new T.CircleGeometry(88, 48).rotateX(-PI / 2), new T.ShaderMaterial({
-    uniforms: { t: time, map: { value: reflection.texture }, m: { value: new T.Matrix4() }, rings: { value: rings }, haze: { value: HAZE } },
+    uniforms: { t: time, map: { value: reflection.texture }, m: { value: new T.Matrix4() }, rings: { value: rings }, haze: { value: HAZE }, dim },
     vertexShader: 'varying vec3 w;void main(){w=position;gl_Position=projectionMatrix*viewMatrix*vec4(position,1.);}',
-    fragmentShader: `uniform float t;uniform sampler2D map;uniform mat4 m;uniform vec3 rings[6];uniform vec3 haze;varying vec3 w;void main(){
+    fragmentShader: `uniform float t;uniform sampler2D map;uniform mat4 m;uniform vec3 rings[6];uniform vec3 haze;uniform float dim;varying vec3 w;void main(){
       vec2 p=w.xz,v=p-cameraPosition.xz;float d=length(v);v/=d;
       vec2 g=vec2(sin(p.x*1.7+p.y*1.1+t*.9)*.5+sin(p.x*4.1-p.y*3.3-t*1.3)*.3+sin(p.x*9.7+p.y*8.1+t*2.)*.2,
                   sin(p.y*2.1-p.x*.9+t*.8)*.5+sin(p.y*5.3+p.x*3.7-t*1.5)*.3+sin(p.y*11.-p.x*7.+t*2.3)*.2);
@@ -1451,7 +1476,7 @@ async function buildPhere() {
       vec3 l=texture2D(map,clamp(c.xy/c.w,.002,.998)).rgb;
       float f=.42+.55*pow(1.-clamp(cameraPosition.y/length(cameraPosition-w),0.,1.),4.);
       vec3 k=vec3(.010,.005,.011)+l*f+vec3(1.,.55,.2)*max(s,0.)*.2;
-      gl_FragColor=vec4(mix(k,haze*.55,smoothstep(30.,86.,length(p))),1.);${OUT}}` }));
+      gl_FragColor=vec4(mix(k,haze*.55*dim,smoothstep(30.,86.,length(p))),1.);${OUT}}` }));
   scene.add(lake);
 
   /* --- Camera path: progress, distance, eye height, height looked at --- */
@@ -1489,6 +1514,8 @@ async function buildPhere() {
     flood.position.set(sin(a + .8) * 8, 5, cos(a + .8) * 8);
     moon.position.set(sin(a + 2.5) * 8, 7, cos(a + 2.5) * 8);
     fireLight.intensity = 20 * (1 + .1 * sin(t * 11) + .08 * sin(t * 17.3) + .06 * sin(t * 29));
+    const dusk = smooth(FINALE - .04, .92, p);
+    dim.value = 1 - .22 * dusk; flood.intensity = 1.8 - .95 * dusk; moon.intensity = 1.2 - .5 * dusk; fill.intensity = 1.1 - .35 * dusk;
     halo.material.opacity = .28 + .03 * sin(t * 9);
 
     ribbons.forEach(m => m.geometry.setDrawRange(0, (round * 72 | 0) * 30));
@@ -1607,11 +1634,10 @@ if (motion) {
     onEnter: els => gsap.to(els, { opacity: 1, y: 0, duration: 1, stagger: .12, ease: 'power3.out' })
   });
 
-  /* 1. Palace: as you scroll away the palace sinks, the trees part and the names drift up. */
+  /* 1. Palace: as you scroll away the palace sinks, the lanterns rise and the names drift up. */
   const leave = { trigger: '.palace', start: 'top top', end: 'bottom top', scrub: .6 };
   gsap.to('.palace .mahal-wrap', { yPercent: 18, ease: 'none', scrollTrigger: leave });
-  gsap.to('.palace .tw.l', { xPercent: -45, ease: 'none', scrollTrigger: leave });
-  gsap.to('.palace .tw.r', { xPercent: 45, ease: 'none', scrollTrigger: leave });
+  gsap.to('.lals i', { y: i => -90 - i * 45, ease: 'none', scrollTrigger: leave });
   gsap.to('.palace .copy', { y: -70, opacity: .2, ease: 'none', scrollTrigger: leave });
   gsap.to('.cue', { y: 6, duration: 1, ease: 'sine.inOut', yoyo: true, repeat: -1 });
 
@@ -1621,7 +1647,7 @@ if (motion) {
     .to('.door.l', { xPercent: -100, rotateY: 35, transformOrigin: 'left center', duration: 1, ease: 'power2.inOut' }, 0)
     .to('.door.r', { xPercent: 100, rotateY: -35, transformOrigin: 'right center', duration: 1, ease: 'power2.inOut' }, 0)
     .fromTo('.royal .glow', { scale: .3, opacity: 0 }, { scale: 1, opacity: 1, duration: 1 }, .2)
-    .fromTo('.rays', { opacity: 0, scale: .8 }, { opacity: .18, scale: 1, duration: 1 }, .2)
+    .fromTo('.aangan', { scale: 1.25 }, { scale: 1, duration: 2.2, ease: 'power1.out' }, 0)
     .fromTo('.royal .title', { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: .5 }, .4)
     .fromTo('.ph', { y: 300, scale: .5, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: 1.4, stagger: .3, ease: 'back.out(1.2)' }, .5)
     .to('.ph:nth-child(1)', { xPercent: -38, rotate: -8, duration: 1.1 }, 2.4)
@@ -1656,15 +1682,17 @@ if (motion) {
       end: () => '+=' + distance(), pin: true, scrub: 1, anticipatePin: 1, invalidateOnRefresh: true
     }
   });
-  gsap.utils.toArray('.ev').forEach(ev => {
-    gsap.from(ev.querySelector('.art img'), { y: 40, scale: .7, opacity: 0, duration: .8, ease: 'back.out(1.6)',
-      scrollTrigger: { trigger: ev, containerAnimation: slide, start: 'left 85%', toggleActions: 'play none none reverse' } });
+  gsap.utils.toArray('.ev').forEach((ev, i) => {
+    /* The first card is on screen before the slide starts, so it follows the page, not the slide. */
+    const when = x => i ? { trigger: ev, containerAnimation: slide, start: 'left ' + x, toggleActions: 'play none none reverse' } : { trigger: '#events', start: 'top 60%' };
+    gsap.from(ev.querySelector('.art img'), { scale: 1.2, opacity: 0, duration: 1, ease: 'power2.out',
+      scrollTrigger: when('85%') });
     gsap.from(ev.querySelectorAll('li'), { x: 30, opacity: 0, duration: .5, stagger: .08,
-      scrollTrigger: { trigger: ev, containerAnimation: slide, start: 'left 70%', toggleActions: 'play none none reverse' } });
+      scrollTrigger: when('70%') });
   });
 
-  /* 6. The chhatri rises into place above the venue. */
-  gsap.fromTo('.venue .chhatri', { y: 80, scale: .85, opacity: 0 }, { y: 0, scale: 1, opacity: 1, ease: 'none', scrollTrigger: { trigger: '.venue .chhatri', start: 'top 100%', end: 'top 45%', scrub: .6 } });
+  /* 6. The palace gate rises into place above the venue. */
+  gsap.fromTo('.venue .dwar', { y: 80, scale: .85, opacity: 0 }, { y: 0, scale: 1, opacity: 1, ease: 'none', scrollTrigger: { trigger: '.venue .dwar', start: 'top 100%', end: 'top 45%', scrub: .6 } });
 
   /* Torans drop as you reach them; elephants walk in at the end. */
   gsap.utils.toArray('section:not(.palace) .toran-row').forEach(row => gsap.from(row.children, {

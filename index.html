@@ -14,6 +14,14 @@
 <link rel="preload" as="image" href="genda.webp">
 <script>/* Start downloading the Ganesh vandana right away, so it is ready the moment the guest taps. */
 window.introData = fetch('ganesh-intro.mp3').then(r => r.ok ? r.arrayBuffer() : null).catch(() => null);</script>
+<!-- three.js for the Saat Phere scene: pinned version, checked by hash, downloaded only as guests scroll towards it -->
+<script type="importmap">
+{ "imports": {
+    "https://cdnjs.cloudflare.com/ajax/libs/three.js/0.187.0/three.core.js": "https://cdnjs.cloudflare.com/ajax/libs/three.js/0.187.0/three.core.min.js" },
+  "integrity": {
+    "https://cdnjs.cloudflare.com/ajax/libs/three.js/0.187.0/three.module.min.js": "sha384-2o6Brc+6k9FL4RKEg+Vu8Go3AJDwxyDwy786tCvLULIju/uivk9dVjFze1elAFor",
+    "https://cdnjs.cloudflare.com/ajax/libs/three.js/0.187.0/three.core.min.js": "sha384-xC/gdq0/L1f2KDPCT9xBvgfu2mVvrdP+uVwZlsOW4A4XobpdhQWNE/iNWNMyAr6d" } }
+</script>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Great+Vibes&display=swap" rel="stylesheet">
 <style>
 :root{
@@ -250,6 +258,36 @@ html.motion .hint2{display:block}
 .sang-art .sang{margin-top:4px}
 .couple .phere{width:min(38%,150px);margin:28px auto 0;filter:drop-shadow(0 10px 14px #b0843a55)}
 .couple .ask b{display:block;font:700 .72rem var(--caps);letter-spacing:.24em;color:var(--rose);font-style:normal;margin-bottom:6px}
+
+/* ---------- Saat Phere: a lakeside chhatri in 3D. Without WebGL (or with reduced motion) it is a plain list ---------- */
+.phere-sec{background:linear-gradient(#14060f,#3d0913 70%,#5c1020);color:var(--cream);overflow:hidden}
+.phere-sec h2{color:var(--gold-lt)}
+.phere-sec .kicker{color:var(--gold-lt)}
+.phere-sec canvas,.phere-sec .lamps,.phere-sec .phere-end small{display:none}
+.vows{list-style:none;margin:22px auto 0;max-width:30ch}
+.vows li{padding:10px 0;font-size:1.2rem;font-style:italic;text-wrap:balance}
+.vows b{display:block;font:400 1.9rem/1.2 var(--script);color:var(--gold-lt)}
+.phere-end{font:400 2rem/1.25 var(--script);color:var(--cream);margin-top:14px}
+html.phere3d .phere-sec{height:100svh;padding:0;background:radial-gradient(70% 26% at 50% 60%,#a8461a88,#a8461a00),linear-gradient(#150a24,#3d0913 64%,#14060f 66%)}
+html.phere3d .phere-sec canvas{display:block;position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity 1.2s;touch-action:pan-y;cursor:grab}
+html.phere3d .phere-sec canvas.on{opacity:1}
+/* Soft shade behind the words, so they stay readable over the water. */
+html.phere3d .phere-sec::after{content:"";position:absolute;left:0;right:0;bottom:0;height:44%;background:linear-gradient(#14060f00,#14060fc7 45%,#14060fe6);pointer-events:none}
+.phere3d .phere-top{position:absolute;top:9svh;left:0;right:0;z-index:1;pointer-events:none;text-shadow:0 2px 18px #14060f;transition:opacity .6s}
+.phere3d .phere-top.off{opacity:0}
+.phere3d .vows{position:absolute;left:0;right:0;bottom:104px;height:7.4rem;margin:0 auto;z-index:1;pointer-events:none}
+.phere3d .vows li{position:absolute;inset:auto 0 0;padding:0 10px;font-size:1.3rem;line-height:1.35;opacity:0;transform:translateY(14px);transition:opacity .45s,transform .45s;text-shadow:0 1px 10px #14060f}
+.phere3d .vows li.on{opacity:1;transform:none;transition-delay:.12s}
+.phere3d .vows b{font-size:2.5rem}
+.phere3d .phere-end{position:absolute;left:20px;right:20px;bottom:26px;margin:0;z-index:1;pointer-events:none;opacity:0;transition:opacity .7s;text-shadow:0 1px 12px #14060f}
+.phere3d .phere-end.on{opacity:1}
+html.phere3d .phere-sec .phere-end small{display:block;margin-top:4px;font:italic 500 1rem/1.3 var(--body);color:var(--gold-lt)}
+html.phere3d .phere-sec.end .lamps{opacity:0}
+html.phere3d .phere-sec.end::after{height:24%}
+/* One small flame lights up for every round completed. */
+html.phere3d .phere-sec .lamps{display:flex;justify-content:center;gap:14px;position:absolute;left:0;right:0;bottom:54px;z-index:1;pointer-events:none;transition:opacity .5s}
+.lamps i{width:9px;height:14px;border-radius:50% 50% 50% 50%/70% 70% 30% 30%;background:#e8cf9833;transition:background .4s,box-shadow .4s}
+.lamps i.on{background:linear-gradient(#ffe9a8,#f08a1c);box-shadow:0 0 12px 3px #f08a1c88}
 
 /* ---------- 4. Save the date (wine) ---------- */
 .date-sec{overflow:hidden;padding-bottom:calc(min(40vw,172px) * 1.71 + 18px)}
@@ -499,6 +537,23 @@ footer{background:var(--wine-dk);color:#fbf5ecaa;text-align:center;font-style:it
     <p class="ask reveal"><b>Dampatya Sutra Bandhan</b>We warmly invite you to this auspicious celebration. Please come and bless the bride and groom.</p>
   </section>
 
+  <!-- Saat Phere: a lakeside chhatri in 3D (three.js, see buildPhere) -->
+  <section class="phere-sec" id="phere">
+    <canvas id="phereView" aria-hidden="true"></canvas>
+    <div class="phere-top" id="phereTop"><p class="kicker">Around the sacred fire</p><h2>Saat Phere</h2></div>
+    <ol class="vows" id="vows">
+      <li><b>Pehla phera</b>To care for our home and everyone in it</li>
+      <li><b>Doosra phera</b>To be each other's strength</li>
+      <li><b>Teesra phera</b>To work honestly and share all we earn</li>
+      <li><b>Chautha phera</b>To honour both our families</li>
+      <li><b>Paanchva phera</b>To raise a happy, healthy family</li>
+      <li><b>Chhatha phera</b>To stay together in every season</li>
+      <li><b>Saatva phera</b>To be best friends, always</li>
+    </ol>
+    <p class="phere-end" id="phereEnd">Seven rounds, one life together<small>Tap the lake to float a diya for them</small></p>
+    <div class="lamps" id="lamps" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  </section>
+
   <!-- 4. Save the date -->
   <section class="date-sec wine j">
     <div class="toran-row" aria-hidden="true"><img loading="lazy" decoding="async" src="genda.webp" alt="" width="450" height="485"><img loading="lazy" decoding="async" src="genda.webp" alt="" width="450" height="485"><img loading="lazy" decoding="async" src="genda.webp" alt="" width="450" height="485"><img loading="lazy" decoding="async" src="genda.webp" alt="" width="450" height="485"><img loading="lazy" decoding="async" src="genda.webp" alt="" width="450" height="485"></div>
@@ -624,6 +679,15 @@ const MAX_PETALS = 18;
 const $ = id => document.getElementById(id);
 const hasGsap = !!(window.gsap && window.ScrollTrigger);
 const motion = hasGsap && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* The 3D scene needs WebGL 2 on a real graphics chip, and stays off in data-saver mode. */
+const phere3d = motion && !(navigator.connection && navigator.connection.saveData) && (() => {
+  try {
+    const gl = document.createElement('canvas').getContext('webgl2', { failIfMajorPerformanceCaveat: true });
+    if (gl) { const x = gl.getExtension('WEBGL_lose_context'); if (x) x.loseContext(); }
+    return !!gl;
+  } catch (e) { return false; }
+})();
+if (phere3d) document.documentElement.classList.add('phere3d');
 if (motion) {
   document.documentElement.classList.add('motion');
   gsap.registerPlugin(ScrollTrigger);
@@ -1042,6 +1106,483 @@ document.querySelectorAll('.tile').forEach(tile => {
   new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { paint(); o.disconnect(); } }).observe(tile);
 });
 
+/* ---------- Saat Phere in 3D ---------- */
+/* Scroll progress: a wide view of the lake, seven rounds of the fire, then the sparks write the names. */
+const ROUNDS_FROM = .08, ROUND = .1, FINALE = ROUNDS_FROM + ROUND * 7;
+let phereP = 0, pherePin = null;
+const vowEls = [...$('vows').children], lampEls = [...$('lamps').children];
+function setPhere(p) {
+  phereP = p;
+  const r = (p - ROUNDS_FROM) / ROUND, now = r >= 0 && r < 7 ? r | 0 : -1;
+  vowEls.forEach((el, i) => el.classList.toggle('on', i === now));
+  lampEls.forEach((el, i) => el.classList.toggle('on', r >= i + .85));
+  $('phereEnd').classList.toggle('on', p > FINALE + .1);
+  $('phere').classList.toggle('end', p > FINALE + .06);
+  $('phereTop').classList.toggle('off', p > ROUNDS_FROM - .01);   /* the chhatri fills the view from here on */
+}
+
+async function buildPhere() {
+  const T = await import('https://cdnjs.cloudflare.com/ajax/libs/three.js/0.187.0/three.module.min.js');
+  await document.fonts.load('400 200px "Great Vibes"', 'Devdutt & Beena').catch(() => {});
+  const { sin, cos, PI, min, max, random, abs, hypot, sqrt } = Math, TAU = PI * 2;
+  const clamp = (v, a = 0, b = 1) => min(b, max(a, v));
+  const smooth = (a, b, v) => { v = clamp((v - a) / (b - a)); return v * v * (3 - 2 * v); };
+  const lin = hex => new T.Color(hex);
+  const section = $('phere'), view = $('phereView');
+  const breathe = () => new Promise(r => setTimeout(r, 30));   /* build in small steps, so scrolling stays smooth meanwhile */
+  const renderer = new T.WebGLRenderer({ canvas: view, antialias: true, powerPreference: 'high-performance' });
+  renderer.toneMapping = T.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.05;
+  const scene = new T.Scene(), cam = new T.PerspectiveCamera(50, .5, .1, 200), mirror = new T.PerspectiveCamera(50, .5, .1, 200);
+  const time = { value: 0 }, px = { value: 1 };     /* shared by every shader: seconds, and points-to-pixels */
+  const OUT = '\n#include <tonemapping_fragment>\n#include <colorspace_fragment>\n';
+  const glow = (uniforms, vertexShader, fragmentShader) => new T.ShaderMaterial({
+    uniforms: { t: time, px, ...uniforms }, vertexShader, fragmentShader: fragmentShader + OUT + '}',
+    transparent: true, depthWrite: false, blending: T.AdditiveBlending });
+
+  /* --- Night sky with the Aravalli hills along the shore --- */
+  const HAZE = lin('#5a1a1c');
+  const sky = new T.Mesh(new T.SphereGeometry(90, 32, 20), new T.ShaderMaterial({ side: T.BackSide, depthWrite: false,
+    uniforms: { top: { value: lin('#1a1030') }, mid: { value: lin('#3a1226') }, haze: { value: HAZE }, hill: { value: lin('#12060d') } },
+    vertexShader: 'varying vec3 d;void main(){d=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+    fragmentShader: `uniform vec3 top,mid,haze,hill;varying vec3 d;void main(){
+      vec3 n=normalize(d);float h=n.y,a=atan(n.z,n.x);
+      vec3 c=mix(mid,top,smoothstep(0.,.6,h))+haze*exp(-max(h,0.)*8.);
+      float r=.05+.022*sin(a*3.+1.)+.016*sin(a*7.+.4)+.007*sin(a*17.)+.003*sin(a*43.);
+      c=mix(c,mix(hill,haze,.18),smoothstep(r+.004,r-.004,h));
+      gl_FragColor=vec4(c,1.);${OUT}}` }));
+  scene.add(sky);
+
+  /* --- Points: stars, lights on the far shore --- */
+  {
+    const n = 460, pos = [], size = [], seed = [];
+    for (let i = 0; i < n; i++) {
+      const a = random() * TAU, shore = i > 380, y = shore ? .012 + random() * .02 : .12 + random() * .88, r = sqrt(1 - y * y);
+      pos.push(cos(a) * r * 80, y * 80, sin(a) * r * 80); size.push(shore ? .5 + random() * .5 : .4 + random() ** 3 * .9); seed.push(shore ? -random() : random());
+    }
+    const g = new T.BufferGeometry();
+    g.setAttribute('position', new T.Float32BufferAttribute(pos, 3)); g.setAttribute('size', new T.Float32BufferAttribute(size, 1)); g.setAttribute('seed', new T.Float32BufferAttribute(seed, 1));
+    const stars = new T.Points(g, glow({}, `attribute float size,seed;uniform float t,px;varying float b,w;void main(){
+      vec4 m=modelViewMatrix*vec4(position,1.);gl_Position=projectionMatrix*m;gl_PointSize=max(1.6,size*px/-m.z);
+      w=step(seed,0.);b=.45+.55*sin(t*(1.+abs(seed)*2.)+seed*90.);}`,
+      `varying float b,w;void main(){float r=length(gl_PointCoord-.5)*2.;float a=exp(-r*r*4.)*b;
+      gl_FragColor=vec4(mix(vec3(.9,.85,.8),vec3(1.,.5,.15),w)*a,a);`));
+    stars.frustumCulled = false;
+    scene.add(stars);
+  }
+
+  await breathe();
+  /* --- The chhatri: every fixed piece is fused into one mesh per material, so it costs very few draw calls --- */
+  const stone = [], gold = [];
+  const at = (x, y, z, ry = 0, sx = 1, sy = 1, sz = 1) => new T.Matrix4().compose(new T.Vector3(x, y, z), new T.Quaternion().setFromAxisAngle(new T.Vector3(0, 1, 0), ry), new T.Vector3(sx, sy, sz));
+  const add = (list, geo, color, m, flat) => {
+    let g = geo.index ? geo.toNonIndexed() : geo.clone();
+    if (m) g.applyMatrix4(m);
+    if (flat) g.computeVertexNormals();
+    list.push([g, lin(color)]);
+  };
+  const fuse = (list, material) => {
+    const n = list.reduce((s, [g]) => s + g.attributes.position.count, 0), P = new Float32Array(n * 3), N = new Float32Array(n * 3), C = new Float32Array(n * 3);
+    let o = 0;
+    for (const [g, c] of list) {
+      P.set(g.attributes.position.array, o * 3); N.set(g.attributes.normal.array, o * 3);
+      for (let i = 0; i < g.attributes.position.count; i++) c.toArray(C, (o + i) * 3);
+      o += g.attributes.position.count;
+    }
+    const g = new T.BufferGeometry();
+    g.setAttribute('position', new T.BufferAttribute(P, 3)); g.setAttribute('normal', new T.BufferAttribute(N, 3)); g.setAttribute('color', new T.BufferAttribute(C, 3));
+    const mesh = new T.Mesh(g, material);
+    scene.add(mesh);
+    return mesh;
+  };
+  const lathe = (pts, seg) => new T.LatheGeometry(pts.map(([r, y]) => new T.Vector2(r, y)), seg);
+  const CREAM = '#ead9bd', SHADE = '#cdb48f', RED = '#7d1524', GOLD = '#d9a441';
+  const FLOOR = .63, R = 2.2, SIDE = 2 * R * sin(PI / 8), FACE = R * cos(PI / 8);
+
+  /* Steps rising out of the lake */
+  [[3.5, 0], [3.15, .21], [2.8, .42]].forEach(([r, y], i) => {
+    add(stone, new T.CylinderGeometry(r, r, .21, 8), i % 2 ? SHADE : CREAM, at(0, y + .105, 0), true);
+    add(gold, new T.CylinderGeometry(r + .012, r + .012, .022, 8, 1, true), GOLD, at(0, y + .185, 0), true);
+  });
+  /* Eight carved pillars */
+  const pillar = lathe([[.24, 0], [.24, .12], [.17, .15], [.21, .26], [.215, .38], [.15, .55], [.115, .62], [.14, .66], [.115, .7], [.11, 1.55], [.14, 1.6], [.11, 1.65], [.15, 1.78], [.21, 1.92], [.24, 1.95], [.24, 2.1]], 14);
+  const ring = new T.TorusGeometry(.128, .022, 6, 16).rotateX(PI / 2);
+  for (let i = 0; i < 8; i++) {
+    const a = i * PI / 4, x = sin(a) * R, z = cos(a) * R;
+    add(stone, pillar, CREAM, at(x, FLOOR, z));
+    [.66, 1.6].forEach(y => add(gold, ring, GOLD, at(x, FLOOR + y, z)));
+  }
+  /* Cusped arches: one outline, eight sides */
+  {
+    const w = SIDE / 2 + .06, a = .7, b = .78, top = 1.12, s = new T.Shape(), lobes = 9, node = k => { const q = PI * k / lobes; return [-cos(q) * a, sin(q) ** .85 * b * (1 + .16 * sin(q) ** 8)]; };
+    s.moveTo(-w, 0); s.lineTo(-a, 0);
+    for (let k = 0; k < lobes; k++) {
+      const [x0, y0] = node(k), [x1, y1] = node(k + 1), dx = x1 - x0, dy = y1 - y0;
+      for (let j = 1; j <= 7; j++) { const u = j / 7, bulge = .3 * sin(PI * u); s.lineTo(x0 + dx * u - dy * bulge, y0 + dy * u + dx * bulge); }
+    }
+    s.lineTo(w, 0); s.lineTo(w, top); s.lineTo(-w, top); s.closePath();
+    const arch = new T.ExtrudeGeometry(s, { depth: .15, bevelEnabled: true, bevelSize: .018, bevelThickness: .018, bevelSegments: 1, curveSegments: 1 }).translate(0, 0, -.075);
+    for (let i = 0; i < 8; i++) { const q = (i + .5) * PI / 4; add(stone, arch, CREAM, at(sin(q) * FACE, FLOOR + 2.02, cos(q) * FACE, q)); }
+  }
+  await breathe();
+  /* Sloping eave, drum, ribbed dome and the gold kalash on top */
+  const EAVE = FLOOR + 3.14;
+  add(stone, new T.CylinderGeometry(2.2, 3.02, .3, 8), CREAM, at(0, EAVE + .1, 0), true);
+  add(gold, new T.CylinderGeometry(3.04, 3.04, .035, 8, 1, true), GOLD, at(0, EAVE - .04, 0), true);
+  add(stone, new T.CylinderGeometry(2.06, 2.12, .5, 8), SHADE, at(0, EAVE + .48, 0), true);
+  add(gold, new T.TorusGeometry(2.0, .05, 6, 48).rotateX(PI / 2), GOLD, at(0, EAVE + .75, 0));
+  {
+    const prof = new T.SplineCurve([[1.93, 0], [2.06, .25], [2.08, .55], [1.95, .95], [1.62, 1.36], [1.12, 1.68], [.6, 1.88], [.26, 2.02], [.14, 2.14]].map(p => new T.Vector2(...p))).getPoints(22);
+    const dome = new T.LatheGeometry(prof, 120), p = dome.attributes.position;
+    for (let i = 0; i < p.count; i++) { const x = p.getX(i), z = p.getZ(i), k = 1 - .05 * (1 - abs(sin(Math.atan2(x, z) * 12))) ** 2; p.setX(i, x * k); p.setZ(i, z * k); }
+    dome.computeVertexNormals();
+    add(stone, dome, CREAM, at(0, EAVE + .75, 0));
+    add(gold, lathe([[.3, 0], [.34, .05], [.12, .1], [.08, .16], [.2, .26], [.24, .36], [.18, .46], [.06, .52], [.05, .58], [.11, .65], [.11, .7], [.04, .76], [.025, 1], [0, 1.12]], 20), GOLD, at(0, EAVE + 2.84, 0));
+  }
+  /* Havan kund: three red steps edged in gold, with the wood stacked inside */
+  [[1.16, .15], [.92, .14], [.7, .14]].reduce((y, [w, h]) => {
+    add(stone, new T.BoxGeometry(w, h, w), RED, at(0, y + h / 2, 0, PI / 8));
+    add(gold, new T.BoxGeometry(w + .014, .022, w + .014), GOLD, at(0, y + h - .012, 0, PI / 8));
+    return y + h;
+  }, FLOOR);
+  for (let i = 0; i < 6; i++) add(stone, new T.CylinderGeometry(.035, .045, .56, 6).rotateZ(PI / 2 - .25), '#4a2412', at(0, FLOOR + .5, 0, i * PI / 3));
+  await breathe();
+  fuse(stone, new T.MeshLambertMaterial({ vertexColors: true, side: T.DoubleSide }));
+  fuse(gold, new T.MeshPhongMaterial({ vertexColors: true, specular: '#ffdf9a', shininess: 38, emissive: '#5a3408', emissiveIntensity: .55 }));
+
+  await breathe();
+  /* Painted floral border on the arches and the drum */
+  {
+    const c = document.createElement('canvas'), k = c.getContext('2d');
+    c.width = 512; c.height = 96;
+    k.fillStyle = '#e9d6b4'; k.fillRect(0, 0, 512, 96);
+    k.fillStyle = '#8c1d2f'; k.fillRect(0, 0, 512, 9); k.fillRect(0, 87, 512, 9);
+    k.fillStyle = '#c8963a'; k.fillRect(0, 12, 512, 3); k.fillRect(0, 81, 512, 3);
+    for (let i = 0; i < 8; i++) {
+      const x = 32 + i * 64;
+      for (let j = -2; j <= 2; j++) { k.save(); k.translate(x, 70); k.rotate(j * .52); k.fillStyle = j % 2 ? '#1f6f63' : '#a3243b'; k.beginPath(); k.ellipse(0, -24, 7.5, 22, 0, 0, TAU); k.fill(); k.restore(); }
+      k.fillStyle = '#d9a441'; k.beginPath(); k.arc(x, 68, 8, 0, TAU); k.fill();
+      k.beginPath(); k.arc(x + 32, 32, 5, 0, TAU); k.fill();
+    }
+    const map = new T.CanvasTexture(c);
+    map.colorSpace = T.SRGBColorSpace; map.anisotropy = 4;
+    const paint = new T.MeshLambertMaterial({ map });
+    for (let i = 0; i < 8; i++) {
+      const q = (i + .5) * PI / 4;
+      [[SIDE * .97, .27, FACE + .1, FLOOR + 2.97], [1.56, .3, 1.94, EAVE + .5]].forEach(([w, h, d, y]) => {
+        const m = new T.Mesh(new T.PlaneGeometry(w, h), paint);
+        m.position.set(sin(q) * d, y, cos(q) * d); m.rotation.y = q;
+        scene.add(m);
+      });
+    }
+  }
+  /* The gold mandala from the invitation, laid into the floor */
+  new T.TextureLoader().load('k-gold.webp', map => {
+    map.colorSpace = T.SRGBColorSpace;
+    const m = new T.Mesh(new T.PlaneGeometry(3.9, 3.9).rotateX(-PI / 2), new T.MeshBasicMaterial({ map, transparent: true, depthWrite: false, color: '#ffb84d' }));
+    m.position.y = FLOOR + .006;
+    scene.add(m);
+  });
+
+  await breathe();
+  /* --- Marigold garlands: swags between the pillars and strings hanging from the eave --- */
+  {
+    const spots = [], corner = i => [sin(i * PI / 4) * 2.62, cos(i * PI / 4) * 2.62];
+    for (let i = 0; i < 8; i++) {
+      const [x0, z0] = corner(i), [x1, z1] = corner(i + 1);
+      for (let j = 0; j < 19; j++) { const u = j / 19; spots.push([x0 + (x1 - x0) * u, EAVE - .08 - .5 * (1 - (2 * u - 1) ** 2), z0 + (z1 - z0) * u, .078]); }
+      for (let j = 0; j < 11; j++) spots.push([x0, EAVE - .1 - j * .125, z0, j === 10 ? .105 : .074]);
+    }
+    const g = new T.IcosahedronGeometry(1, 2), p = g.attributes.position, shade = [];
+    for (let i = 0; i < p.count; i += 3) for (let j = i; j < i + 3; j++) { const k = j === i ? 1.14 : .84; p.setXYZ(j, p.getX(j) * k, p.getY(j) * k * .88, p.getZ(j) * k); shade.push(...(j === i ? [1.25, 1.2, 1.1] : [.62, .42, .3])); }
+    g.setAttribute('color', new T.Float32BufferAttribute(shade, 3));
+    g.computeVertexNormals();
+    const m = new T.InstancedMesh(g, new T.MeshLambertMaterial({ vertexColors: true, emissive: '#6a2200', emissiveIntensity: .35 }), spots.length);
+    spots.forEach(([x, y, z, s], i) => { m.setMatrixAt(i, at(x, y, z, i * 1.7, s, s, s)); m.setColorAt(i, lin(i % 5 === 4 ? '#ffc22e' : '#f47a10')); });
+    scene.add(m);
+  }
+
+  await breathe();
+  /* --- Diyas: clay bowls and their flames. On the steps, for the seven rounds, across the lake, and from guests --- */
+  const lamps = [], STEP = 24, SEVEN = STEP, LAKE = SEVEN + 7, GUEST = LAKE + 74, WALK = GUEST + 18;
+  for (let i = 0; i < STEP; i++) { const a = (i + .5) / STEP * TAU, r = 3.3 * cos(PI / 8) / cos(((a + PI / 8) % (PI / 4)) - PI / 8) ; lamps.push({ x: sin(a) * r * .985, y: .21, z: cos(a) * r * .985, s: .8, on: 1 }); }
+  for (let i = 0; i < 7; i++) { const a = i / 7 * TAU; lamps.push({ x: sin(a) * 1.78, y: FLOOR, z: cos(a) * 1.78, s: 1.5, on: 0 }); }
+  for (let i = LAKE; i < GUEST; i++) { const a = i * 2.39996, r = 4.3 + 17 * ((i - LAKE) / 74) ** 1.5 + random() * .7; lamps.push({ x: sin(a) * r, y: 0, z: cos(a) * r, s: 1.15 + random() * .4, on: 1, float: 1 }); }
+  for (let i = GUEST; i < WALK; i++) lamps.push({ x: 0, y: -9, z: 0, s: 2.3, on: 0, float: 1, vx: 0, vz: 0, born: -99 });
+  lamps.push({ x: 0, y: 0, z: 0, s: 2.1, on: 0, walk: 0 }, { x: 0, y: 0, z: 0, s: 2.1, on: 0, walk: 1 });   /* the bride's and the groom's flames */
+  const bowls = new T.InstancedMesh(lathe([[0, 0], [.07, .0], [.13, .05], [.15, .09], [.135, .09], [.06, .045], [0, .04]], 12), new T.MeshLambertMaterial({ color: '#b5562a', emissive: '#5a2408', side: T.DoubleSide }), WALK);
+  bowls.frustumCulled = false;
+  const fg = new T.BufferGeometry(), fPos = new Float32Array(lamps.length * 3), fOn = new Float32Array(lamps.length);
+  fg.setAttribute('position', new T.BufferAttribute(fPos, 3)); fg.setAttribute('on', new T.BufferAttribute(fOn, 1));
+  fg.setAttribute('seed', new T.Float32BufferAttribute(lamps.map((_, i) => i === WALK ? 7 : random()), 1));
+  const flames = new T.Points(fg, glow({}, `attribute float on,seed;uniform float t,px;varying float s,r;void main(){
+      vec4 m=modelViewMatrix*vec4(position,1.);gl_Position=projectionMatrix*m;s=seed;r=step(2.,seed);
+      gl_PointSize=on*(1.+.08*sin(t*9.+seed*50.))*px/-m.z;}`,
+    `uniform float t;varying float s,r;void main(){
+      vec2 p=(gl_PointCoord-.5)*2.;p.y=-p.y;float u=clamp((p.y+.2)/.62,0.,1.);
+      p.x+=sin(t*6.+s*40.+p.y*5.)*.05*u;
+      float w=.16*sqrt(u)*(1.-u)*2.;float core=smoothstep(w,w*.25,abs(p.x))*step(.001,u)*step(u,.999);
+      float halo=exp(-dot(p,p)*7.)*.34*smoothstep(1.,.6,length(p));
+      vec3 c=core*mix(vec3(1.7,.95,.3),vec3(1.5,.36,.05),u)+halo*mix(vec3(1.,.42,.1),vec3(1.,.16,.2),r);
+      gl_FragColor=vec4(c,1.);`));
+  flames.frustumCulled = false;
+  scene.add(bowls, flames);
+
+  /* --- The sacred fire --- */
+  const FIRE = FLOOR + .42;
+  const fire = new T.Mesh(new T.PlaneGeometry(1, 1).translate(0, .5, 0), glow({ size: { value: new T.Vector2(1.5, 2.1) } },
+    `uniform vec2 size;varying vec2 v;void main(){v=uv;vec3 o=(modelMatrix*vec4(0.,0.,0.,1.)).xyz;vec3 f=cameraPosition-o;
+      vec3 r=normalize(vec3(f.z,0.,-f.x));gl_Position=projectionMatrix*viewMatrix*vec4(o+r*position.x*size.x+vec3(0.,position.y*size.y,0.),1.);}`,
+    `uniform float t;varying vec2 v;
+     float h(vec2 p){return fract(sin(dot(p,vec2(41.3,289.1)))*43758.5453);}
+     float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1.,0.)),f.x),mix(h(i+vec2(0.,1.)),h(i+1.),f.x),f.y);}
+     float b(vec2 p){return n(p)*.55+n(p*2.1+3.)*.3+n(p*4.3+7.)*.15;}
+     void main(){float y=v.y,x=(v.x-.5)*2.;
+      float q=b(vec2(x*2.4,y*2.2-t*1.7)),k=b(vec2(x*4.5+9.,y*3.4-t*2.6));
+      x+=(q-.5)*1.25*y;
+      float w=mix(.62,.04,pow(y,.75))*(.65+.8*k);
+      float a=smoothstep(w,w*.12,abs(x))*smoothstep(0.,.05,y)*smoothstep(.98,.35,y+(k-.5)*.55);
+      float e=a*(1.25-y);
+      vec3 c=mix(vec3(.7,.05,.008),vec3(1.15,.3,.03),smoothstep(.1,.6,e));c=mix(c,vec3(1.35,.72,.17),smoothstep(.6,1.1,e));
+      gl_FragColor=vec4(c*a,1.);`));
+  fire.position.y = FIRE; fire.frustumCulled = false; fire.renderOrder = 3;
+  const halo = new T.Sprite(new T.SpriteMaterial({ blending: T.AdditiveBlending, depthWrite: false, color: '#ff7a22', opacity: .3, map: (() => {
+    const c = document.createElement('canvas'), k = c.getContext('2d'); c.width = c.height = 128;
+    const g = k.createRadialGradient(64, 64, 0, 64, 64, 64); g.addColorStop(0, '#fff'); g.addColorStop(.35, '#ffffff55'); g.addColorStop(1, '#fff0'); k.fillStyle = g; k.fillRect(0, 0, 128, 128);
+    return new T.CanvasTexture(c); })() }));
+  halo.position.y = FIRE + .8; halo.scale.setScalar(5.2);
+  scene.add(fire, halo);
+
+  /* Embers climbing off the fire */
+  {
+    const n = 110, g = new T.BufferGeometry(), s = new Float32Array(n * 3).map(() => random());
+    g.setAttribute('position', new T.BufferAttribute(s, 3));
+    const m = new T.Points(g, glow({}, `uniform float t,px;varying float a;void main(){
+      float l=fract(position.x+t*(.12+position.y*.16)),q=position.z*6.283+l*5.+t*.4,r=.12+l*(.25+position.y*.75);
+      vec4 m=viewMatrix*vec4(cos(q)*r,${FIRE.toFixed(2)}+.4+l*3.4,sin(q)*r,1.);gl_Position=projectionMatrix*m;
+      a=(1.-l)*smoothstep(0.,.1,l);gl_PointSize=max(1.5,.055*px/-m.z);}`,
+      `varying float a;void main(){float r=length(gl_PointCoord-.5)*2.;gl_FragColor=vec4(vec3(1.8,.75,.2)*exp(-r*r*3.)*a,1.);`));
+    m.frustumCulled = false;
+    scene.add(m);
+  }
+
+  await breathe();
+  /* --- The two of them walking: each flame leaves a ribbon of light, one loop for every round --- */
+  const walkAt = (u, who, v = new T.Vector3()) => { const a = u * TAU - who * .55, r = 1.1 + .085 * u; return v.set(sin(a) * r, FLOOR + .42 + .13 * u, cos(a) * r); };
+  const ribbons = ['#ff9a1f', '#ff2f4a'].map((color, who) => {
+    class Path extends T.Curve { getPoint(u, v) { return walkAt(u * 7, who, v); } }
+    const m = new T.Mesh(new T.TubeGeometry(new Path(), 7 * 72, .014, 5), new T.MeshBasicMaterial({ color: lin(color).multiplyScalar(.95), transparent: true, opacity: .9, blending: T.AdditiveBlending, depthWrite: false }));
+    m.frustumCulled = false; m.geometry.setDrawRange(0, 0);
+    scene.add(m);
+    return m;
+  });
+
+  await breathe();
+  /* --- Finale: sky lanterns lift off and the sparks gather into the names --- */
+  /* Each round moves the camera on by one arch: it lingers in front of the opening and slips past the pillar. */
+  const turn = p => { const u = clamp((p - ROUNDS_FROM) / ROUND - .5, -1, 7); return PI / 8 + PI / 4 * (u - sin(u * TAU) / TAU * .8); };
+  const END = turn(1);                        /* where the camera stops, so the names face it */
+  const lift = { value: 0 }, form = { value: 0 };
+  {
+    const n = 60, g = new T.InstancedBufferGeometry().copy(new T.CylinderGeometry(.24, .17, .46, 8, 1, true)), a = new Float32Array(n * 4);
+    for (let i = 0; i < n; i++) {
+      /* Wider and higher the further back, and never behind the names. */
+      const up = 2 + random() * 11.5, back = 3 + random() * 24, k = 1 + back / 19, side = (i % 2 ? 1 : -1) * (up > 6.8 ? 3.3 + random() * 3 : 1.4 + random() * 5);
+      a.set([-sin(END) * back + cos(END) * side * k, up * k, -cos(END) * back - sin(END) * side * k, random()], i * 4);
+    }
+    g.instanceCount = n; g.setAttribute('to', new T.InstancedBufferAttribute(a, 4));
+    const m = new T.Mesh(g, new T.ShaderMaterial({ side: T.DoubleSide, uniforms: { t: time, lift },
+      vertexShader: `attribute vec4 to;uniform float t,lift;varying float y,s;void main(){
+        float k=smoothstep(to.w*.45,to.w*.45+.55,lift);y=uv.y;s=to.w;
+        vec3 o=vec3(to.x+sin(t*.25+s*30.)*.5,to.y*k+sin(t*.4+s*60.)*.25*k+.3,to.z+cos(t*.2+s*20.)*.5);
+        gl_Position=projectionMatrix*viewMatrix*vec4(o+position*step(.002,k)*(.6+.4*k)*1.25,1.);}`,
+      fragmentShader: `uniform float t;varying float y,s;void main(){float f=.85+.15*sin(t*5.+s*70.);
+        gl_FragColor=vec4(mix(vec3(1.7,.8,.24),vec3(.62,.13,.04),smoothstep(0.,1.,y))*f,1.);${OUT}}` }));
+    m.frustumCulled = false;
+    scene.add(m);
+  }
+  const names = (() => {
+    /* Draw the names once, then scatter one spark on every bit of ink. */
+    const c = document.createElement('canvas'), k = c.getContext('2d', { willReadFrequently: true });
+    c.width = 1000; c.height = 900;
+    k.textAlign = 'center'; k.fillStyle = '#fff';
+    k.font = '400 300px "Great Vibes"'; k.fillText('Devdutt', 500, 285); k.fillText('Beena', 500, 760);
+    k.font = '400 170px "Great Vibes"'; k.fillText('&', 500, 500);
+    const d = k.getImageData(0, 0, 1000, 900).data, ink = [];
+    for (let y = 0; y < 900; y += 2) for (let x = 0; x < 1000; x += 2) if (d[(y * 1000 + x) * 4 + 3] > 110) ink.push(x, y);
+    const n = 4200, to = new Float32Array(n * 3), seed = new Float32Array(n);
+    for (let i = 0; i < n; i++) { const j = (random() * ink.length / 2 | 0) * 2; to.set([(ink[j] + random() * 2 - 500) / 155, (450 - ink[j + 1] - random() * 2) / 155, (random() - .5) * .12], i * 3); seed[i] = random(); }
+    const g = new T.BufferGeometry();
+    g.setAttribute('position', new T.BufferAttribute(to, 3)); g.setAttribute('seed', new T.BufferAttribute(seed, 1));
+    const m = new T.Points(g, glow({ form }, `attribute float seed;uniform float t,px,form;varying float a;
+      void main(){float d=seed*.45,k=smoothstep(d,d+.55,form),q=seed*40.+k*7.+t*.3,e=(1.-k)*k*4.;
+      vec4 to=modelMatrix*vec4(position,1.);vec3 from=vec3(cos(q)*.25,${(FIRE + .7).toFixed(2)},sin(q)*.25);
+      vec3 p=mix(from,to.xyz,k)+vec3(cos(q)*e*1.5,e*.7,sin(q)*e*1.5);
+      p+=vec3(sin(t*1.3+seed*50.),cos(t*1.1+seed*70.),0.)*.012;
+      vec4 m=viewMatrix*vec4(p,1.);gl_Position=projectionMatrix*m;
+      a=smoothstep(0.,.08,k)*(.62+.38*sin(t*(2.+seed*3.)+seed*80.));gl_PointSize=max(1.7,(.062+.05*step(.93,seed))*px/-m.z);}`,
+      `varying float a;void main(){float r=length(gl_PointCoord-.5)*2.;gl_FragColor=vec4(vec3(1.25,.62,.13)*exp(-r*r*2.6)*a,1.);`));
+    m.position.y = 10.35; m.rotation.y = END; m.frustumCulled = false;
+    scene.add(m);
+    return m;
+  })();
+
+  await breathe();
+  /* --- Light: the fire inside, soft floodlight that follows the camera, a cool night fill --- */
+  const fireLight = new T.PointLight('#ff8a3a', 20, 16, 1.7), flood = new T.DirectionalLight('#ffd3a0', 2.1), moon = new T.DirectionalLight('#8f9dff', 1.3), fill = new T.HemisphereLight('#6a4a78', '#7a3216', 1.2);
+  fireLight.position.y = FIRE + .9;
+  scene.add(fireLight, flood, moon, fill);
+
+  /* --- The lake: a real reflection (drawn at low resolution), stretched and broken up by ripples --- */
+  const reflection = new T.WebGLRenderTarget(16, 16, { type: T.HalfFloatType });
+  const rings = Array.from({ length: 6 }, () => new T.Vector3(0, 0, -99));
+  let ringNext = 0;
+  const lake = new T.Mesh(new T.CircleGeometry(88, 48).rotateX(-PI / 2), new T.ShaderMaterial({
+    uniforms: { t: time, map: { value: reflection.texture }, m: { value: new T.Matrix4() }, rings: { value: rings }, haze: { value: HAZE } },
+    vertexShader: 'varying vec3 w;void main(){w=position;gl_Position=projectionMatrix*viewMatrix*vec4(position,1.);}',
+    fragmentShader: `uniform float t;uniform sampler2D map;uniform mat4 m;uniform vec3 rings[6];uniform vec3 haze;varying vec3 w;void main(){
+      vec2 p=w.xz,v=p-cameraPosition.xz;float d=length(v);v/=d;
+      vec2 g=vec2(sin(p.x*1.7+p.y*1.1+t*.9)*.5+sin(p.x*4.1-p.y*3.3-t*1.3)*.3+sin(p.x*9.7+p.y*8.1+t*2.)*.2,
+                  sin(p.y*2.1-p.x*.9+t*.8)*.5+sin(p.y*5.3+p.x*3.7-t*1.5)*.3+sin(p.y*11.-p.x*7.+t*2.3)*.2);
+      float s=0.;
+      for(int i=0;i<6;i++){float a=t-rings[i].z,r=distance(p,rings[i].xy)-a*1.15;float e=exp(-r*r*5.)*exp(-a*.75)*step(0.,a);s+=cos(r*13.)*e;}
+      vec2 o=v*(g.x*.34+s*.7)+vec2(-v.y,v.x)*(g.y*.07+s*.12);
+      vec4 c=m*vec4(p.x+o.x,0.,p.y+o.y,1.);
+      vec3 l=texture2D(map,clamp(c.xy/c.w,.002,.998)).rgb;
+      float f=.42+.55*pow(1.-clamp(cameraPosition.y/length(cameraPosition-w),0.,1.),4.);
+      vec3 k=vec3(.010,.005,.011)+l*f+vec3(1.,.55,.2)*max(s,0.)*.2;
+      gl_FragColor=vec4(mix(k,haze*.55,smoothstep(30.,86.,length(p))),1.);${OUT}}` }));
+  scene.add(lake);
+
+  /* --- Camera path: progress, distance, eye height, height looked at --- */
+  const path = [[0, 18.5, 1.7, 4.3], [.08, 14, 1.8, 3.2], [.18, 8.6, 2.1, 2.05], [.45, 7.4, 2.9, 1.75], [.72, 7.9, 2.2, 2.0], [.8, 9.5, 1.9, 2.8], [.92, 18, 1.6, 5.3], [1, 18.8, 1.6, 5.5]];
+  const along = (p, c) => {
+    let i = 0;
+    while (i < path.length - 2 && p > path[i + 1][0]) i++;
+    const a = path[i], b = path[i + 1], h = b[0] - a[0], u = clamp((p - a[0]) / h), z = path[max(0, i - 1)], y = path[min(path.length - 1, i + 2)];
+    const s0 = i ? (b[c] - z[c]) / (b[0] - z[0]) : 0, s1 = i < path.length - 2 ? (y[c] - a[c]) / (y[0] - a[0]) : 0, u2 = u * u, u3 = u2 * u;
+    return (2 * u3 - 3 * u2 + 1) * a[c] + (u3 - 2 * u2 + u) * h * s0 + (3 * u2 - 2 * u3) * b[c] + (u3 - u2) * h * s1;
+  };
+  const eye = new T.Vector3(), look = new T.Vector3(), M = new T.Matrix4(), Q = new T.Quaternion(), V = new T.Vector3(), W = new T.Vector3();
+  const BIAS = new T.Matrix4().set(.5, 0, 0, .5, 0, .5, 0, .5, 0, 0, .5, .5, 0, 0, 0, 1);
+  let ratio = min(devicePixelRatio || 1, 2), wide = 1, yaw = 0, yawTo = 0, shown = phereP;
+  function fit() {
+    const w = section.clientWidth, h = section.clientHeight;
+    renderer.setPixelRatio(ratio); renderer.setSize(w, h, false);
+    reflection.setSize(w * ratio * .5 | 0, h * ratio * .5 | 0);
+    cam.aspect = mirror.aspect = w / h; cam.updateProjectionMatrix(); mirror.updateProjectionMatrix();
+    wide = clamp(.47 / cam.aspect, .82, 1.25);        /* tall, narrow phones stand further back so nothing is cut off */
+  }
+  fit();
+  new ResizeObserver(fit).observe(section);
+
+  function update(dt) {
+    time.value += dt;
+    const t = time.value;
+    shown += (phereP - shown) * (1 - Math.exp(-dt * 7));
+    yaw += (yawTo - yaw) * (1 - Math.exp(-dt * 5));
+    const p = shown, round = clamp((p - ROUNDS_FROM) / ROUND, 0, 7);
+    const a = turn(p) + yaw, d = along(p, 1) * (wide + (max(1.08, wide) - wide) * smooth(FINALE, .92, p));
+    eye.set(sin(a) * d, along(p, 2), cos(a) * d); look.set(0, along(p, 3), 0);
+    cam.position.copy(eye); cam.lookAt(look);
+    mirror.position.set(eye.x, -eye.y, eye.z); mirror.lookAt(look.x, -look.y, look.z);
+    flood.position.set(sin(a + .8) * 8, 5, cos(a + .8) * 8);
+    moon.position.set(sin(a + 2.5) * 8, 7, cos(a + 2.5) * 8);
+    fireLight.intensity = 20 * (1 + .1 * sin(t * 11) + .08 * sin(t * 17.3) + .06 * sin(t * 29));
+    halo.material.opacity = .28 + .03 * sin(t * 9);
+
+    ribbons.forEach(m => m.geometry.setDrawRange(0, (round * 72 | 0) * 30));
+    form.value = smooth(FINALE + .01, .965, p); lift.value = smooth(FINALE - .03, .98, p);
+    lamps.forEach((l, i) => {
+      let y = l.y, s = l.s, on = l.on;
+      if (i >= SEVEN && i < LAKE) on = smooth(i - SEVEN + .8, i - SEVEN + 1, round) * (1 + .8 * smooth(1.35, 1, abs(round - (i - SEVEN + 1)) + 1));
+      if (l.walk !== undefined) { walkAt(round, l.walk, V); l.x = V.x; y = V.y; l.z = V.z; on = smooth(ROUNDS_FROM - .03, ROUNDS_FROM, p); }
+      if (l.float && y > -5) {
+        if (l.born !== undefined) { l.x += l.vx * dt; l.z += l.vz * dt; const k = smooth(0, .5, t - l.born); s *= k; on = k * (1 + 1.6 * Math.exp(-(t - l.born) * 1.6)); }   /* flares as it is lit */
+        y += sin(t * 1.3 + i * 2.1) * .018 - .012;
+      }
+      if (i < WALK) bowls.setMatrixAt(i, M.compose(V.set(l.x, y, l.z), Q, W.setScalar(max(s, .001))));
+      fPos[i * 3] = l.x; fPos[i * 3 + 1] = y + (i < WALK ? .2 * s : 0); fPos[i * 3 + 2] = l.z; fOn[i] = on * s * .62;
+    });
+    bowls.instanceMatrix.needsUpdate = fg.attributes.position.needsUpdate = fg.attributes.on.needsUpdate = true;
+  }
+  function draw() {
+    lake.visible = false;
+    px.value = reflection.height * .5 * cam.projectionMatrix.elements[5];
+    renderer.setRenderTarget(reflection); renderer.render(scene, mirror);
+    lake.material.uniforms.m.value.multiplyMatrices(BIAS, M.multiplyMatrices(mirror.projectionMatrix, mirror.matrixWorldInverse));
+    lake.visible = true;
+    px.value = view.height * .5 * cam.projectionMatrix.elements[5];
+    renderer.setRenderTarget(null); renderer.render(scene, cam);
+  }
+
+  /* --- Touch: drag to look around, tap the water to set a diya afloat --- */
+  let grab = null, guest = 0;
+  view.addEventListener('pointerdown', e => { grab = { x: e.clientX, y: e.clientY, t: e.timeStamp }; });
+  view.addEventListener('pointermove', e => { if (grab) yawTo = clamp((grab.x - e.clientX) / view.clientWidth * 1.6, -.9, .9); });
+  const drop = () => { grab = null; yawTo = 0; };
+  view.addEventListener('pointercancel', drop); view.addEventListener('pointerleave', drop);
+  view.addEventListener('pointerup', e => {
+    const tap = grab && hypot(e.clientX - grab.x, e.clientY - grab.y) < 10 && e.timeStamp - grab.t < 500;
+    drop();
+    if (!tap) return;
+    const b = view.getBoundingClientRect();
+    V.set((e.clientX - b.left) / b.width * 2 - 1, 1 - (e.clientY - b.top) / b.height * 2, .5).unproject(cam).sub(eye).normalize();
+    let far = V.y < -.01 ? -eye.y / V.y : 99, x = eye.x + V.x * far, z = eye.z + V.z * far;
+    /* A tap on the sky or the chhatri still floats a diya, on the water in front of the guest. */
+    if (far > 24 || hypot(x, z) < 3.9) { const a = Math.atan2(eye.x, eye.z) + (random() - .5) * .7, r = 4.2 + random() * 1.4; x = sin(a) * r; z = cos(a) * r; }
+    const l = lamps[GUEST + guest++ % (WALK - GUEST)], a = Math.atan2(x, z);
+    Object.assign(l, { x, z, y: 0, born: time.value, vx: sin(a) * .05 + cos(a) * .04, vz: cos(a) * .05 - sin(a) * .04 });
+    rings[ringNext++ % 6].set(x, z, time.value);
+  });
+
+  /* --- Run only while the scene is on screen. If a phone struggles, draw fewer pixels instead of dropping frames --- */
+  let raf = 0, last = 0, near = false, slow = 0, frames = 0, before = 0, settled = false;
+  function frame(now) {
+    raf = requestAnimationFrame(frame);
+    const ms = last ? now - last : 16;
+    last = now;
+    update(min(ms, 60) / 1000);
+    draw();
+    if (settled || ms > 200) return;
+    slow += ms;
+    if (++frames < 45) return;
+    const avg = slow / 45;
+    /* If fewer pixels did not help (battery saver caps the frame rate), go back to the sharper picture and stop. */
+    if (before && avg > before * .88) { ratio /= .78; settled = true; fit(); }
+    else if (avg > 25 && ratio > 1.1) { before = avg; ratio *= .78; fit(); }
+    else before = 0;
+    slow = frames = 0;
+  }
+  const wake = () => {
+    const go = near && !document.hidden;
+    if (go && !raf) { last = 0; raf = requestAnimationFrame(frame); }
+    if (!go && raf) { cancelAnimationFrame(raf); raf = 0; }
+  };
+  /* Prepare the shaders in the background first, so the scroll never hitches when the scene arrives. */
+  update(0);
+  if (renderer.compileAsync) { renderer.setRenderTarget(reflection); await renderer.compileAsync(scene, mirror); renderer.setRenderTarget(null); await renderer.compileAsync(scene, cam); }
+  draw();
+  view.classList.add('on');
+  new IntersectionObserver(es => { near = es[0].isIntersecting; wake(); }).observe(section);
+  document.addEventListener('visibilitychange', wake);
+}
+if (phere3d) {
+  /* three.js is only fetched when the guest is a few screens away. */
+  new IntersectionObserver((es, o) => {
+    if (!es[0].isIntersecting) return;
+    o.disconnect();
+    buildPhere().catch(e => {
+      console.warn('Saat Phere scene unavailable', e);
+      /* Swap in the plain list of vows, unless the guest is already there and it would move under their finger. */
+      if (!pherePin || scrollY > pherePin.start - innerHeight) return;
+      pherePin.kill(true);
+      document.documentElement.classList.remove('phere3d');
+      ScrollTrigger.refresh();
+    });
+  }, { rootMargin: '300% 0px' }).observe($('phere'));
+}
+
 function tick() {
   const t = Math.max(0, WEDDING - Date.now()) / 1000;
   $('d').textContent = t / 86400 | 0;
@@ -1097,6 +1638,9 @@ if (motion) {
   gsap.fromTo('.couple .phere', { y: 40, opacity: 0 }, { y: 0, opacity: 1, ease: 'none', scrollTrigger: { trigger: '.couple .phere', start: 'top 100%', end: 'top 60%', scrub: .6 } });
   gsap.fromTo('.side.groom', { xPercent: -18, opacity: 0 }, { xPercent: 0, opacity: 1, ease: 'none', scrollTrigger: { trigger: '.side.groom', start: 'top 95%', end: 'top 60%', scrub: .6 } });
   gsap.fromTo('.side.bride', { xPercent: 18, opacity: 0 }, { xPercent: 0, opacity: 1, ease: 'none', scrollTrigger: { trigger: '.side.bride', start: 'top 95%', end: 'top 60%', scrub: .6 } });
+
+  /* Saat Phere: the section holds still while the camera walks round the sacred fire. */
+  if (phere3d) pherePin = ScrollTrigger.create({ trigger: '#phere', start: 'top top', end: '+=450%', pin: true, anticipatePin: 1, onUpdate: s => setPhere(s.progress) });
 
   /* 4. Two peacocks walk in from either side, facing each other under the countdown. */
   gsap.fromTo('.date-sec .mor.l', { xPercent: -60, scaleX: -1, scaleY: 1, rotation: 0, opacity: 0 }, { xPercent: 0, scaleX: -1, scaleY: 1, rotation: 0, opacity: 1, ease: 'none', scrollTrigger: { trigger: '.date-sec .mor.l', start: 'top 95%', end: 'bottom 96%', scrub: .6 } });

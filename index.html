@@ -140,6 +140,18 @@ html:not(.motion) .sky{display:none}
 .petals i{position:absolute;top:-30px;will-change:transform;width:22px;height:22px;background:url(pankhudi.webp) 0 0/400% 200%;opacity:.9;animation:fall linear infinite}
 @keyframes fall{to{transform:translate3d(var(--dx),110vh,0) rotate(720deg)}}
 
+/* ---------- The lantern that carries the story: it follows the scroll from scene to scene (see layPath) ---------- */
+.aasman{position:fixed;inset:0;z-index:18;pointer-events:none;overflow:hidden}
+html:not(.motion) .aasman{display:none}
+.saathi,.aasman .naya{position:absolute;left:0;top:0;width:46px;height:66px;margin:-33px 0 0 -23px;opacity:0;will-change:transform}
+.saathi::before,.aasman .naya::before{content:"";position:absolute;inset:-117px -127px;background:radial-gradient(closest-side,#ffb05a59,#f58a3a24 45%,#f58a3a00)}
+.saathi i{display:block;animation:tairna 5s ease-in-out infinite alternate}
+.saathi img,.aasman .naya img{position:relative;width:100%}
+.katha{margin-top:-44px}
+.katha .thaur{display:block;height:104px}                      /* the clear space where the lantern stops */
+html:not(.motion) .katha .thaur{background:url(lalten.webp) 50% 40%/auto 66px no-repeat}
+.katha p,.bol{font:italic 500 1.3rem/1.35 var(--body);color:var(--lantern);text-wrap:balance}
+
 /* =================== Inside the invitation =================== */
 .card{max-width:460px;margin:0 auto;background:var(--night);box-shadow:0 0 60px #0006;overflow:hidden;position:relative}
 section{padding:84px 26px;text-align:center;position:relative}
@@ -225,7 +237,7 @@ html.motion .hint2{display:block}
 .toran .sway,.toran-row .sway{animation-name:latkan}
 @keyframes latkan{from{transform:skewX(-1.6deg)}to{transform:skewX(1.6deg)}}   /* the string stays put, the bells swing */
 /* Scroll-driven pieces get their own layer so moving them never repaints the page. */
-.palace .mahal-wrap,.palace .copy,.door,.ph,.letter,.track,.side,.couple .hero-jodi,.couple .phere,.venue .dwar,.date-sec .mor,.pair img{will-change:transform}
+.palace .mahal-wrap,.palace .copy,.door,.ph,.letter,.track,.side,.family .phere,.patti,.door-shahar,.haathi,.venue .dwar,.date-sec .mor,.pair img{will-change:transform}
 .royal .hint2{position:absolute;bottom:4svh;left:0;right:0;width:max-content;margin:auto;padding:.7rem 1.1rem;border-radius:99px;background:#29070fe6;box-shadow:0 0 0 1px #c9a25c88;z-index:4;color:var(--gold-lt);font:700 .7rem var(--caps);letter-spacing:.2em}
 
 /* ---------- 3. Invitation letter in its envelope ---------- */
@@ -246,8 +258,8 @@ html.motion .hint2{display:block}
 .pocket .front small{font:700 .62rem var(--caps);letter-spacing:.3em}
 
 /* ---------- Bride & groom ---------- */
-.couple{background:linear-gradient(var(--dusk),var(--night) 70%,#06031b)}
-.couple .lede{margin-top:6px}
+.couple{background:linear-gradient(var(--dusk),var(--night))}
+.couple h2{font-size:min(3rem,11.8vw)}
 .side{position:relative;margin-top:28px;background:var(--panel);border-radius:150px 150px 14px 14px;padding:40px 22px 24px;box-shadow:0 0 0 1.5px var(--gold),0 0 0 6px #26101f,0 0 0 7px #c9a25c88,0 16px 30px #4a14201a}
 .side .who{font:700 .66rem var(--caps);letter-spacing:.26em;color:var(--lantern)}
 .side .nm{font:400 clamp(2.8rem,14vw,3.4rem)/1.05 var(--script);color:var(--gold-lt);margin:6px 0 10px}
@@ -259,13 +271,39 @@ html.motion .hint2{display:block}
 .side .home{margin-top:12px;padding-top:10px;border-top:1px solid #c9a25c55;font-style:italic}
 .sang{display:flex;align-items:center;justify-content:center;gap:12px;margin:22px auto -6px;font:400 2.4rem var(--script);color:var(--gold)}
 .sang::before,.sang::after{content:"";width:60px;height:1px;background:var(--gold)}
-.couple .ask{margin-top:26px;font-style:italic;max-width:30ch;margin-inline:auto}
+.milan .ask{margin-top:26px;font-style:italic;max-width:30ch;margin-inline:auto}
 .tasveer{width:min(80%,310px);margin:28px auto 0;border-radius:160px 160px 10px 10px;box-shadow:0 0 0 1.5px var(--gold),0 0 0 6px #26101f,0 0 0 7px #c9a25c88,0 0 60px #f2a65e33}
 .side .art{width:150px;margin:-4px auto 16px;border-radius:50%;box-shadow:0 0 0 1.5px var(--gold),0 0 0 5px #26101f,0 0 0 6px #c9a25c88}
 .sang-art{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:30px}
 .sang-art img{width:62px}
 .sang-art .sang{margin:0}.sang-art .sang::before,.sang-art .sang::after{content:none}
-.couple .ask b{display:block;font:700 .72rem var(--caps);letter-spacing:.24em;color:var(--lantern);font-style:normal;margin-bottom:6px}
+.milan .ask b{display:block;font:700 .72rem var(--caps);letter-spacing:.24em;color:var(--lantern);font-style:normal;margin-bottom:6px}
+
+/* ---------- Baraat: a long road slides past while the procession walks ---------- */
+.yatra{height:100svh;min-height:540px;padding:0;overflow:hidden;background:var(--stars),linear-gradient(var(--night),#2c1024 50%,#5a2118 80%)}
+.yatra .copy{position:relative;z-index:2;padding:clamp(44px,8svh,72px) 26px 0}
+.yatra .note{margin:8px auto 0;font-size:1.08rem;line-height:1.45;font-style:italic;max-width:32ch}
+.safar{--w:min(100vw,460px);position:absolute;inset:0}
+.safar::before{content:"";position:absolute;left:0;right:0;bottom:0;height:19svh;background:linear-gradient(#3a1512,#14060f 70%)}
+.door-shahar{position:absolute;left:0;bottom:18.6svh;width:calc(var(--w)*2);height:calc(var(--w)*.25);background:url(shahar.webp) 0 100%/var(--w) auto repeat-x;opacity:.4}
+.patti{position:absolute;left:0;top:0;bottom:0;width:calc(var(--w)*2.6)}
+.patti .ghar{position:absolute;left:calc(var(--w)*-.1);bottom:12svh;width:calc(var(--w)*1.1);max-width:none;
+  -webkit-mask-image:linear-gradient(#0000 24%,#000 46%,#000 82%,#0000),linear-gradient(90deg,#000 62%,#0000 98%);-webkit-mask-composite:source-in;mask-image:linear-gradient(#0000 24%,#000 46%,#000 82%,#0000),linear-gradient(90deg,#000 62%,#0000 98%);mask-composite:intersect}
+.khamba{position:absolute;bottom:16svh;width:2px;height:23svh;background:linear-gradient(var(--gold),#6b4a26)}
+.khamba::before{content:"";position:absolute;left:50%;top:-8px;width:34px;height:42px;margin-left:-17px;background:url(handi.webp) 50%/contain no-repeat}
+.khamba::after{content:"";position:absolute;left:50%;top:-56px;width:140px;height:140px;margin-left:-70px;background:radial-gradient(closest-side,#f2a65e66,#f2a65e00)}
+.khamba:nth-of-type(1){left:44%}.khamba:nth-of-type(2){left:55%}.khamba:nth-of-type(3){left:66%}
+.swagat{position:absolute;left:calc(var(--w)*1.98);width:calc(var(--w)*.56);bottom:15svh;height:35svh;border:solid #c08a45;border-width:5px 5px 0;border-radius:6px 6px 0 0;background:radial-gradient(60% 60% at 50% 78%,#ffb45e,#d2621f77 55%,#d2621f00)}
+.swagat img{position:absolute;left:-6%;top:-10px;width:112%;max-width:none}
+.gaon{position:absolute;bottom:2svh;font:400 2.1rem/1 var(--script);color:var(--gold-lt)}
+.gaon.g1{left:calc(var(--w)*.5)}.gaon.g2{left:calc(var(--w)*2.1)}
+.haathi{position:absolute;bottom:7svh;left:4%;width:52%;transform-origin:50% 100%}
+.haathi img{width:100%;transform:scaleX(-1)}
+.haathi.peechhe{width:34%;left:-13%;bottom:12svh;filter:brightness(.62)}
+
+/* ---------- Varmala ---------- */
+.milan{background:linear-gradient(#14060f,var(--night) 30%,#06031b);padding-bottom:64px}
+.milan .tasveer{margin-top:24px}
 
 /* ---------- Saat Phere: a lakeside chhatri in 3D. Without WebGL (or with reduced motion) it is a plain list ---------- */
 .phere-sec{background:linear-gradient(#06031b,var(--dusk) 60%,var(--wine));color:var(--cream);overflow:hidden}
@@ -320,6 +358,11 @@ html.phere3d .phere-sec .lamps{display:flex;justify-content:center;gap:14px;posi
 /* ---------- 5. The celebrations: three day cards slide sideways ---------- */
 .events{padding:84px 0 60px;overflow:hidden;min-height:100svh;display:flex;flex-direction:column;justify-content:center}
 .events .head{padding:0 26px}
+/* three diyas on a line, one for each day: the lantern lights them as the cards slide */
+.din{position:relative;width:64%;height:72px;margin:-34px auto 14px;border-bottom:1px solid #c9a25c88}
+.din i{position:absolute;bottom:-1px;width:12px;height:17px;margin-left:-6px;border-radius:50% 50% 50% 50%/70% 70% 30% 30%;background:#6b4a3a;transition:background .5s,box-shadow .5s}
+.din i:nth-child(1){left:0}.din i:nth-child(2){left:50%}.din i:nth-child(3){left:100%}
+.din i.on,html:not(.motion) .din i{background:linear-gradient(#ffe9a8,#f08a1c);box-shadow:0 0 14px 4px #f08a1c88}
 .track{display:flex;flex-direction:column;gap:22px;padding:28px 26px 0}
 html.motion .track{flex-direction:row;gap:18px;padding:28px 9% 0;width:max-content}
 .ev{position:relative;background:var(--panel);border-radius:160px 160px 14px 14px;padding:0 0 22px;box-shadow:0 0 0 1.5px var(--gold),0 0 0 6px #26101f,0 0 0 7px #c9a25c88,0 18px 34px #4a14201f}
@@ -337,16 +380,14 @@ html.motion .ev{width:calc(min(100vw,460px) * .82)}
 .ev li span{font-style:italic;white-space:nowrap}
 
 /* ---------- 6. Venue with the chhatri ---------- */
-.venue{background:linear-gradient(var(--night),var(--dusk))}
+.venue{background:linear-gradient(var(--night),var(--dusk) 60%,var(--night))}
 .venue .dwar{margin:22px -14px -10px;background:radial-gradient(40% 52% at 50% 66%,#ffb45e,#d2621f88 55%,#d2621f00)}
 .venue .dwar img{width:100%;filter:brightness(.82) saturate(1.1)}
 .venue .plate{background:var(--panel);border-radius:12px;padding:22px 20px 26px;box-shadow:0 0 0 1.5px var(--gold),0 0 0 6px #26101f,0 0 0 7px #c9a25c88}
 .venue h3{font:700 1.2rem/1.4 var(--caps);color:var(--gold-lt)}
-.venue .note{margin-top:28px;font-size:1.05rem;font-style:italic;max-width:32ch;margin-inline:auto}
-.venue .note b{display:block;font:700 .7rem var(--caps);letter-spacing:.24em;color:var(--lantern);font-style:normal;margin-bottom:4px}
 
 /* ---------- 7. Family ---------- */
-.family{background:linear-gradient(var(--dusk),var(--night))}
+.family{background:linear-gradient(#14060f,var(--dusk) 26%,var(--night))}
 .family .phool{position:absolute;top:44px;width:74px}
 .family .phool.l{left:-6px}.family .phool.r{right:-4px}
 .fam-grid{display:grid;grid-template-columns:1fr 1fr;gap:26px 16px;margin-top:26px;font-size:1.02rem;line-height:1.5}
@@ -360,6 +401,9 @@ html.motion .ev{width:calc(min(100vw,460px) * .82)}
 .closing .btn.fill{background:var(--gold);color:var(--wine-dk);border-color:var(--gold)}
 .actions{display:flex;flex-direction:column;align-items:center;gap:2px;margin-top:10px}
 #reply{min-height:1.6em;margin-top:16px;font:400 1.8rem var(--script);color:var(--gold-lt)}
+.closing .katha,.date-sec .katha{margin-top:-14px}
+.closing .katha.aapka{margin-top:4px}
+.closing .katha.aapka .thaur{height:158px}
 .pair{position:relative;height:176px;margin:30px -26px -84px}
 .pair img{position:absolute;bottom:0;width:44%}
 .pair .el{left:2%}.pair .er{right:2%}
@@ -391,8 +435,9 @@ footer{background:var(--wine-dk);color:#fbf5ecaa;text-align:center;font-style:it
   .gaj{width:36%;bottom:1.5svh}
   .kamal{left:25%;width:50%;bottom:-4svh}
   .events{padding-top:56px}
-  .events h2{font-size:2.5rem}
-  .events .divider{margin-top:6px}
+  .events h2{font-size:2.3rem}
+  .events .bol{font-size:1.1rem}
+  .din{height:52px;margin:-28px auto 10px}
   .track,html.motion .track{padding-top:16px}
   .ev{padding:0 0 14px}
   .ev .art{margin-bottom:6px}
@@ -454,6 +499,8 @@ footer{background:var(--wine-dk);color:#fbf5ecaa;text-align:center;font-style:it
   </div>
 </div>
 <div class="petals" id="petals" aria-hidden="true"></div>
+<!-- The lantern that leads the guest from the palace to the sacred fire -->
+<div class="aasman" id="aasman" aria-hidden="true"><div class="saathi" id="saathi"><i><img src="lalten.webp" alt="" width="200" height="288"></i></div></div>
 <a class="announce" id="announce" href="#credit"><span class="long">This wedding invitation is designed by</span><span class="short">Designed by</span> <b>Varaha Studio</b><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
 
 <!-- Add a song you have the rights to as music.mp3 next to this page; the button stays hidden until it loads. -->
@@ -470,7 +517,7 @@ footer{background:var(--wine-dk);color:#fbf5ecaa;text-align:center;font-style:it
       <h1 class="names in">Devdutt<small>(Saransh)</small><span>weds</span>Beena<small>(Parvi)</small></h1>
       <p class="date in">Tuesday, 26 January 2027</p>
       <p class="place in">Rajgarh, Alwar</p>
-      <a class="cue in" id="cue" href="#royal">Scroll</a>
+      <a class="cue in" id="cue" href="#royal">Follow the lantern</a>
     </div>
     <div class="lals" aria-hidden="true"><i><img src="lalten.webp" alt="" width="200" height="288"></i><i><img src="lalten.webp" alt="" width="200" height="288"></i><i><img src="lalten.webp" alt="" width="200" height="288"></i><i><img src="lalten.webp" alt="" width="200" height="288"></i><i><img src="lalten.webp" alt="" width="200" height="288"></i></div>
     <div class="land" aria-hidden="true">
@@ -497,9 +544,9 @@ footer{background:var(--wine-dk);color:#fbf5ecaa;text-align:center;font-style:it
 
   <!-- 3. Letter -->
   <section class="letterbox">
+    <div class="katha"><span class="thaur" aria-hidden="true"></span><p class="reveal">It has brought you a letter</p></div>
     <span class="handi l" aria-hidden="true"><img loading="lazy" decoding="async" src="handi.webp" alt="" width="170" height="207"></span><span class="handi r" aria-hidden="true"><img loading="lazy" decoding="async" src="handi.webp" alt="" width="170" height="207"></span>
     <img loading="lazy" decoding="async" class="vm" src="jaimala.webp" alt="" width="250" height="480">
-    <p class="kicker reveal">With the blessings of our elders</p>
     <h2 class="reveal">You're invited</h2>
     <div class="pocket" id="pocket">
       <div class="letter">
@@ -514,12 +561,11 @@ footer{background:var(--wine-dk);color:#fbf5ecaa;text-align:center;font-style:it
     </div>
   </section>
 
-  <!-- Bride & groom -->
+  <!-- Bride & groom: two homes -->
   <section class="couple" id="couple">
-    <p class="kicker reveal">By the grace of the Almighty</p>
+    <div class="katha"><span class="thaur" aria-hidden="true"></span><p class="reveal">Their story begins in two homes</p></div>
     <h2 class="reveal">The Bride &amp; Groom</h2>
     <div class="divider reveal"><img loading="lazy" decoding="async" src="k-gold.webp" alt="" width="400" height="400"></div>
-    <img loading="lazy" decoding="async" class="hero-jodi tasveer" src="varmala.webp" alt="The bride and groom exchanging varmalas" width="560" height="733">
 
     <article class="side groom">
       <img loading="lazy" decoding="async" class="art" src="dulha.webp" alt="" width="300" height="300">
@@ -541,31 +587,12 @@ footer{background:var(--wine-dk);color:#fbf5ecaa;text-align:center;font-style:it
       <p class="home">Thumrela, Malakhera (Alwar)</p>
     </article>
 
-    <img loading="lazy" decoding="async" class="phere tasveer" src="phere.webp" alt="The bride and groom taking their pheras" width="560" height="733">
-    <p class="ask reveal"><b>Dampatya Sutra Bandhan</b>We warmly invite you to this auspicious celebration. Please come and bless the bride and groom.</p>
-  </section>
-
-  <!-- Saat Phere: a lakeside chhatri in 3D (three.js, see buildPhere) -->
-  <section class="phere-sec" id="phere">
-    <canvas id="phereView" aria-hidden="true"></canvas>
-    <div class="phere-top" id="phereTop"><p class="kicker">Around the sacred fire</p><h2>Saat Phere</h2></div>
-    <ol class="vows" id="vows">
-      <li><b>Pehla phera</b>To care for our home and everyone in it</li>
-      <li><b>Doosra phera</b>To be each other's strength</li>
-      <li><b>Teesra phera</b>To work honestly and share all we earn</li>
-      <li><b>Chautha phera</b>To honour both our families</li>
-      <li><b>Paanchva phera</b>To raise a happy, healthy family</li>
-      <li><b>Chhatha phera</b>To stay together in every season</li>
-      <li><b>Saatva phera</b>To be best friends, always</li>
-    </ol>
-    <p class="phere-end" id="phereEnd">Seven rounds, one life together<small>Tap the lake to float a diya for them</small></p>
-    <div class="lamps" id="lamps" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
   </section>
 
   <!-- 4. Save the date -->
   <section class="date-sec wine j">
     <div class="toran-row" aria-hidden="true"><img loading="lazy" decoding="async" src="toran.webp" alt="" width="860" height="262"></div>
-    <p class="kicker reveal">A little secret, just for you</p>
+    <div class="katha"><span class="thaur" aria-hidden="true"></span><p class="reveal">Then came one date to remember</p></div>
     <h2 class="reveal">Save the date</h2>
     <p class="hint reveal">Scratch with your finger, or tap to reveal</p>
     <div class="scratch reveal">
@@ -583,12 +610,25 @@ footer{background:var(--wine-dk);color:#fbf5ecaa;text-align:center;font-style:it
     <img loading="lazy" decoding="async" class="mor r" src="mor.webp" alt="" width="330" height="564">
   </section>
 
+  <!-- 6. Venue -->
+  <section class="venue">
+    <div class="katha"><span class="thaur" aria-hidden="true"></span><p class="reveal">First, everyone gathers here</p></div>
+    <h2 class="reveal">The Venue</h2>
+    <div class="dwar"><img loading="lazy" decoding="async" src="dwar.webp" alt="" width="800" height="597"></div>
+    <div class="plate reveal">
+      <h3>Riddhi-Siddhi Marriage Home</h3>
+      <p>Bus Stand Road, Rajgarh (Alwar)</p>
+      <p style="margin-top:8px"><i>Lagan Tika &amp; Preetibhoj, Sunday 24 January</i></p>
+      <a class="btn fill" href="https://share.google/e4OI0GTCVlIaqS7YG" target="_blank" rel="noopener noreferrer">View location</a>
+    </div>
+  </section>
+
   <!-- 5. Celebrations -->
   <section class="events" id="events">
     <div class="head">
-      <p class="kicker reveal">Three days of celebration</p>
+      <div class="din" id="din" aria-hidden="true"><i></i><i></i><i></i></div>
+      <p class="bol reveal">Three days, one lantern to light them</p>
       <h2 class="reveal">The Rasams</h2>
-      <div class="divider reveal"><img loading="lazy" decoding="async" src="k-gold.webp" alt="" width="400" height="400"></div>
     </div>
     <div class="track" id="track">
       <article class="ev">
@@ -620,26 +660,56 @@ footer{background:var(--wine-dk);color:#fbf5ecaa;text-align:center;font-style:it
     </div>
   </section>
 
-  <!-- 6. Venue -->
-  <section class="venue">
-    <p class="kicker reveal">Where our forever begins</p>
-    <h2 class="reveal">The Venue</h2>
-    <div class="dwar"><img loading="lazy" decoding="async" src="dwar.webp" alt="" width="800" height="597"></div>
-    <div class="plate reveal">
-      <h3>Riddhi-Siddhi Marriage Home</h3>
-      <p>Bus Stand Road, Rajgarh (Alwar)</p>
-      <p style="margin-top:8px"><i>Lagan Tika &amp; Preetibhoj, Sunday 24 January</i></p>
-      <a class="btn fill" href="https://share.google/e4OI0GTCVlIaqS7YG" target="_blank" rel="noopener noreferrer">View location</a>
+  <!-- Baraat: the procession walks from Rajgarh to Thumrela behind the lantern -->
+  <section class="yatra" id="baraat">
+    <div class="copy">
+      <p class="bol">On the third evening, the drums begin</p>
+      <h2>The Baraat</h2>
+      <p class="note">On 26 January 2027 the baraat leaves our home in Rajgarh at 5.00 PM by bus for Thumrela, Tehsil Malakhera.</p>
     </div>
-    <p class="note reveal"><b>Baraat</b>On 26 January 2027 the baraat leaves our home in Rajgarh at 5.00 PM by bus for Thumrela, Tehsil Malakhera.</p>
+    <div class="safar" aria-hidden="true">
+      <div class="door-shahar"></div>
+      <div class="patti">
+        <img class="ghar" src="raat-mahal.webp" alt="" width="900" height="901" loading="lazy" decoding="async">
+        <i class="khamba"></i><i class="khamba"></i><i class="khamba"></i>
+        <div class="swagat"><img src="toran.webp" alt="" width="860" height="262" loading="lazy" decoding="async"></div>
+        <b class="gaon g1">Rajgarh</b><b class="gaon g2">Thumrela</b>
+      </div>
+      <div class="haathi peechhe"><img src="haathi-raja.webp" alt="" width="460" height="472" loading="lazy" decoding="async"></div><div class="haathi aage"><img src="haathi-raja.webp" alt="" width="460" height="472" loading="lazy" decoding="async"></div>
+    </div>
+  </section>
+
+  <!-- Varmala: the lantern's light opens the painting -->
+  <section class="milan" id="milan">
+    <div class="katha"><span class="thaur" aria-hidden="true"></span><p class="reveal">At her door, two garlands are waiting</p></div>
+    <h2 class="reveal">The Varmala</h2>
+    <img loading="lazy" decoding="async" class="tasveer" src="varmala.webp" alt="The bride and groom exchanging varmalas" width="560" height="733">
+    <p class="ask reveal"><b>Dampatya Sutra Bandhan</b>By the grace of the Almighty, we warmly invite you to this auspicious celebration. Please come and bless the bride and groom.</p>
+  </section>
+
+  <!-- Saat Phere: a lakeside chhatri in 3D (three.js, see buildPhere) -->
+  <section class="phere-sec" id="phere">
+    <canvas id="phereView" aria-hidden="true"></canvas>
+    <div class="phere-top" id="phereTop"><p class="bol">The lantern lights the sacred fire</p><h2>Saat Phere</h2></div>
+    <ol class="vows" id="vows">
+      <li><b>Pehla phera</b>To care for our home and everyone in it</li>
+      <li><b>Doosra phera</b>To be each other's strength</li>
+      <li><b>Teesra phera</b>To work honestly and share all we earn</li>
+      <li><b>Chautha phera</b>To honour both our families</li>
+      <li><b>Paanchva phera</b>To raise a happy, healthy family</li>
+      <li><b>Chhatha phera</b>To stay together in every season</li>
+      <li><b>Saatva phera</b>To be best friends, always</li>
+    </ol>
+    <p class="phere-end" id="phereEnd">Seven rounds, one life together<small>Tap the lake to float a diya for them</small></p>
+    <div class="lamps" id="lamps" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
   </section>
 
   <!-- 7. Family -->
   <section class="family">
     <img loading="lazy" decoding="async" class="phool l" src="phool-1.webp" alt="" width="220" height="311"><img loading="lazy" decoding="async" class="phool r" src="phool-2.webp" alt="" width="200" height="321">
-    <p class="kicker reveal">With love from</p>
+    <div class="katha"><span class="thaur" aria-hidden="true"></span><p class="reveal">Two families are now one</p></div>
     <h2 class="reveal">Our Family</h2>
-    <div class="divider reveal"><img loading="lazy" decoding="async" src="k-gold.webp" alt="" width="400" height="400"></div>
+    <img loading="lazy" decoding="async" class="phere tasveer" src="phere.webp" alt="The bride and groom taking their pheras" width="560" height="733">
     <div class="fam-grid">
       <div class="fam reveal wide"><h3>Vishesh Aagrah</h3><p>Nabbo &amp; Late Shri Bhoop Singh ji<br>Reeta &amp; Late Shri Devkinandan ji<br>Indra &amp; Deepak ji<br>Kavita &amp; Jai Singh ji</p></div>
       <div class="fam reveal wide"><h3>Swagatkarta</h3><p>Mayank &amp; Neetu</p></div>
@@ -656,6 +726,7 @@ footer{background:var(--wine-dk);color:#fbf5ecaa;text-align:center;font-style:it
     <img loading="lazy" decoding="async" class="big" src="k-gold.webp" alt="" width="400" height="400">
     <h2 class="reveal">A little space in your hearts</h2>
     <p class="lede reveal">Having you with us as we begin this new chapter would make our happiness complete.</p>
+    <div class="katha aapka"><span class="thaur" aria-hidden="true"></span><p class="reveal">One lantern is still waiting, for you</p></div>
     <div class="actions reveal">
       <button class="btn fill" id="yes">I will be there</button>
       <a class="btn" href="tel:+919460371629">Call 94603 71629</a>
@@ -1118,7 +1189,7 @@ document.querySelectorAll('.tile').forEach(tile => {
 /* ---------- Saat Phere in 3D ---------- */
 /* Scroll progress: a wide view of the lake, seven rounds of the fire, then the sparks write the names. */
 const ROUNDS_FROM = .08, ROUND = .1, FINALE = ROUNDS_FROM + ROUND * 7;
-let phereP = 0, pherePin = null;
+let phereP = 0, pherePin = null, agniY = .62;   /* agniY: where the sacred fire is on screen (0 top, 1 bottom) */
 const vowEls = [...$('vows').children], lampEls = [...$('lamps').children];
 function setPhere(p) {
   phereP = p;
@@ -1338,7 +1409,7 @@ async function buildPhere() {
   scene.add(bowls, flames);
 
   /* --- The sacred fire --- */
-  const FIRE = FLOOR + .42;
+  const FIRE = FLOOR + .42, lit = { value: 0 };     /* 0 until the lantern reaches it, then 1 */
   const fire = new T.Mesh(new T.PlaneGeometry(1, 1).translate(0, .5, 0), glow({ size: { value: new T.Vector2(1.5, 2.1) } },
     `uniform vec2 size;varying vec2 v;void main(){v=uv;vec3 o=(modelMatrix*vec4(0.,0.,0.,1.)).xyz;vec3 f=cameraPosition-o;
       vec3 r=normalize(vec3(f.z,0.,-f.x));gl_Position=projectionMatrix*viewMatrix*vec4(o+r*position.x*size.x+vec3(0.,position.y*size.y,0.),1.);}`,
@@ -1366,10 +1437,10 @@ async function buildPhere() {
   {
     const n = 110, g = new T.BufferGeometry(), s = new Float32Array(n * 3).map(() => random());
     g.setAttribute('position', new T.BufferAttribute(s, 3));
-    const m = new T.Points(g, glow({}, `uniform float t,px;varying float a;void main(){
+    const m = new T.Points(g, glow({ lit }, `uniform float t,px,lit;varying float a;void main(){
       float l=fract(position.x+t*(.12+position.y*.16)),q=position.z*6.283+l*5.+t*.4,r=.12+l*(.25+position.y*.75);
       vec4 m=viewMatrix*vec4(cos(q)*r,${FIRE.toFixed(2)}+.4+l*3.4,sin(q)*r,1.);gl_Position=projectionMatrix*m;
-      a=(1.-l)*smoothstep(0.,.1,l);gl_PointSize=max(1.5,.055*px/-m.z);}`,
+      a=(1.-l)*smoothstep(0.,.1,l)*lit;gl_PointSize=max(1.5,.055*px/-m.z);}`,
       `varying float a;void main(){float r=length(gl_PointCoord-.5)*2.;gl_FragColor=vec4(vec3(1.8,.75,.2)*exp(-r*r*3.)*a,1.);`));
     m.frustumCulled = false;
     scene.add(m);
@@ -1513,15 +1584,22 @@ async function buildPhere() {
     mirror.position.set(eye.x, -eye.y, eye.z); mirror.lookAt(look.x, -look.y, look.z);
     flood.position.set(sin(a + .8) * 8, 5, cos(a + .8) * 8);
     moon.position.set(sin(a + 2.5) * 8, 7, cos(a + 2.5) * 8);
-    fireLight.intensity = 20 * (1 + .1 * sin(t * 11) + .08 * sin(t * 17.3) + .06 * sin(t * 29));
+    /* The lantern comes down to the havan kund: the fire flares up, then the flame passes on to every diya. */
+    lit.value = smooth(.018, .042, p);
+    const flare = lit.value * (1 + .55 * smooth(.02, .045, p) * (1 - smooth(.045, .1, p)));
+    fire.visible = halo.visible = lit.value > .001;
+    fire.material.uniforms.size.value.set(1.5 * flare, 2.1 * flare);
+    if (p < ROUNDS_FROM) { V.set(0, FIRE + .3, 0).project(cam); agniY = clamp((1 - V.y) / 2, .3, .8); }
+    fireLight.intensity = 20 * flare * (1 + .1 * sin(t * 11) + .08 * sin(t * 17.3) + .06 * sin(t * 29));
     const dusk = smooth(FINALE - .04, .92, p);
-    dim.value = 1 - .22 * dusk; flood.intensity = 1.8 - .95 * dusk; moon.intensity = 1.2 - .5 * dusk; fill.intensity = 1.1 - .35 * dusk;
-    halo.material.opacity = .28 + .03 * sin(t * 9);
+    dim.value = 1 - .22 * dusk; flood.intensity = (1.8 - .95 * dusk) * (.22 + .78 * lit.value); moon.intensity = 1.2 - .5 * dusk; fill.intensity = 1.1 - .35 * dusk;
+    halo.material.opacity = (.28 + .03 * sin(t * 9)) * flare;
 
     ribbons.forEach(m => m.geometry.setDrawRange(0, (round * 72 | 0) * 30));
     form.value = smooth(FINALE + .01, .965, p); lift.value = smooth(FINALE - .03, .98, p);
     lamps.forEach((l, i) => {
       let y = l.y, s = l.s, on = l.on;
+      if (i < SEVEN || (i >= LAKE && i < GUEST)) { const k = .036 + .034 * (i < SEVEN ? i / SEVEN * .4 : .3 + .7 * (i - LAKE) / (GUEST - LAKE)); on *= smooth(k, k + .012, p); }
       if (i >= SEVEN && i < LAKE) on = smooth(i - SEVEN + .8, i - SEVEN + 1, round) * (1 + .8 * smooth(1.35, 1, abs(round - (i - SEVEN + 1)) + 1));
       if (l.walk !== undefined) { walkAt(round, l.walk, V); l.x = V.x; y = V.y; l.z = V.z; on = smooth(ROUNDS_FROM - .03, ROUNDS_FROM, p); }
       if (l.float && y > -5) {
@@ -1623,17 +1701,94 @@ setInterval(() => { if (!document.hidden) tick(); }, 1000);
 $('yes').addEventListener('click', () => {
   stat('rsvp');
   $('reply').textContent = 'We can’t wait to see you!';
+  letGo();
   petals(8);
 });
 
+/* ---------- The lantern that leads the way ---------- */
+const lamp = { x: 0, y: 0, k: 1, a: 0, tilt: 0, shown: 0, upX: 0, upY: 0 };
+let path = [], leg = 0, flown = false;
+/* Lists where the lantern should be at each scroll position. Beside the text it keeps to the edge of the page;
+   it only crosses to the middle inside a .thaur, the clear space left for it above each line of the story. */
+function layPath() {
+  const card = document.querySelector('.card').getBoundingClientRect(), H = innerHeight, LEFT = .05, RIGHT = .95;
+  const pin = id => ScrollTrigger.getById(id);
+  path = []; leg = 0;
+  const put = (at, x, y, k = .6, a = 1) => {
+    const last = path[path.length - 1];
+    path.push({ at: last && at <= last.at ? last.at + 1 : at, x: card.left + x * card.width, y, k, a });
+  };
+  const middle = el => { const r = el.getBoundingClientRect(); return r.top + r.height * .45 + scrollY; };
+  const stop = (section, from, to) => {
+    const m = middle(document.querySelector(section + ' .thaur'));
+    put(m - H * .76, from, H * .76); put(m - H * .62, .5, H * .62, 1); put(m - H * .36, .5, H * .36, 1); put(m - H * .24, to, H * .24);
+  };
+  /* The palace, then through the gates */
+  const cue = $('cue').getBoundingClientRect(), gates = pin('royal'), g = gates.end - gates.start;
+  const below = cue.bottom + scrollY + 42;
+  if (below < H * .87) put(0, .5, below, 1);
+  else put(0, (cue.left - 24 - card.left) / card.width, cue.top + scrollY + 8, .62);   /* short phones: beside the words instead of under them */
+  put(gates.start, .5, H * .5, 1.35); put(gates.start + g * .2, .5, H * .42, .8); put(gates.start + g * .32, .93, H * .36); put(gates.start + g * .42, .92, H * .16); put(gates.end, .92, H * .16);
+  /* The letter, the two homes, the date, the venue */
+  stop('.letterbox', RIGHT, LEFT); stop('.couple', LEFT, RIGHT); stop('.date-sec', RIGHT, LEFT); stop('.venue', LEFT, LEFT);
+  /* Three days: along the line of diyas */
+  const days = pin('events'), line = $('din').getBoundingClientRect(), box = $('events').getBoundingClientRect();
+  const y = line.bottom - box.top - 46 + ($('events').offsetHeight > H ? H - $('events').offsetHeight : 0), x = v => (v - card.left) / card.width;
+  put(days.start - H * .5, LEFT, H * .6); put(days.start - H * .12, LEFT, y); put(days.start, x(line.left), y, .7); put(days.end, x(line.right), y, .7);
+  /* Ahead of the baraat, in through the welcome gate, to the varmala */
+  const road = pin('baraat'), r = road.end - road.start;
+  put(days.end + H * .14, RIGHT, y); put(road.start - H * .12, RIGHT, H * .47); put(road.start, .8, H * .47, 1); put(road.start + r * .82, .8, H * .47, 1); put(road.end, .66, H * .66, .8);
+  stop('.milan', .5, RIGHT);
+  /* Down to the sacred fire, which it lights; it is gone until the pheras are over */
+  const fire = pin('phere');
+  if (fire) {
+    const f = fire.end - fire.start;
+    put(fire.start - H * .2, RIGHT, H * .38); put(fire.start, .5, H * .38, 1);
+    put(fire.start + f * .026, .5, 0, .4); put(fire.start + f * .036, .5, 0, .3, 0);
+    path.slice(-2).forEach(p => Object.defineProperty(p, 'y', { get: () => innerHeight * agniY }));   /* wherever the 3D camera shows the fire */
+    put(fire.end - 2, LEFT, -80, .6, 0); put(fire.end, LEFT, -80);
+  }
+  stop('.family', fire ? LEFT : RIGHT, LEFT);
+  /* The last one waits for the guest */
+  const m = middle(document.querySelector('.aapka .thaur'));
+  put(m - H * .8, LEFT, H * .8); put(m - H * .66, .5, H * .66, 1.5); put(m + H * .25, .5, -H * .25, 1.5);
+}
+function moveLamp(time, ms) {
+  if (!path.length || !opened) return;
+  const at = scrollY;
+  while (leg < path.length - 2 && at > path[leg + 1].at) leg++;
+  while (leg && at < path[leg].at) leg--;
+  const a = path[leg], b = path[leg + 1], u = Math.min(1, Math.max(0, (at - a.at) / (b.at - a.at))), e = u * u * (3 - 2 * u), mix = (p, q, v) => p + (q - p) * v;
+  /* Scrolling back up after it has flown brings it down again. */
+  if (flown && leg < path.length - 3) { flown = false; gsap.killTweensOf(lamp); lamp.upX = lamp.upY = 0; lamp.y = -90; }
+  const f = lamp.shown ? 1 - Math.exp(-Math.min(ms, 60) / 120) : 1, x0 = lamp.x, before = lamp.x + lamp.y * 3 + lamp.k * 50 + lamp.a * 50 + lamp.tilt + lamp.upY;
+  lamp.x += (mix(a.x, b.x, e) - lamp.x) * f;
+  lamp.y += (mix(a.y, b.y, u) - lamp.y) * f;
+  lamp.k += (mix(a.k, b.k, e) - lamp.k) * f;
+  lamp.a += (mix(a.a, b.a, u) - lamp.a) * f;
+  lamp.tilt += (Math.max(-16, Math.min(16, (lamp.x - x0) * 2.4)) - lamp.tilt) * f * .5;
+  lamp.shown = Math.min(1, lamp.shown + ms / 1200);
+  if (lamp.shown === 1 && !flown && Math.abs(lamp.x + lamp.y * 3 + lamp.k * 50 + lamp.a * 50 + lamp.tilt - before + lamp.upY) < .02) return;
+  $('saathi').style.transform = `translate3d(${(lamp.x + lamp.upX).toFixed(1)}px,${(lamp.y + lamp.upY).toFixed(1)}px,0) rotate(${lamp.tilt.toFixed(2)}deg) scale(${lamp.k.toFixed(3)})`;
+  $('saathi').style.opacity = (lamp.a * lamp.shown).toFixed(3);
+}
+/* "I will be there": the guest's lantern rises and others join it. */
+function letGo() {
+  if (!motion) return;
+  if (!flown) { flown = true; gsap.to(lamp, { upY: -innerHeight * 1.25, duration: 5.5, ease: 'power1.in' }); gsap.to(lamp, { upX: 26, duration: 2.2, ease: 'sine.inOut', yoyo: true, repeat: 2 }); }
+  const sky = $('aasman'), W = sky.clientWidth, H = sky.clientHeight;
+  for (let i = 0; i < 9 && sky.children.length < 20; i++) {
+    const el = document.createElement('div'), x = W * (.06 + .88 * ((i * .382 + .2) % 1)), k = .4 + Math.random() * .7;
+    el.className = 'naya';
+    el.innerHTML = '<img src="lalten.webp" alt="" width="200" height="288">';
+    sky.prepend(el);
+    gsap.fromTo(el, { x, y: H + 70, scale: k, opacity: 1 }, { y: -110, duration: 9 - k * 3.5, delay: .5 + i * .32, ease: 'sine.in', onComplete: () => el.remove() });
+    gsap.to(el, { x: x + (i % 2 ? 26 : -26), rotation: i % 2 ? 5 : -5, duration: 2.4, delay: .5 + i * .32, ease: 'sine.inOut', yoyo: true, repeat: 4 });
+  }
+}
+
 /* ---------- Scroll animations. Without GSAP or with reduced motion, everything stays visible ---------- */
 if (motion) {
-  gsap.set('.reveal', { opacity: 0, y: 40 });
-  ScrollTrigger.batch('.reveal', {
-    start: 'top 88%', once: true,
-    onEnter: els => gsap.to(els, { opacity: 1, y: 0, duration: 1, stagger: .12, ease: 'power3.out' })
-  });
-
   /* 1. Palace: as you scroll away the palace sinks, the lanterns rise and the names drift up. */
   const leave = { trigger: '.palace', start: 'top top', end: 'bottom top', scrub: .6 };
   gsap.to('.palace .mahal-wrap', { yPercent: 18, ease: 'none', scrollTrigger: leave });
@@ -1642,7 +1797,7 @@ if (motion) {
   gsap.to('.cue', { y: 6, duration: 1, ease: 'sine.inOut', yoyo: true, repeat: -1 });
 
   /* 2. Royal entrance: the gates open and the photo frames rise and fan out. */
-  gsap.timeline({ scrollTrigger: { trigger: '#royal', start: 'top top', end: '+=300%', pin: true, scrub: 1.2, anticipatePin: 1 } })
+  gsap.timeline({ scrollTrigger: { id: 'royal', trigger: '#royal', start: 'top top', end: '+=300%', pin: true, scrub: 1.2, anticipatePin: 1 } })
     .to('.hint2', { opacity: 0, duration: .1 }, 0)
     .to('.door.l', { xPercent: -100, rotateY: 35, transformOrigin: 'left center', duration: 1, ease: 'power2.inOut' }, 0)
     .to('.door.r', { xPercent: 100, rotateY: -35, transformOrigin: 'right center', duration: 1, ease: 'power2.inOut' }, 0)
@@ -1659,18 +1814,16 @@ if (motion) {
   gsap.fromTo('.letterbox .vm', { y: -90, rotate: -10, opacity: 0 }, { y: 0, rotate: 0, opacity: 1, ease: 'none', scrollTrigger: { trigger: '.letterbox', start: 'top 85%', end: 'top 35%', scrub: .6 } });
   gsap.fromTo('.letter', { y: 0 }, { y: -150, ease: 'none', scrollTrigger: { trigger: '#pocket', start: 'top 85%', end: 'top 25%', scrub: .6 } });
 
-  /* Bride & groom: the couple rises into view, cards glide in from either side, the pheras glow. */
-  gsap.fromTo('.couple .hero-jodi', { y: 50, scale: .88, opacity: 0 }, { y: 0, scale: 1, opacity: 1, ease: 'none', scrollTrigger: { trigger: '.couple .hero-jodi', start: 'top 100%', end: 'top 55%', scrub: .6 } });
-  gsap.fromTo('.couple .phere', { y: 40, opacity: 0 }, { y: 0, opacity: 1, ease: 'none', scrollTrigger: { trigger: '.couple .phere', start: 'top 100%', end: 'top 60%', scrub: .6 } });
+  /* Bride & groom: two homes, one card gliding in from either side. */
   gsap.fromTo('.side.groom', { xPercent: -18, opacity: 0 }, { xPercent: 0, opacity: 1, ease: 'none', scrollTrigger: { trigger: '.side.groom', start: 'top 95%', end: 'top 60%', scrub: .6 } });
   gsap.fromTo('.side.bride', { xPercent: 18, opacity: 0 }, { xPercent: 0, opacity: 1, ease: 'none', scrollTrigger: { trigger: '.side.bride', start: 'top 95%', end: 'top 60%', scrub: .6 } });
-
-  /* Saat Phere: the section holds still while the camera walks round the sacred fire. */
-  if (phere3d) pherePin = ScrollTrigger.create({ trigger: '#phere', start: 'top top', end: '+=450%', pin: true, anticipatePin: 1, onUpdate: s => setPhere(s.progress) });
 
   /* 4. Two peacocks walk in from either side, facing each other under the countdown. */
   gsap.fromTo('.date-sec .mor.l', { xPercent: -60, scaleX: -1, scaleY: 1, rotation: 0, opacity: 0 }, { xPercent: 0, scaleX: -1, scaleY: 1, rotation: 0, opacity: 1, ease: 'none', scrollTrigger: { trigger: '.date-sec .mor.l', start: 'top 95%', end: 'bottom 96%', scrub: .6 } });
   gsap.fromTo('.date-sec .mor.r', { xPercent: 60, opacity: 0 }, { xPercent: 0, opacity: 1, ease: 'none', scrollTrigger: { trigger: '.date-sec .mor.r', start: 'top 95%', end: 'bottom 96%', scrub: .6 } });
+
+  /* 6. The palace gate rises into place above the venue. */
+  gsap.fromTo('.venue .dwar', { y: 80, scale: .85, opacity: 0 }, { y: 0, scale: 1, opacity: 1, ease: 'none', scrollTrigger: { trigger: '.venue .dwar', start: 'top 100%', end: 'top 45%', scrub: .6 } });
 
   /* 5. Celebrations: the section pins and the three day cards slide sideways. */
   const track = $('track');
@@ -1678,8 +1831,9 @@ if (motion) {
   const slide = gsap.to(track, {
     x: () => -distance(), ease: 'none',
     scrollTrigger: {
-      trigger: '#events', start: () => $('events').offsetHeight > innerHeight ? 'bottom bottom' : 'top top',
-      end: () => '+=' + distance(), pin: true, scrub: 1, anticipatePin: 1, invalidateOnRefresh: true
+      id: 'events', trigger: '#events', start: () => $('events').offsetHeight > innerHeight ? 'bottom bottom' : 'top top',
+      end: () => '+=' + distance(), pin: true, scrub: 1, anticipatePin: 1, invalidateOnRefresh: true,
+      onUpdate: s => [...$('din').children].forEach((d, i) => d.classList.toggle('on', s.progress >= [.01, .48, .97][i]))
     }
   });
   gsap.utils.toArray('.ev').forEach((ev, i) => {
@@ -1691,8 +1845,22 @@ if (motion) {
       scrollTrigger: when('70%') });
   });
 
-  /* 6. The palace gate rises into place above the venue. */
-  gsap.fromTo('.venue .dwar', { y: 80, scale: .85, opacity: 0 }, { y: 0, scale: 1, opacity: 1, ease: 'none', scrollTrigger: { trigger: '.venue .dwar', start: 'top 100%', end: 'top 45%', scrub: .6 } });
+  /* Baraat: the road slides past, the elephants rock with every step. */
+  const chaal = { duration: .05, repeat: 17, yoyo: true, ease: 'sine.inOut' };
+  gsap.timeline({ scrollTrigger: { id: 'baraat', trigger: '#baraat', start: 'top top', end: '+=190%', pin: true, scrub: .8, anticipatePin: 1, invalidateOnRefresh: true } })
+    .to('.patti', { x: () => -$('baraat').clientWidth * 1.6, duration: .9, ease: 'sine.inOut' }, 0)
+    .to('.door-shahar', { x: () => -$('baraat').clientWidth * .7, duration: .9, ease: 'sine.inOut' }, 0)
+    .fromTo('.haathi.aage', { rotation: -1.1, y: 0 }, { rotation: 1.1, y: -5, ...chaal }, 0)
+    .fromTo('.haathi.peechhe', { rotation: 1, y: -4 }, { rotation: -1, y: 0, ...chaal }, 0)
+    .to({}, { duration: .1 });
+
+  /* Varmala: the painting appears in the lantern's light, spreading from the top. */
+  gsap.fromTo('.milan .tasveer', { clipPath: 'circle(0% at 50% 0%)' }, { clipPath: 'circle(155% at 50% 0%)', ease: 'none', scrollTrigger: { trigger: '.milan .tasveer', start: 'top 74%', end: 'top 26%', scrub: .6 } });
+
+  /* Saat Phere: the section holds still while the camera walks round the sacred fire. */
+  if (phere3d) pherePin = ScrollTrigger.create({ id: 'phere', trigger: '#phere', start: 'top top', end: '+=450%', pin: true, anticipatePin: 1, onUpdate: s => setPhere(s.progress) });
+
+  gsap.fromTo('.family .phere', { y: 40, opacity: 0 }, { y: 0, opacity: 1, ease: 'none', scrollTrigger: { trigger: '.family .phere', start: 'top 100%', end: 'top 60%', scrub: .6 } });
 
   /* Torans drop as you reach them; elephants walk in at the end. */
   gsap.utils.toArray('section:not(.palace) .toran-row').forEach(row => gsap.from(row.children, {
@@ -1702,6 +1870,15 @@ if (motion) {
   gsap.fromTo('.pair .el', { xPercent: -70, opacity: 0 }, { xPercent: 0, opacity: 1, ease: 'none', scrollTrigger: { trigger: '.pair', start: 'top bottom', end: 'bottom bottom', scrub: .6 } });
   gsap.fromTo('.pair .er', { xPercent: 70, opacity: 0 }, { xPercent: 0, opacity: 1, ease: 'none', scrollTrigger: { trigger: '.pair', start: 'top bottom', end: 'bottom bottom', scrub: .6 } });
 
+  gsap.set('.reveal', { opacity: 0, y: 40 });
+  ScrollTrigger.batch('.reveal', {
+    start: 'top 88%', once: true,
+    onEnter: els => gsap.to(els, { opacity: 1, y: 0, duration: 1, stagger: .12, ease: 'power3.out' })
+  });
+
+  ScrollTrigger.addEventListener('refresh', layPath);
+  gsap.ticker.add(moveLamp);
+  $('reply').textContent = 'Say yes and let it fly';
   document.fonts.ready.then(() => ScrollTrigger.refresh());
   addEventListener('load', () => ScrollTrigger.refresh());
 }
